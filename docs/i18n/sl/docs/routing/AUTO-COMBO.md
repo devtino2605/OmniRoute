@@ -268,7 +268,7 @@ Pri mehkem proračunu se za prvo izbiro in ponovne poskuse uporabi isti nabor pr
 
 kombinirani motor OmniRoute podpira** 22 strategij usmerjanja** (deklarirano v `src/shared/constants/routingStrategies.ts` → `ROUTING_STRATEGY_VALUES`). Sam motor Auto Combo je izpostavljen strategiji `auto` ; drugi so na voljo za vztrajne kombinacije.
 
-| strategija          | Opis                                                                                                                                                                                                                                                                                                                                                                     |
+| Strategija          | Opis                                                                                                                                                                                                                                                                                                                                                                     |
 | :------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `priority`          | Urejen seznam prvega cilja z eksplicitno prioriteto                                                                                                                                                                                                                                                                                                                      |
 | `weighted`          | Proporcionalno naključno žrebanje na zahtevo glede na ciljno težo; drugi cilji postanejo nadomestni (glejte spodaj)                                                                                                                                                                                                                                                      |
@@ -310,14 +310,15 @@ Možnost le spremeni vrstni red. Nikoli ne zviša odjemalčevega `max_tokens`, z
 - Zahteva v formatu OpenAI je namenjena cilju v formatu Claude s proračunom za numerično razmišljanje. Prevajalec doda ta proračun v `max_tokens`, do zgornje meje cilja (`open-sse/translator/request/openai-to-claude/thinkingBudget.ts`).
 - `OMNIROUTE_REASONING_MIN_BUDGET` je nastavljen nad zahtevano vrednostjo. OmniRoute nato dvigne `max_tokens` do tega nadstropja, do stropa tarče.
 
-Štiri stvari omejujejo spremembo:
+Pet stvari omejuje spremembo:
 
 - Cilj, ki je nastavljen tako, da napreduje samo ob izčrpanju kvote, obdrži svoje mesto in noben poznejši cilj se ne premakne pred njim.
 - V kombinaciji `weighted` se tarča, katere korak ima težo `0` nikoli ne premakne naprej. Ostaja rezerva.
 - Cilj z neznanim kontekstnim oknom nikoli ne preide tistega, za katerega je znano, da ustreza.
+- Noben cilj se ne premakne iz ene kontekstne skupine v drugo. Ko je ocenjeno, da zahteva presega omejitev znanega konteksta cilja, ustrezni cilji s preglasitvijo shranjenega konteksta tvorijo skupino, ki ostane pred tistimi, ki so samo za katalog, tudi če ni več prostora za izhod. `priority` in `auto` razdelita skupini le, če je ocena nad ročno preglasitvijo konteksta, vendar ne več kot petkrat (`open-sse/services/combo/comboStructure.ts`).
 - `outputLimitAdvisory: true` hrani shranjeni vrstni red.
 
-Možnost nima učinka v kombinacijah `round-robin`, `jev`, `fusion` in `pipeline`. Prav tako ne preureja vnosov kombinacije, ki poganja ugnezdeno kombinacijo z `nestedComboMode: "execute"`; ugnezdena kombinacija sledi svoji nastavitvi. V strategijah, kot so `cost-optimized`, `least-used` in `random`, se afiniteta pozivnega predpomnilnika izvede pozneje in lahko znova prerazporedi cilje.
+Možnost nima učinka v kombinacijah `round-robin`, `jev`, `fusion` in `pipeline`. Prav tako ne preureja vnosov kombinacije, ki poganja ugnezdeno kombinacijo z `nestedComboMode: "execute"`; ugnezdena kombinacija sledi svoji nastavitvi. V strategijah, kot so `cost-optimized`, `least-used` in `random`, se afiniteta pozivnega predpomnilnika izvede pozneje in lahko znova prerazporedi cilje. V `context-relay` se to zgodi le, ko odjemalec pošlje `prompt_cache_key`, na najvišji ravni ali v `metadata` (`open-sse/services/combo/targetResolution.ts`).
 
 Če je `evalRouting` omogočen, lahko primerni nedavni rezultati ocenjevanja prerazporedijo cilje, preden se zažene filter združljivosti.
 
@@ -376,16 +377,16 @@ Round-robin je paketen, ne ena zahteva na korak:
 - `connectionAwareExpansion` (kombinirana konfiguracija, nato nastavitve, privzeto** lažno** ) razširi vsak korak na ravni ponudnika na cilje za posamezen račun pred menjavo. Strategije skupine B (priority, weighted, round-robin, random, p2c, najmanj uporabljena, stroškovno optimizirana, lkgp, fill-first, strict-random, context-optimized, cache-optimized, context-relay, fusion, pipeline, jev) ohranjajo pogled na ravni ponudnika, dokler ni vklopljen. Kombinirani urejevalnik izpostavi podedovanje / vklop / izklop; inherit uporablja globalno privzeto (izklopljeno).
 - Lokalno usmerjanje v predpomnilniku pozivov (`promptCacheAffinityEnabled`, privzeto** res** ) preureja pripete povezave, tako da ujemajoči se ključi predpomnilnika ostanejo na enem računu. Ima prednost pred krožnim in ponderiranim vrtenjem v pripetih korakih na račun. Izklopite ga v nastavitvah → Combo defaults, če potrebujete strogo rotacijo. Ni preglasitve posamezne kombinacije.
 
-Za rotacijo več računov na enem modelu raje** en korak dinamičnega računa** (prazen `connectionId`, celoten bazen) z lepljivo mejo `1`, ne s tremi pripetimi `connectionId` s. Pripeti koraki in afiniteta se strnejo na isti račun, tudi ko števec RR napreduje.
+Za rotacijo več računov na enem modelu raje** en korak dinamičnega računa** (prazen `connectionId`, cel bazen) z lepljivo mejo `1`, ne s tremi pripetimi `connectionId` s. Pripeti koraki in afiniteta se strnejo na isti račun, tudi ko števec RR napreduje.
 
 ### Utemeljitev zadržanja (opt-in)
 
 Kombinacija privzeto zaveže cilj pretakanja v trenutku, ko njen prvi dogodek nosi sklepanje. Tarča, ki nekaj časa razmišlja in je nato prekinjena, je že zavezala tok, tako da kombinacija ne more čisto odpovedati. Zadržek zapolni to vrzel za kombinacije, ki to zahtevajo:
 
-- Potrebuje zastavo funkcije `COMBO_REASONING_HOLDBACK_ENABLED` (privzeto** izklop** ) in `retainReasoningBeforeAnswer: true` v kombinacijah** lasten** konfiguracija Nastavitve → Combo privzete vrednosti nikoli ne odobrijo.
+- Potrebuje zastavo funkcije `COMBO_REASONING_HOLDBACK_ENABLED` (privzeto** izklopljeno** ) in `retainReasoningBeforeAnswer: true` v kombinacijah** lasten** konfiguracija Nastavitve → Combo privzete vrednosti nikoli ne odobrijo.
 - Obseg: pretočna zahteva za zaključke klepeta z eno izbiro z zgodovino navadnega besedila (brez orodij, rezultatov orodij ali medijev), brez vezane seje ali pripetega modela in zaporednega pošiljanja (brez varovanja pred tveganjem, brez zaščitenega prednostnega cilja). Karkoli drugega ohranja današnje vedenje. Zažene se znotraj vrat prvega izhoda za posamezen cilj, zato potrebuje tudi časovno omejitev za posamezen cilj nad `0`: ko je časovna omejitev onemogočena, zadržanje ni uporabljeno (pretok obrazložitve kot običajno) in tekalnik zabeleži opozorilo, ki poimenuje cilj.
 - Medtem ko tarča pošilja samo utemeljitev, dogodke vloge ali komentarje, se tok zadrži. Prvi žeton odgovora, klic orodja, zavrnitev, razlog za dokončanje ali neprepoznan okvir ga potrdi in vsak zadržani bajt doseže odjemalca enkrat po vrstnem redu. Kvečjemu** 64 KiB** je zadržan, ciljni preostali proračun za prvi izhod pa še vedno velja.
-- Če je tarča med razmišljanjem izrezana, preteče čas ali preseže zgornjo mejo, se kombinacija premakne na naslednjo tarčo. Enako se zgodi, ko se vrsta zapre na izhodni meji (`finish_reason` `length` ali neobdelani `max_tokens`) samo po sklepanju: nič od tega cilja ne doseže odjemalca in ko noben kasnejši cilj ne odgovori, kombinacija vrne svojo agregirano napako `502`. Samo rez ali časovna omejitev pusti osnutek; prelivanje in izhodna meja nikoli naprej. Osnutek je posredovan samo cilju, katerega ponudnik je naveden v `reasoningCheckpointProviders` kombinacije, naveden kot nezaupljivi podatki JSON v vodilnem sistemskem sporočilu z redigiranimi nizi v obliki poverilnic. Cilj, ki ni na seznamu, ali zahteva, ki bi lahko poklicala orodja, dobi izvirno telo. Podpisano, šifrirano ali skrito sklepanje ni nikoli del osnutka.
+- Če je tarča med razmišljanjem izrezana, preteče čas ali preseže zgornjo mejo, se kombinacija premakne na naslednjo tarčo. Enako se zgodi, ko se vrsta zapre na izhodni meji (`finish_reason` `length` ali neobdelani `max_tokens`) samo po sklepanju: nič od tega cilja ne doseže odjemalca in ko noben kasnejši cilj ne odgovori, kombinacija vrne svojo agregirano napako `502`. Samo rez ali časovna omejitev pusti osnutek; prekoračitev in izhodna meja nikoli ne naprej. Osnutek je posredovan samo cilju, katerega ponudnik je naveden v `reasoningCheckpointProviders` kombinacije, naveden kot nezaupljivi podatki JSON v vodilnem sistemskem sporočilu z redigiranimi nizi v obliki poverilnic. Cilj, ki ni na seznamu, ali zahteva, ki bi lahko poklicala orodja, dobi izvirno telo. Podpisano, šifrirano ali skrito sklepanje ni nikoli del osnutka.
 - Osnutek živi v pomnilniku samo za zahtevo. Nikoli se ne beleži in odpošiljanje, ki ga posreduje, se obravnava kot zahteva brez dnevnika: noben dnevnik klicev, zajem cevovoda ali zadržana koristna vsebina zahteve obdrži telo, ki ga prenaša (števci uporabe in rezultati se še vedno beležijo).
 
 ```json
@@ -404,9 +405,9 @@ Kombinacija privzeto zaveže cilj pretakanja v trenutku, ko njen prvi dogodek no
 
 Zgornji zadržek obravnava rez med razmišljanjem. Prerez po tem, ko je del odgovora dosegel stranko, je drugačen primer: kombinacija se lahko nadaljuje pri naslednji tarči.
 
-- Potrebuje zastavo funkcije `COMBO_STREAM_CHECKPOINT_ENABLED` (privzeto** izklop** ), `resumeStreamFromCheckpoint: true` v kombinacijah** lasten** config in neprazen `reasoningCheckpointProviders`; lahko prevzame le poznejši cilj navedenega ponudnika. Ne potrebuje `retainReasoningBeforeAnswer`.
-- Obseg je enak zadržanju (pretakanje, zaključki klepeta z eno izbiro, zgodovina navadnega besedila, brez vezane seje ali pripetega modela, zaporedno odpošiljanje).
-- Ena zamenjava na rez, dovoljena z običajnimi vrati, z uporabo ene reže `maxGlobalAttempts`. Odražati mora natančno sidro iz dostavljenega besedila; stranka potem prejme samo tisto, kar sledi. Brez ujemajočega se sidra ali ob kateri koli napaki odjemalec obdrži svojo predpono in dobi prvotno napako.
+- Potrebuje zastavo funkcije `COMBO_STREAM_CHECKPOINT_ENABLED` (privzeto** izklopljeno** ), `resumeStreamFromCheckpoint: true` v kombinacijah** lasten** config in neprazen `reasoningCheckpointProviders`; lahko prevzame le poznejši cilj navedenega ponudnika. Ne potrebuje `retainReasoningBeforeAnswer`.
+- Obseg je enak zadrževanju (pretakanje, zaključki klepeta z eno izbiro, zgodovina navadnega besedila, brez vezane seje ali pripetega modela, zaporedno pošiljanje).
+- Ena zamenjava na rez, dovoljena z običajnimi vrati, z uporabo ene reže `maxGlobalAttempts`. Odražati mora natančno sidro iz dostavljenega besedila; stranka potem prejme le tisto, kar sledi. Brez ujemajočega se sidra ali ob kateri koli napaki odjemalec obdrži svojo predpono in dobi prvotno napako.
 
 Podrobnosti, omejitve in prednost pred nadaljevanjem istega cilja: [`REASONING_REPLAY.md`](REASONING_REPLAY.md#resuming-a-cut-stream-at-the-next-target-opt-in).
 

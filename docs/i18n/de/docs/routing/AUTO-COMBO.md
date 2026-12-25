@@ -310,14 +310,15 @@ Die Option ändert nur die Reihenfolge. Es erhöht nie den `max_tokens` des Clie
 - Eine Anfrage im OpenAI-Format geht an ein Ziel im Claude-Format mit einem Budget für numerisches Denken. Der Übersetzer addiert dieses Budget zu `max_tokens` bis zur Obergrenze des Ziels (`open-sse/translator/request/openai-to-claude/thinkingBudget.ts`).
 - `OMNIROUTE_REASONING_MIN_BUDGET` ist über dem angeforderten Wert eingestellt. OmniRoute erhöht dann `max_tokens` auf diesen Boden, bis zur Obergrenze des Ziels.
 
-Vier Dinge begrenzen die Änderung:
+Fünf Dinge begrenzen die Veränderung:
 
 - Ein Ziel, das so eingestellt ist, dass es nur bei Erschöpfung der Quote vorrückt, behält seinen Platz und kein späteres Ziel bewegt sich vor ihm vorbei.
 - Bei einer `weighted` Combo bewegt sich ein Ziel, dessen Schritt das Gewicht `0` hat, niemals vorwärts. Es bleibt ein Rückfall.
 - Ein Ziel mit einem unbekannten Kontextfenster passiert nie eines, von dem bekannt ist, dass es passt.
+- Kein Ziel wechselt von einer Kontextgruppe in eine andere. Wenn geschätzt wird, dass die Anforderung das bekannte Kontextlimit eines Ziels überschreitet, bilden die passenden Ziele mit einer gespeicherten Kontextüberschreibung eine Gruppe, die den Nur-Katalog-Zielen voraus ist, auch wenn kein Ausgaberaum mehr übrig ist. `priority` und `auto` teilen die Gruppen nur auf, wenn die Schätzung über einer manuellen Kontextüberschreibung liegt, jedoch nicht mehr als das Fünffache davon (`open-sse/services/combo/comboStructure.ts`).
 - `outputLimitAdvisory: true` behält die gespeicherte Reihenfolge bei.
 
-Die Option hat keine Auswirkung auf die Kombinationen `round-robin`, `jev`, `fusion` und `pipeline`. Außerdem werden die Einträge einer Combo, die eine verschachtelte Combo mit `nestedComboMode: "execute"` ausführt, nicht neu angeordnet; Die verschachtelte Kombination folgt ihrer eigenen Einstellung. Bei Strategien wie `cost-optimized`, `least-used` und `random` wird die Prompt-Cache-Affinität später ausgeführt und kann die Ziele erneut neu anordnen.
+Die Option hat keine Auswirkung auf die Kombinationen `round-robin`, `jev`, `fusion` und `pipeline`. Außerdem werden die Einträge einer Combo, die eine verschachtelte Combo mit `nestedComboMode: "execute"` ausführt, nicht neu angeordnet; Die verschachtelte Kombination folgt ihrer eigenen Einstellung. Bei Strategien wie `cost-optimized`, `least-used` und `random` wird die Prompt-Cache-Affinität später ausgeführt und kann die Ziele erneut neu anordnen. In `context-relay` passiert das nur, wenn der Client ein `prompt_cache_key` sendet, auf der obersten Ebene oder in `metadata` (`open-sse/services/combo/targetResolution.ts`).
 
 Wenn `evalRouting` aktiviert ist, können ausgewählte aktuelle Auswertungsergebnisse außerdem Ziele neu anordnen, bevor der Kompatibilitätsfilter ausgeführt wird.
 

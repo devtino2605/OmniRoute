@@ -92,21 +92,21 @@ env vars (`INITIAL_PASSWORD`, `OMNIROUTE_WS_BRIDGE_SECRET`, ਆਦਿ) ਦੇ �
 
 ### CLI ਵਿਕਲਪ
 
-| ਹੁਕਮ                    | ਵਰਣਨ                                                                             |
-| ----------------------- | -------------------------------------------------------------------------------- |
-| `omniroute`             | ਸਰਵਰ ਸਟਾਰਟ ਕਰੋ (`PORT=20128`, API ਅਤੇ ਡੈਸ਼ਬੋਰਡ ਇੱਕੋ ਪੋਰਟ 'ਤੇ)                    |
-| `omniroute setup`       | ਪਾਸਵਰਡ ਅਤੇ ਪਹਿਲੇ ਪ੍ਰਦਾਤਾ ਲਈ ਮਾਰਗਦਰਸ਼ਨ CLI ਆਨਬੋਰਡਿੰਗ                              |
-| `omniroute doctor`      | ਸਰਵਰ ਨੂੰ ਸ਼ੁਰੂ ਕੀਤੇ ਬਿਨਾਂ ਸਥਾਨਕ ਸਿਹਤ ਜਾਂਚਾਂ ਚਲਾਓ                                 |
-| `omniroute providers`   | CLI ਤੋਂ ਖੋਜੋ, ਸੂਚੀਬੱਧ ਕਰੋ, ਪ੍ਰਮਾਣਿਤ ਕਰੋ ਅਤੇ ਪ੍ਰਦਾਤਾਵਾਂ ਦੀ ਜਾਂਚ ਕਰੋ               |
-| `omniroute config`      | CLI ਟੂਲ ਕੌਂਫਿਗਰੇਸ਼ਨ — ਸੂਚੀ, ਪ੍ਰਾਪਤ ਕਰੋ, ਸੈੱਟ ਕਰੋ, ਸੰਰਚਨਾ ਪ੍ਰਮਾਣਿਤ ਕਰੋ            |
-| `omniroute status`      | ਔਫਲਾਈਨ ਸਥਿਤੀ ਡੈਸ਼ਬੋਰਡ — ਸੰਸਕਰਣ, DB, ਟੂਲ, ਸੰਰਚਨਾ                                  |
-| `omniroute logs`        | API ਤੋਂ ਸਟ੍ਰੀਮ ਵਰਤੋਂ ਲੌਗਸ ( `--follow` ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ)                         |
-| `omniroute update`      | OmniRoute ਅੱਪਡੇਟ ਦੀ ਜਾਂਚ ਕਰੋ ਜਾਂ ਲਾਗੂ ਕਰੋ                                        |
+| ਹੁਕਮ                     | ਵਰਣਨ                                                             |
+| ----------------------- | ---------------------------------------------------------------- |
+| `omniroute`             | ਸਰਵਰ ਸਟਾਰਟ ਕਰੋ (`PORT=20128`, API ਅਤੇ ਡੈਸ਼ਬੋਰਡ ਇੱਕੋ ਪੋਰਟ 'ਤੇ)             |
+| `omniroute setup`       | ਪਾਸਵਰਡ ਅਤੇ ਪਹਿਲੇ ਪ੍ਰਦਾਤਾ ਲਈ ਮਾਰਗਦਰਸ਼ਨ CLI ਆਨਬੋਰਡਿੰਗ                    |
+| `omniroute doctor`      | ਸਰਵਰ ਨੂੰ ਸ਼ੁਰੂ ਕੀਤੇ ਬਿਨਾਂ ਸਥਾਨਕ ਸਿਹਤ ਜਾਂਚਾਂ ਚਲਾਓ                          |
+| `omniroute providers`   | CLI ਤੋਂ ਖੋਜੋ, ਸੂਚੀਬੱਧ ਕਰੋ, ਪ੍ਰਮਾਣਿਤ ਕਰੋ ਅਤੇ ਪ੍ਰਦਾਤਾਵਾਂ ਦੀ ਜਾਂਚ ਕਰੋ             |
+| `omniroute config`      | CLI ਟੂਲ ਕੌਂਫਿਗਰੇਸ਼ਨ — ਸੂਚੀ, ਪ੍ਰਾਪਤ ਕਰੋ, ਸੈੱਟ ਕਰੋ, ਸੰਰਚਨਾ ਪ੍ਰਮਾਣਿਤ ਕਰੋ          |
+| `omniroute status`      | ਔਫਲਾਈਨ ਸਥਿਤੀ ਡੈਸ਼ਬੋਰਡ — ਸੰਸਕਰਣ, DB, ਟੂਲ, ਸੰਰਚਨਾ                        |
+| `omniroute logs`        | API ਤੋਂ ਸਟ੍ਰੀਮ ਵਰਤੋਂ ਲੌਗਸ ( `--follow` ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ)                |
+| `omniroute update`      | OmniRoute ਅੱਪਡੇਟ ਦੀ ਜਾਂਚ ਕਰੋ ਜਾਂ ਲਾਗੂ ਕਰੋ                               |
 | `omniroute provider`    | ਪ੍ਰਦਾਤਾ ਕਨੈਕਸ਼ਨਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ — ਜੋੜੋ, ਸੂਚੀਬੱਧ ਕਰੋ, ਹਟਾਓ, ਟੈਸਟ ਕਰੋ, ਡਿਫੌਲਟ ਕਰੋ |
-| `omniroute --port 3000` | canonical/API ਪੋਰਟ ਨੂੰ 3000 'ਤੇ ਸੈੱਟ ਕਰੋ                                         |
-| `omniroute --mcp`       | MCP ਸਰਵਰ ਸ਼ੁਰੂ ਕਰੋ (stdio ਟ੍ਰਾਂਸਪੋਰਟ)                                            |
-| `omniroute --no-open`   | ਬ੍ਰਾਊਜ਼ਰ ਨੂੰ ਆਟੋ-ਓਪਨ ਨਾ ਕਰੋ                                                      |
-| `omniroute --help`      | ਮਦਦ ਦਿਖਾਓ                                                                        |
+| `omniroute --port 3000` | canonical/API ਪੋਰਟ ਨੂੰ 3000 'ਤੇ ਸੈੱਟ ਕਰੋ                                |
+| `omniroute --mcp`       | MCP ਸਰਵਰ ਸ਼ੁਰੂ ਕਰੋ (stdio ਟ੍ਰਾਂਸਪੋਰਟ)                                   |
+| `omniroute --no-open`   | ਬ੍ਰਾਊਜ਼ਰ ਨੂੰ ਆਟੋ-ਓਪਨ ਨਾ ਕਰੋ                                            |
+| `omniroute --help`      | ਮਦਦ ਦਿਖਾਓ                                                        |
 
 ਸਿਰਲੇਖ ਰਹਿਤ ਸੈੱਟਅੱਪ ਨੂੰ ਫਲੈਗ ਜਾਂ ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ ਨਾਲ ਸਕ੍ਰਿਪਟ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ:
 
@@ -142,43 +142,44 @@ omniroute providers validate
 
 ### 1) ਪ੍ਰਦਾਤਾਵਾਂ ਨੂੰ ਕਨੈਕਟ ਕਰੋ ਅਤੇ API ਕੁੰਜੀ ਬਣਾਓ
 
-1. Dashboard → `Providers` ਖੋਲ੍ਹੋ ਅਤੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪ੍ਰਦਾਤਾ (OAuth ਜਾਂ API ਕੁੰਜੀ) ਕਨੈਕਟ ਕਰੋ।
-2. Dashboard → `Endpoints` ਖੋਲ੍ਹੋ ਅਤੇ ਇੱਕ API ਕੁੰਜੀ ਬਣਾਓ।
-3. (ਵਿਕਲਪਿਕ) Dashboard → `Combos` ਖੋਲ੍ਹੋ ਅਤੇ ਆਪਣੀ ਫਾਲਬੈਕ ਲੜੀ ਸੈੱਟ ਕਰੋ।
+1. ਡੈਸ਼ਬੋਰਡ → `Providers` ਖੋਲ੍ਹੋ ਅਤੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਪ੍ਰਦਾਤਾ (OAuth ਜਾਂ API ਕੁੰਜੀ) ਨਾਲ ਜੁੜੋ।
+2. ਡੈਸ਼ਬੋਰਡ → `Endpoints` ਖੋਲ੍ਹੋ ਅਤੇ ਇੱਕ API ਕੁੰਜੀ ਬਣਾਓ।
+3. (ਵਿਕਲਪਿਕ) ਡੈਸ਼ਬੋਰਡ → `Combos` ਖੋਲ੍ਹੋ ਅਤੇ ਆਪਣੀ ਫਾਲਬੈਕ ਚੇਨ ਸੈਟ ਕਰੋ।
 
-### 2) ਆਪਣੇ ਕੋਡਿੰਗ ਟੂਲ ਨੂੰ ਨਿਰਧਾਰਤ ਕਰੋ
-
-```txt
-ਮੂਲ URL: http://localhost:20128/v1
-API ਕੁੰਜੀ:  [Endpoint ਪੰਨੇ ਤੋਂ ਕਾਪੀ ਕਰੋ]
-ਮਾਡਲ:    if/qwen3.8-max-preview (ਜਾਂ ਕੋਈ ਵੀ ਪ੍ਰਦਾਤਾ/ਮਾਡਲ ਪ੍ਰੀਫਿਕਸ)
-```
-
-ਜੇ ਤੁਹਾਡਾ ਐਡੀਟਰ `Authorization: Bearer ...` ਨਹੀਂ ਭੇਜ ਸਕਦਾ, ਤਾਂ ਇਸ ਦੀ ਬਜਾਏ ਟੋਕਨ-ਯੁਕਤ ਅਨੁਕੂਲਤਾ ਮੂਲ ਵਰਤੋ:
+### 2) ਆਪਣਾ ਕੋਡਿੰਗ ਟੂਲ ਪੁਆਇੰਟ ਕਰੋ
 
 ```txt
-ਮੂਲ URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/
-ਮਾਡਲ URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/models
-ਚੈਟ URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
-Ollama ਟੈਗ URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
+Base URL: http://localhost:20128/v1
+API Key:  [copy from Endpoint page]
+Model:    if/qwen3.8-max-preview (or any provider/model prefix)
 ```
 
-Claude Code, Codex CLI, Cursor, Cline, OpenClaw, OpenCode ਅਤੇ OpenAI-ਅਨੁਕੂਲ SDKs ਨਾਲ ਕੰਮ ਕਰਦਾ ਹੈ।
+ਜੇਕਰ ਤੁਹਾਡਾ ਸੰਪਾਦਕ `Authorization: Bearer ...` ਨਹੀਂ ਭੇਜ ਸਕਦਾ, ਤਾਂ ਇਸਦੀ ਬਜਾਏ ਟੋਕਨਾਈਜ਼ਡ ਅਨੁਕੂਲਤਾ ਅਧਾਰ ਦੀ ਵਰਤੋਂ ਕਰੋ:
 
-#### `setup-*` ਨਾਲ ਸਵੈਚਾਲਿਤ ਸੰਰਚਨਾ ਕਰੋ
+```txt
+Base URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/
+Models URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/models
+Chat URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
+Ollama Tags URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
+```
 
-ਮੂਲ URL ਅਤੇ ਕੁੰਜੀ ਨੂੰ ਹੱਥੀਂ ਪੇਸਟ ਕਰਨ ਦੀ ਬਜਾਏ, OmniRoute ਨੂੰ ਲਾਈਵ ਮਾਡਲ ਕੈਟਾਲਾਗ ਤੋਂ ਹਰੇਕ ਟੂਲ ਦੀ
-ਆਪਣੀ ਸੰਰਚਨਾ ਲਿਖਣ ਦਿਓ। ਹਰੇਕ ਟੂਲ ਲਈ ਇੱਕ ਕਮਾਂਡ:
+ਬੇਨਤੀ ਲੌਗ ਅਤੇ ਵਰਤੋਂ ਇਤਿਹਾਸ ਇਹਨਾਂ ਮਾਰਗਾਂ ਨੂੰ ਕੁੰਜੀ ਦੀ ਥਾਂ 'ਤੇ `[redacted]` ਨਾਲ ਸਟੋਰ ਕਰਦਾ ਹੈ। OmniRoute ਦੇ ਸਾਹਮਣੇ ਇੱਕ ਰਿਵਰਸ ਪ੍ਰੌਕਸੀ ਜਾਂ ਇੱਕ ਐਕਸੈਸ ਲੌਗ ਅਜੇ ਵੀ ਪੂਰਾ URL ਦੇਖਦਾ ਹੈ, ਇਸਲਈ `Authorization` ਹੈਡਰ ਨੂੰ ਤਰਜੀਹ ਦਿਓ ਜਦੋਂ ਵੀ ਸੰਪਾਦਕ ਇਸਨੂੰ ਭੇਜ ਸਕਦਾ ਹੈ।
+
+Claude ਕੋਡ, Codex CLI, Cursor, Cline, OpenClaw, OpenCode, ਅਤੇ OpenAI- ਅਨੁਕੂਲ SDKs ਨਾਲ ਕੰਮ ਕਰਦਾ ਹੈ।
+
+#### `setup-*` ਨਾਲ ਸਵੈ-ਸੰਰਚਨਾ ਕਰੋ
+
+ਬੇਸ URL ਅਤੇ ਕੁੰਜੀ ਨੂੰ ਹੱਥ ਨਾਲ ਚਿਪਕਾਉਣ ਦੀ ਬਜਾਏ, OmniRoute ਲਾਈਵ ਮਾਡਲ ਕੈਟਾਲਾਗ ਤੋਂ ਹਰੇਕ ਟੂਲ ਦੀ ਆਪਣੀ ਸੰਰਚਨਾ ਲਿਖਣ ਦਿਓ। ਪ੍ਰਤੀ ਟੂਲ ਇੱਕ ਕਮਾਂਡ:
 
 ```bash
-omniroute setup-codex        # ~/.codex/<name>.config.toml ਪ੍ਰੋਫ਼ਾਈਲਾਂ
+omniroute setup-codex        # ~/.codex/<name>.config.toml profiles
 omniroute setup-claude       # ~/.claude/profiles/<name>/settings.json
-omniroute setup-opencode     # ~/.config/opencode/opencode.json (OpenAI-ਅਨੁਕੂਲ)
-omniroute setup-cline        # Cline CLI + VS Code ਐਕਸਟੈਂਸ਼ਨ ਸੈਟਿੰਗਾਂ
+omniroute setup-opencode     # ~/.config/opencode/opencode.json (openai-compatible)
+omniroute setup-cline        # Cline CLI + VS Code extension settings
 omniroute setup-kilo         # Kilo Code
 omniroute setup-continue     # ~/.continue/config.yaml (Continue / cn)
-omniroute setup-cursor       # Cursor ਦੇ ਇਨ-ਐਪ ਪੜਾਅ ਪ੍ਰਿੰਟ ਕਰਦਾ ਹੈ
-omniroute setup-roo          # Roo Code ਇੰਪੋਰਟ + autoImport ਪੁਆਇੰਟਰ
+omniroute setup-cursor       # prints Cursor's in-app steps
+omniroute setup-roo          # Roo Code import + autoImport pointer
 omniroute setup-crush        # ~/.config/crush/crush.json
 omniroute setup-zed          # ~/.config/zed/settings.json (openai_compatible)
 omniroute setup-goose        # ~/.config/goose/config.yaml
@@ -186,16 +187,11 @@ omniroute setup-aider        # ~/.aider.conf.yml
 omniroute setup-qwen         # ~/.qwen/settings.json + ~/.qwen/.env
 ```
 
-ਹਰੇਕ ਕਮਾਂਡ ਇੱਕ ਸਥਾਨਕ ਟੂਲ ਨੂੰ ਇੱਕ **ਰਿਮੋਟ** OmniRoute ਲਈ ਸੰਰਚਿਤ ਕਰਨ ਵਾਸਤੇ `--remote <url> --api-key <key>`
-ਸਵੀਕਾਰ ਕਰਦੀ ਹੈ, ਅਤੇ ਪੂਰਵ-ਝਲਕ ਲਈ `--dry-run` ਵੀ ਸਵੀਕਾਰ ਕਰਦੀ ਹੈ। ਸਹੀ env ਇੰਜੈਕਟ ਕਰਕੇ ਅਤੇ ਬਿਲਕੁਲ ਵੀ
-ਸੰਰਚਨਾ ਲਿਖੇ ਬਿਨਾਂ CLI ਚਲਾਉਣ ਲਈ, ਆਮ ਲਾਂਚਰ `omniroute run <target>` (claude, codex, aider, goose, opencode, qwen, gemini)
-ਵਰਤੋ; ਪੁਰਾਣੇ ਪ੍ਰਤੀ-ਟੂਲ ਲਾਂਚਰ `omniroute launch` (Claude Code) ਅਤੇ
-`omniroute launch-codex` (Codex) ਅਜੇ ਵੀ ਉਪਲਬਧ ਹਨ।
+ਹਰੇਕ ਇੱਕ ਦੇ ਵਿਰੁੱਧ ਇੱਕ ਸਥਾਨਕ ਟੂਲ ਨੂੰ ਸੰਰਚਿਤ ਕਰਨ ਲਈ `--remote <url> --api-key <key>` ਸਵੀਕਾਰ ਕਰਦਾ ਹੈ** ਰਿਮੋਟ** ਝਲਕ ਲਈ OmniRoute, ਪਲੱਸ `--dry-run` । ਇੱਕ CLI ਸਹੀ env ਟੀਕੇ ਦੇ ਨਾਲ ਲਾਂਚ ਕਰਨ ਲਈ ਅਤੇ ਕੋਈ ਵੀ ਸੰਰਚਨਾ ਨਹੀਂ ਲਿਖੀ ਗਈ, ਜੈਨਰਿਕ ਲਾਂਚਰ `omniroute run <target>` (ਕਲਾਡ, ਕੋਡੈਕਸ, ਏਡਰ, ਹੰਸ, ਓਪਨਕੋਡ, ਕਿਵੇਨ, ਜੇਮਿਨੀ) ਦੀ ਵਰਤੋਂ ਕਰੋ; ਲੀਗੇਸੀ ਪ੍ਰਤੀ-ਟੂਲ ਲਾਂਚਰ `omniroute launch` (Claude ਕੋਡ) ਅਤੇ `omniroute launch-codex` (Codex) ਉਪਲਬਧ ਹਨ।
 
-ਪੂਰੀ ਸਾਰਣੀ ਲਈ (ਹਰੇਕ ਕਮਾਂਡ ਕੀ ਲਿਖਦੀ ਹੈ, ਹਰ ਫਲੈਗ, ਸਥਾਨਕ ਬਨਾਮ ਰਿਮੋਟ, ਮੂਲ-URL
-`/v1` ਰਵਾਇਤਾਂ), **[CLI ਇੰਟੀਗ੍ਰੇਸ਼ਨਾਂ](./CLI-INTEGRATIONS.md)** ਵੇਖੋ।
+ਪੂਰੀ ਸਾਰਣੀ ਲਈ (ਹਰੇਕ ਕਮਾਂਡ ਕੀ ਲਿਖਦੀ ਹੈ, ਹਰ ਫਲੈਗ, ਸਥਾਨਕ ਬਨਾਮ ਰਿਮੋਟ, ਬੇਸ-URL `/v1` ਸੰਮੇਲਨ), ਵੇਖੋ** [CLI ਏਕੀਕਰਣ](./CLI-INTEGRATIONS.md)** .
 
-ਹਰੇਕ ਟੂਲ ਦੀ ਵਿਸਤ੍ਰਿਤ ਸੰਰਚਨਾ ਲਈ (Claude Code, Codex CLI, Cursor, Cline, OpenClaw, Kilo Code, Copilot ਅਤੇ ਹੋਰ), ਸਮਰਪਿਤ **[CLI ਟੂਲ ਗਾਈਡ](../reference/CLI-TOOLS.md)** ਵੇਖੋ।
+ਵਿਸਤ੍ਰਿਤ ਪ੍ਰਤੀ-ਟੂਲ ਸੰਰਚਨਾ ਲਈ (Claude ਕੋਡ, Codex CLI, Cursor, Cline, OpenClaw, ਕਿਲੋ ਕੋਡ, Copilot, ਅਤੇ ਹੋਰ), ਸਮਰਪਿਤ ਦੇਖੋ** [CLI ਟੂਲ ਗਾਈਡ](../reference/CLI-TOOLS.md)** .
 
 ---
 
@@ -286,10 +282,10 @@ curl -X POST http://localhost:20128/a2a \
 
 ਜ਼ਿਆਦਾਤਰ ਡਿਪਲੌਇਮੈਂਟਾਂ ਲਈ, ਤੁਹਾਨੂੰ ਸਿਰਫ਼ ਇਹਨਾਂ ਦੋ ਵੇਰੀਏਬਲਾਂ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ:
 
-| ਵੇਰੀਏਬਲ                  | ਡਿਫੌਲਟ                          | ਉਦੇਸ਼                                                                                                                                        |
-| ------------------------ | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `REQUEST_TIMEOUT_MS`     | `600000`                        | ਅੱਪਸਟ੍ਰੀਮ ਜਵਾਬ ਸ਼ੁਰੂ ਹੋਣ ਦੇ ਟਾਈਮਆਉਟ, ਲੁਕਵੇਂ Undici ਟਾਈਮਆਉਟਾਂ, TLS ਫਿੰਗਰਪ੍ਰਿੰਟ ਬੇਨਤੀਆਂ ਅਤੇ API ਬ੍ਰਿਜ ਬੇਨਤੀ/ਪ੍ਰੌਕਸੀ ਟਾਈਮਆਉਟਾਂ ਲਈ ਸਾਂਝੀ ਬੇਸਲਾਈਨ |
-| `STREAM_IDLE_TIMEOUT_MS` | `REQUEST_TIMEOUT_MS` ਤੋਂ ਪ੍ਰਾਪਤ | OmniRoute ਵੱਲੋਂ SSE ਸਟ੍ਰੀਮ ਨੂੰ ਰੋਕਣ ਤੋਂ ਪਹਿਲਾਂ ਸਟ੍ਰੀਮਿੰਗ ਚੰਕਾਂ ਵਿਚਕਾਰ ਵੱਧ ਤੋਂ ਵੱਧ ਅੰਤਰਾਲ                                                     |
+| ਵੇਰੀਏਬਲ                   | ਡਿਫੌਲਟ                        | ਉਦੇਸ਼                                                                                                                  |
+| ------------------------ | ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `REQUEST_TIMEOUT_MS`     | `600000`                     | ਅੱਪਸਟ੍ਰੀਮ ਜਵਾਬ ਸ਼ੁਰੂ ਹੋਣ ਦੇ ਟਾਈਮਆਉਟ, ਲੁਕਵੇਂ Undici ਟਾਈਮਆਉਟਾਂ, TLS ਫਿੰਗਰਪ੍ਰਿੰਟ ਬੇਨਤੀਆਂ ਅਤੇ API ਬ੍ਰਿਜ ਬੇਨਤੀ/ਪ੍ਰੌਕਸੀ ਟਾਈਮਆਉਟਾਂ ਲਈ ਸਾਂਝੀ ਬੇਸਲਾਈਨ |
+| `STREAM_IDLE_TIMEOUT_MS` | `REQUEST_TIMEOUT_MS` ਤੋਂ ਪ੍ਰਾਪਤ | OmniRoute ਵੱਲੋਂ SSE ਸਟ੍ਰੀਮ ਨੂੰ ਰੋਕਣ ਤੋਂ ਪਹਿਲਾਂ ਸਟ੍ਰੀਮਿੰਗ ਚੰਕਾਂ ਵਿਚਕਾਰ ਵੱਧ ਤੋਂ ਵੱਧ ਅੰਤਰਾਲ                                                |
 
 ਪਿਛਲੀ ਅਨੁਕੂਲਤਾ ਬਰਕਰਾਰ ਰੱਖੀ ਗਈ ਹੈ: ਮੌਜੂਦਾ `FETCH_TIMEOUT_MS`, `API_BRIDGE_PROXY_TIMEOUT_MS`, ਅਤੇ ਹੋਰ ਪ੍ਰਤੀ-ਲੇਅਰ ਟਾਈਮਆਉਟ ਵੇਰੀਏਬਲ ਅਜੇ ਵੀ ਕੰਮ ਕਰਦੇ ਹਨ ਅਤੇ ਸਾਂਝੀ ਬੇਸਲਾਈਨ ਨੂੰ ਓਵਰਰਾਈਡ ਕਰਦੇ ਹਨ।
 
@@ -301,19 +297,19 @@ Claude Code-ਅਨੁਕੂਲ ਅੱਪਸਟ੍ਰੀਮਾਂ (`anthropic-com
 
 ### ਉੱਨਤ ਟਾਈਮਆਉਟ ਓਵਰਰਾਈਡ
 
-| ਵੇਰੀਏਬਲ                                  | ਡਿਫੌਲਟ                                       | ਉਦੇਸ਼                                                                      |
-| ---------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------- |
-| `FETCH_TIMEOUT_MS`                       | `REQUEST_TIMEOUT_MS` ਤੋਂ ਪ੍ਰਾਪਤ              | ਜਵਾਬ ਦੇ ਹੈਡਰ ਆਉਣ ਤੱਕ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ ਅੱਪਸਟ੍ਰੀਮ ਜਵਾਬ-ਸ਼ੁਰੂਆਤ ਟਾਈਮਆਉਟ         |
-| `FETCH_HEADERS_TIMEOUT_MS`               | `FETCH_TIMEOUT_MS` ਤੋਂ ਪ੍ਰਾਪਤ                | ਅੱਪਸਟ੍ਰੀਮ ਜਵਾਬ ਦੇ ਹੈਡਰ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ Undici ਦੀ ਸਮਾਂ-ਸੀਮਾ                   |
-| `FETCH_BODY_TIMEOUT_MS`                  | `FETCH_TIMEOUT_MS` ਤੋਂ ਪ੍ਰਾਪਤ                | ਅੱਪਸਟ੍ਰੀਮ ਬੌਡੀ ਚੰਕਾਂ ਵਿਚਕਾਰ Undici ਦੀ ਸਮਾਂ-ਸੀਮਾ (`0` ਇਸਨੂੰ ਅਸਮਰੱਥ ਕਰਦਾ ਹੈ) |
-| `FETCH_CONNECT_TIMEOUT_MS`               | `30000`                                      | Undici TCP ਕਨੈਕਟ ਟਾਈਮਆਉਟ                                                   |
-| `FETCH_KEEPALIVE_TIMEOUT_MS`             | `4000`                                       | Undici ਨਿਸ਼ਕਿਰਿਆ keep-alive ਸਾਕਟ ਟਾਈਮਆਉਟ                                   |
-| `TLS_CLIENT_TIMEOUT_MS`                  | `FETCH_TIMEOUT_MS` ਤੋਂ ਪ੍ਰਾਪਤ                | `wreq-js` ਰਾਹੀਂ ਕੀਤੀਆਂ TLS ਫਿੰਗਰਪ੍ਰਿੰਟ ਬੇਨਤੀਆਂ ਲਈ ਟਾਈਮਆਉਟ                  |
-| `API_BRIDGE_PROXY_TIMEOUT_MS`            | `REQUEST_TIMEOUT_MS` ਜਾਂ `600000` ਤੋਂ ਪ੍ਰਾਪਤ | API ਪੋਰਟ ਤੋਂ ਡੈਸ਼ਬੋਰਡ ਪੋਰਟ ਵੱਲ `/v1` ਪ੍ਰੌਕਸੀ ਫਾਰਵਰਡਿੰਗ ਲਈ ਟਾਈਮਆਉਟ          |
-| `API_BRIDGE_SERVER_REQUEST_TIMEOUT_MS`   | `max(API_BRIDGE_PROXY_TIMEOUT_MS, 300000)`   | API ਬ੍ਰਿਜ ਸਰਵਰ 'ਤੇ ਆਉਣ ਵਾਲੀ ਬੇਨਤੀ ਦਾ ਟਾਈਮਆਉਟ                               |
-| `API_BRIDGE_SERVER_HEADERS_TIMEOUT_MS`   | `60000`                                      | API ਬ੍ਰਿਜ ਸਰਵਰ 'ਤੇ ਆਉਣ ਵਾਲੇ ਹੈਡਰ ਦਾ ਟਾਈਮਆਉਟ                                |
-| `API_BRIDGE_SERVER_KEEPALIVE_TIMEOUT_MS` | `5000`                                       | API ਬ੍ਰਿਜ ਸਰਵਰ 'ਤੇ keep-alive ਟਾਈਮਆਉਟ                                      |
-| `API_BRIDGE_SERVER_SOCKET_TIMEOUT_MS`    | `0`                                          | API ਬ੍ਰਿਜ ਸਰਵਰ 'ਤੇ ਸਾਕਟ ਨਿਸ਼ਕਿਰਿਆਤਾ ਟਾਈਮਆਉਟ (`0` ਇਸਨੂੰ ਅਸਮਰੱਥ ਕਰਦਾ ਹੈ)     |
+| ਵੇਰੀਏਬਲ                                   | ਡਿਫੌਲਟ                                      | ਉਦੇਸ਼                                                              |
+| ---------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------- |
+| `FETCH_TIMEOUT_MS`                       | `REQUEST_TIMEOUT_MS` ਤੋਂ ਪ੍ਰਾਪਤ               | ਜਵਾਬ ਦੇ ਹੈਡਰ ਆਉਣ ਤੱਕ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ ਅੱਪਸਟ੍ਰੀਮ ਜਵਾਬ-ਸ਼ੁਰੂਆਤ ਟਾਈਮਆਉਟ       |
+| `FETCH_HEADERS_TIMEOUT_MS`               | `FETCH_TIMEOUT_MS` ਤੋਂ ਪ੍ਰਾਪਤ                 | ਅੱਪਸਟ੍ਰੀਮ ਜਵਾਬ ਦੇ ਹੈਡਰ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ Undici ਦੀ ਸਮਾਂ-ਸੀਮਾ               |
+| `FETCH_BODY_TIMEOUT_MS`                  | `FETCH_TIMEOUT_MS` ਤੋਂ ਪ੍ਰਾਪਤ                 | ਅੱਪਸਟ੍ਰੀਮ ਬੌਡੀ ਚੰਕਾਂ ਵਿਚਕਾਰ Undici ਦੀ ਸਮਾਂ-ਸੀਮਾ (`0` ਇਸਨੂੰ ਅਸਮਰੱਥ ਕਰਦਾ ਹੈ) |
+| `FETCH_CONNECT_TIMEOUT_MS`               | `30000`                                    | Undici TCP ਕਨੈਕਟ ਟਾਈਮਆਉਟ                                          |
+| `FETCH_KEEPALIVE_TIMEOUT_MS`             | `4000`                                     | Undici ਨਿਸ਼ਕਿਰਿਆ keep-alive ਸਾਕਟ ਟਾਈਮਆਉਟ                          |
+| `TLS_CLIENT_TIMEOUT_MS`                  | `FETCH_TIMEOUT_MS` ਤੋਂ ਪ੍ਰਾਪਤ                 | `wreq-js` ਰਾਹੀਂ ਕੀਤੀਆਂ TLS ਫਿੰਗਰਪ੍ਰਿੰਟ ਬੇਨਤੀਆਂ ਲਈ ਟਾਈਮਆਉਟ               |
+| `API_BRIDGE_PROXY_TIMEOUT_MS`            | `REQUEST_TIMEOUT_MS` ਜਾਂ `600000` ਤੋਂ ਪ੍ਰਾਪਤ   | API ਪੋਰਟ ਤੋਂ ਡੈਸ਼ਬੋਰਡ ਪੋਰਟ ਵੱਲ `/v1` ਪ੍ਰੌਕਸੀ ਫਾਰਵਰਡਿੰਗ ਲਈ ਟਾਈਮਆਉਟ           |
+| `API_BRIDGE_SERVER_REQUEST_TIMEOUT_MS`   | `max(API_BRIDGE_PROXY_TIMEOUT_MS, 300000)` | API ਬ੍ਰਿਜ ਸਰਵਰ 'ਤੇ ਆਉਣ ਵਾਲੀ ਬੇਨਤੀ ਦਾ ਟਾਈਮਆਉਟ                        |
+| `API_BRIDGE_SERVER_HEADERS_TIMEOUT_MS`   | `60000`                                    | API ਬ੍ਰਿਜ ਸਰਵਰ 'ਤੇ ਆਉਣ ਵਾਲੇ ਹੈਡਰ ਦਾ ਟਾਈਮਆਉਟ                          |
+| `API_BRIDGE_SERVER_KEEPALIVE_TIMEOUT_MS` | `5000`                                     | API ਬ੍ਰਿਜ ਸਰਵਰ 'ਤੇ keep-alive ਟਾਈਮਆਉਟ                              |
+| `API_BRIDGE_SERVER_SOCKET_TIMEOUT_MS`    | `0`                                        | API ਬ੍ਰਿਜ ਸਰਵਰ 'ਤੇ ਸਾਕਟ ਨਿਸ਼ਕਿਰਿਆਤਾ ਟਾਈਮਆਉਟ (`0` ਇਸਨੂੰ ਅਸਮਰੱਥ ਕਰਦਾ ਹੈ)  |
 
 > **ਨੋਟ:** ਸਟ੍ਰੀਮਿੰਗ ਬੇਨਤੀਆਂ ਲਈ, `FETCH_TIMEOUT_MS` ਸਿਰਫ਼ ਕਨੈਕਸ਼ਨ ਸੈੱਟਅੱਪ / ਪਹਿਲੇ ਅੱਪਸਟ੍ਰੀਮ ਜਵਾਬ ਦੀ ਉਡੀਕ ਨੂੰ ਕਵਰ ਕਰਦਾ ਹੈ। ਸਟ੍ਰੀਮ ਸਰਗਰਮ ਹੋ ਜਾਣ ਤੋਂ ਬਾਅਦ, OmniRoute ਸਿਰਫ਼ ਅਸਲ ਰੁਕਾਵਟ (`STREAM_IDLE_TIMEOUT_MS`) ਜਾਂ Undici ਬੌਡੀ ਨਿਸ਼ਕਿਰਿਆਤਾ (`FETCH_BODY_TIMEOUT_MS`) ਹੋਣ 'ਤੇ ਹੀ ਇਸਨੂੰ ਰੋਕੇਗਾ।
 
@@ -425,9 +421,9 @@ post_install() {
 
 ## ਅਣਇੰਸਟਾਲ ਕਰਨਾ
 
-| ਕਮਾਂਡ                    | ਕਾਰਵਾਈ                                                                                            |
-| ------------------------ | ------------------------------------------------------------------------------------------------- |
-| `npm run uninstall`      | ਸਿਸਟਮ ਐਪ ਨੂੰ ਹਟਾਉਂਦੀ ਹੈ, ਪਰ `~/.omniroute` ਵਿੱਚ **ਤੁਹਾਡੇ DB ਅਤੇ ਸੰਰਚਨਾਵਾਂ ਨੂੰ ਬਰਕਰਾਰ ਰੱਖਦੀ ਹੈ**।  |
-| `npm run uninstall:full` | ਐਪ ਨੂੰ ਹਟਾਉਂਦੀ ਹੈ ਅਤੇ **ਸਾਰੀਆਂ ਸੰਰਚਨਾਵਾਂ, ਕੁੰਜੀਆਂ ਅਤੇ ਡਾਟਾਬੇਸਾਂ ਨੂੰ ਸਥਾਈ ਤੌਰ 'ਤੇ ਮਿਟਾ ਦਿੰਦੀ ਹੈ**। |
+| ਕਮਾਂਡ                     | ਕਾਰਵਾਈ                                                                             |
+| ------------------------ | ---------------------------------------------------------------------------------- |
+| `npm run uninstall`      | ਸਿਸਟਮ ਐਪ ਨੂੰ ਹਟਾਉਂਦੀ ਹੈ, ਪਰ `~/.omniroute` ਵਿੱਚ **ਤੁਹਾਡੇ DB ਅਤੇ ਸੰਰਚਨਾਵਾਂ ਨੂੰ ਬਰਕਰਾਰ ਰੱਖਦੀ ਹੈ**। |
+| `npm run uninstall:full` | ਐਪ ਨੂੰ ਹਟਾਉਂਦੀ ਹੈ ਅਤੇ **ਸਾਰੀਆਂ ਸੰਰਚਨਾਵਾਂ, ਕੁੰਜੀਆਂ ਅਤੇ ਡਾਟਾਬੇਸਾਂ ਨੂੰ ਸਥਾਈ ਤੌਰ 'ਤੇ ਮਿਟਾ ਦਿੰਦੀ ਹੈ**।      |
 
 > ਸਾਰੇ ਤਰੀਕਿਆਂ ਲਈ ਵਿਸਤ੍ਰਿਤ ਅਣਇੰਸਟਾਲ ਨਿਰਦੇਸ਼ਾਂ ਵਾਸਤੇ, [UNINSTALL.md](./UNINSTALL.md) ਵੇਖੋ।

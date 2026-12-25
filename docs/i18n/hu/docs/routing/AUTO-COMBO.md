@@ -358,14 +358,15 @@ Az opció csak a sorrendet módosítja. Soha nem emeli meg a kliens `max_tokens`
 - Az OpenAI-formátumú kérés egy Claude-formátumú célhoz megy, numerikus gondolkodási költségvetéssel. A fordító hozzáadja ezt a költségvetést `max_tokens` hoz, a cél felső határáig (`open-sse/translator/request/openai-to-claude/thinkingBudget.ts`).
 - `OMNIROUTE_REASONING_MIN_BUDGET` a kért érték fölé van állítva. OmniRoute ezután felemeli `max_tokens` arra a padlóra, egészen a célpont mennyezetéig.
 
-Négy dolog korlátozza a változást:
+Öt dolog korlátozza a változást:
 
 - A csak kvóta kimerülése esetén előrelépésre kitűzött cél megtartja a helyét, későbbi cél nem lép elő.
 - A `weighted` kombóban az a cél, amelynek lépésének súlya `0` soha nem halad előre. Tartalék marad.
 - Az ismeretlen kontextusablakkal rendelkező cél soha nem halad át olyanon, amelyről ismert, hogy illeszkedik.
+- Egyetlen cél sem kerül át egyik kontextuscsoportból a másikba. Ha a kérés a becslések szerint meghaladja a cél ismert kontextuskorlátját, a tárolt kontextusfelülbírálással rendelkező illesztési célok olyan csoportot alkotnak, amely a csak katalógusban lévők előtt marad, még akkor is, ha nincs kimeneti hely. `priority` és `auto` csak akkor osztja fel a csoportokat, ha a becslés meghaladja a manuális kontextus-felülírást, de legfeljebb annak ötszöröse (`open-sse/services/combo/comboStructure.ts`).
 - `outputLimitAdvisory: true` megtartja a mentett sorrendet.
 
-Az opciónak nincs hatása `round-robin`, `jev`, `fusion` és `pipeline` kombinációkban. Nem rendezi át a `nestedComboMode: "execute"` vel beágyazott kombinációt futtató kombó bejegyzéseit sem; a beágyazott kombó a saját beállítását követi. Az olyan stratégiákban, mint `cost-optimized`, `least-used` és `random`, a prompt-cache affinitás később fut, és újra átrendezheti a célokat.
+Az opciónak nincs hatása `round-robin`, `jev`, `fusion` és `pipeline` kombinációkban. Nem rendezi át a `nestedComboMode: "execute"` vel beágyazott kombinációt futtató kombó bejegyzéseit sem; a beágyazott kombó a saját beállítását követi. Az olyan stratégiákban, mint `cost-optimized`, `least-used` és `random`, a prompt-cache affinitás később fut, és újra átrendezheti a célokat. `context-relay` -ben ez csak akkor történik meg, ha az ügyfél `prompt_cache_key` küld, a legfelső szinten vagy `metadata` ban (`open-sse/services/combo/targetResolution.ts`).
 
 Külön, ha `evalRouting` engedélyezve van, a jogosult legutóbbi értékelési eredmények átrendezhetik a célokat a kompatibilitási szűrő lefutása előtt.
 
@@ -454,7 +455,7 @@ A fenti visszatartás kezeli az érvelés közbeni vágást. Egy másik eset, ha
 
 - Szüksége van a `COMBO_STREAM_CHECKPOINT_ENABLED` funkciójelzőre (alapértelmezett** le** ), `resumeStreamFromCheckpoint: true` a kombinációban** saját** config és egy nem üres `reasoningCheckpointProviders`; csak egy listán szereplő szolgáltató későbbi célpontja veheti át. Nem kell hozzá `retainReasoningBeforeAnswer`.
 - A hatókör megegyezik a visszatartáséval (adatfolyam, egyválasztós csevegési befejezések, egyszerű szöveges előzmények, nincs kötött munkamenet vagy rögzített modell, szekvenciális elküldés).
-- Vágásonként egy csere, amelyet a normál kapuk engednek be, egy `maxGlobalAttempts` nyílás használatával. Pontos horgonyt kell visszhangoznia a szállított szövegből; az ügyfél ekkor csak azt kapja meg, ami ezután következik. Megfelelő horgony nélkül vagy bármilyen hiba esetén az ügyfél megtartja előtagját, és megkapja az eredeti hibát.
+- Vágásonként egy csere, amelyet a normál kapuk engednek be, egy `maxGlobalAttempts` nyílás használatával. Pontos horgonyt kell visszhangoznia a szállított szövegből; az ügyfél ekkor csak azt kapja meg, ami ezután következik. Megfelelő horgony nélkül vagy bármilyen hiba esetén az ügyfél megtartja az előtagját, és megkapja az eredeti hibát.
 
 Részletek, korlátok és elsőbbség az azonos célú folytatáshoz képest: [`REASONING_REPLAY.md`](REASONING_REPLAY.md#resuming-a-cut-stream-at-the-next-target-opt-in).
 

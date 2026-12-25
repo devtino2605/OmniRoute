@@ -768,7 +768,7 @@ Tieto kľúče idú do `providerSpecificData` pripojenia (napríklad cez `PUT /a
 
 - `toolNameMaxLength` (celé číslo, 1–1024) — pre pripojenia kompatibilné s formátom chatu OpenAI, ktorých brána odmieta dlhé názvy nástrojov. Dlhšie mená sa odošlú ako krátke aliasy a obnovia sa v odpovedi. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go a Muse Code už aliasy majú viac ako 64 znakov bez nastavenia. Hodnota pripojenia nahrádza predvolenú hodnotu Azure OpenAI / Azure AI Foundry (pripojenie Azure za prísnejšou bránou) a nastavuje limit pre vlastný kompatibilný uzol; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go a Muse Code si zachovávajú svoj limit registra a ignorujú ho.
 - `quotaEndpoint` — koncový bod quota/credits brány, prečítajte si pás kvóty dashboardu a smerovanie s ohľadom na kvóty. Funguje na pripojeniach kompatibilných s OpenAI aj Anthropic; plný tvar je zdokumentovaný v `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: nastavte ho na `"openai-format"` ak chcete, aby klientske značky `cache_control` zostali v požiadavkách vo formáte OpenAI pre upstreamy, ktoré ich akceptujú, ako napríklad proxy kompatibilné LiteLLM alebo Anthropic. Štandardne je vypnutá. Pripojenia kompatibilné s OpenAI to majú aj na palubnej doske, ako** Kontrola vyrovnávacej pamäte** v dialógových oknách Pridať a Upraviť pripojenie. Táto možnosť sama o sebe nestačí. s** Kontrola vyrovnávacej pamäte klienta** v automatickom režime (predvolené nastavenie) sa značky uchovávajú iba pre požiadavky kódu Claude a iba vtedy, keď pripojenie nastaví aj `cache.supportsPromptCaching` na `true`, ako v príklade nižšie. Ak ich chcete zachovať pre každého klienta, vyberte si** Vždy zachovať** namiesto toho. `PUT` nahradí celý objekt `cache`, takže pošlite oba kľúče.
+- `cache.cacheControlPassthrough`: nastavte ho na `"openai-format"` ak chcete, aby klientske značky `cache_control` zostali v požiadavkách vo formáte OpenAI pre upstreamy, ktoré ich akceptujú, ako napríklad proxy kompatibilné LiteLLM alebo Anthropic. Štandardne je vypnutá. Pripojenia kompatibilné s OpenAI to majú aj na palubnej doske, ako** Kontrola vyrovnávacej pamäte** v dialógových oknách Pridať a Upraviť pripojenie. Táto možnosť sama o sebe nestačí. s** Kontrola vyrovnávacej pamäte klienta** v automatickom režime (predvolené nastavenie) sa značky uchovávajú iba pre požiadavky kódu Claude a iba vtedy, keď pripojenie nastaví aj `cache.supportsPromptCaching` na `true`, ako v príklade nižšie. Ak ich chcete zachovať pre každého klienta, nechajte priechod zapnutý a nastavte ho** Kontrola vyrovnávacej pamäte klienta** do** Vždy zachovať** . `PUT` nahradí celý objekt `cache`, takže pošlite oba kľúče.
 
 ```json
 {
@@ -904,7 +904,7 @@ Konfigurovať cez** Dashboard → Nastavenia → Smerovanie** . Prístrojová do
 | **P2C (Sila dvoch možností)** | Vyberie 2 náhodné účty a cesty k zdravšiemu — vyrovnáva záťaž s uvedomením si zdravia                |
 | **Náhodný**                   | Náhodne vyberie účet pre každú požiadavku pomocou Fisher-Yates shuffle                               |
 | **Najmenej používané**        | Smeruje na účet s najstaršou časovou pečiatkou `lastUsedAt`, čím sa návštevnosť rozdeľuje rovnomerne |
-| **Optimalizované náklady**    | Smeruje na účet s najnižšou prioritou, pričom sa optimalizuje pre poskytovateľov s najnižšou cenou   |
+| **Optimalizované náklady**    | Smeruje na účet s najnižšou prioritou, optimalizuje sa pre poskytovateľov s najnižšou cenou          |
 
 **Pokročilé kombinované a automatické stratégie** (konfigurovateľné pre kombináciu alebo cez predpony `auto/*` — pozri [AUTO-COMBO.md](../routing/AUTO-COMBO.md) ):
 
@@ -1050,7 +1050,7 @@ OmniRoute implementuje odolnosť na úrovni poskytovateľa s piatimi komponentmi
 
 5. **Automatická detekcia limitu rýchlosti** — Keď upstream poskytovatelia vrátia explicitné čakacie okná, tieto rady prepíšu chladenie lokálneho pripojenia, keď je toto nastavenie povolené.
 
-**Tip pre profesionálov:** Použite** Zdravie** stránku na kontrolu a resetovanie aktívnych ističov poskytovateľa po výpadku. Stránka Odolnosť mení iba konfiguráciu.
+**Tip pre profesionálov:** Použite** Zdravie** stránku na kontrolu a resetovanie živých ističov poskytovateľa po výpadku. Stránka Odolnosť mení iba konfiguráciu.
 
 ---
 
@@ -1078,7 +1078,7 @@ curl -X POST http://localhost:20128/api/db-backups/import \
 
 **Overenie importu:** Importovaný súbor je overený z hľadiska integrity (kontrola SQLite pragma), požadovaných tabuliek (`provider_connections`, `provider_nodes`, `combos`, `api_keys`) a veľkosti (max 100 MB).
 
-**Systémové klávesy API :** obe sťahovanie vynecháva tajomstvo API kľúčov vlastnených systémom (kľúče, ktoré serverová funkcia vytvára a používa iba v rámci servera). Súbor `.sqlite` a archív majú namiesto toho značku, ktorá nie je tajná, takže po importovaní stiahnutého súboru sa tieto kľúče už nedajú použiť (`required_api_key_unavailable`) a funkcia, ktorá ich vlastní, musí naviazať nový kľúč. Obnovenie zálohy servera podľa id (`POST /api/db-backups`) ich zachová. Bežné kľúče API sa exportujú ako predtým.
+**Systémové klávesy API :** obe sťahovanie vynecháva tajomstvo API kľúčov vlastnených systémom (kľúče, ktoré serverová funkcia vytvára a používa iba vo vnútri servera). Súbor `.sqlite` a archív majú namiesto toho značku, ktorá nie je tajná, takže po importovaní stiahnutého súboru sa tieto kľúče už nedajú použiť (`required_api_key_unavailable`) a funkcia, ktorá ich vlastní, musí naviazať nový kľúč. Obnovenie zálohy servera podľa id (`POST /api/db-backups`) ich zachová. Bežné kľúče API sa exportujú ako predtým.
 
 **Prípady použitia:**
 

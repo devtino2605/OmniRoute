@@ -92,21 +92,21 @@ env vars (`INITIAL_PASSWORD`, `OMNIROUTE_WS_BRIDGE_SECRET`, વગેરે) સ
 
 ### CLI વિકલ્પો
 
-| આદેશ                    | વર્ણન                                                                                |
-| ----------------------- | ------------------------------------------------------------------------------------ |
-| `omniroute`             | સર્વર શરૂ કરો ( સમાન પોર્ટ પર `PORT=20128`, API અને ડેશબોર્ડ)                        |
-| `omniroute setup`       | પાસવર્ડ અને પ્રથમ પ્રદાતા માટે માર્ગદર્શિત CLI ઓનબોર્ડિંગ                            |
-| `omniroute doctor`      | સર્વર શરૂ કર્યા વિના સ્થાનિક આરોગ્ય તપાસો ચલાવો                                      |
-| `omniroute providers`   | CLI માંથી પ્રદાતાઓને શોધો, સૂચિબદ્ધ કરો, માન્ય કરો અને પરીક્ષણ કરો                   |
-| `omniroute config`      | CLI ટૂલ રૂપરેખાંકન — સૂચિ, મેળવો, સેટ કરો, રૂપરેખાઓ માન્ય કરો                        |
-| `omniroute status`      | ઑફલાઇન સ્ટેટસ ડેશબોર્ડ — વર્ઝન, DB, ટૂલ્સ, રૂપરેખા                                   |
-| `omniroute logs`        | API માંથી સ્ટ્રીમ વપરાશ લોગ ( `--follow` ને સપોર્ટ કરે છે)                           |
-| `omniroute update`      | OmniRoute અપડેટ્સ માટે તપાસો અથવા લાગુ કરો                                           |
+| આદેશ                     | વર્ણન                                                                    |
+| ----------------------- | ----------------------------------------------------------------------- |
+| `omniroute`             | સર્વર શરૂ કરો ( સમાન પોર્ટ પર `PORT=20128`, API અને ડેશબોર્ડ)                 |
+| `omniroute setup`       | પાસવર્ડ અને પ્રથમ પ્રદાતા માટે માર્ગદર્શિત CLI ઓનબોર્ડિંગ                        |
+| `omniroute doctor`      | સર્વર શરૂ કર્યા વિના સ્થાનિક આરોગ્ય તપાસો ચલાવો                              |
+| `omniroute providers`   | CLI માંથી પ્રદાતાઓને શોધો, સૂચિબદ્ધ કરો, માન્ય કરો અને પરીક્ષણ કરો              |
+| `omniroute config`      | CLI ટૂલ રૂપરેખાંકન — સૂચિ, મેળવો, સેટ કરો, રૂપરેખાઓ માન્ય કરો                     |
+| `omniroute status`      | ઑફલાઇન સ્ટેટસ ડેશબોર્ડ — વર્ઝન, DB, ટૂલ્સ, રૂપરેખા                               |
+| `omniroute logs`        | API માંથી સ્ટ્રીમ વપરાશ લોગ ( `--follow` ને સપોર્ટ કરે છે)                     |
+| `omniroute update`      | OmniRoute અપડેટ્સ માટે તપાસો અથવા લાગુ કરો                                  |
 | `omniroute provider`    | પ્રદાતા કનેક્શન્સ — ઉમેરો, સૂચિબદ્ધ કરો, દૂર કરો, પરીક્ષણ કરો, ડિફોલ્ટનું સંચાલન કરો |
-| `omniroute --port 3000` | canonical/API પોર્ટને 3000 પર સેટ કરો                                                |
-| `omniroute --mcp`       | MCP સર્વર શરૂ કરો (stdio પરિવહન)                                                     |
-| `omniroute --no-open`   | બ્રાઉઝર ઓટો-ઓપન કરશો નહીં                                                            |
-| `omniroute --help`      | મદદ બતાવો                                                                            |
+| `omniroute --port 3000` | canonical/API પોર્ટને 3000 પર સેટ કરો                                      |
+| `omniroute --mcp`       | MCP સર્વર શરૂ કરો (stdio પરિવહન)                                          |
+| `omniroute --no-open`   | બ્રાઉઝર ઓટો-ઓપન કરશો નહીં                                                 |
+| `omniroute --help`      | મદદ બતાવો                                                               |
 
 હેડલેસ સેટઅપ ફ્લેગ્સ અથવા પર્યાવરણ ચલ સાથે સ્ક્રિપ્ટ કરી શકાય છે:
 
@@ -138,47 +138,48 @@ omniroute providers validate
 
 ---
 
-## CLI સાધન ગોઠવણી
+## CLI ટૂલ રૂપરેખાંકન
 
 ### 1) પ્રદાતાઓને જોડો અને API કી બનાવો
 
-1. Dashboard → `Providers` ખોલો અને ઓછામાં ઓછા એક પ્રદાતાને જોડો (OAuth અથવા API કી).
-2. Dashboard → `Endpoints` ખોલો અને API કી બનાવો.
-3. (વૈકલ્પિક) Dashboard → `Combos` ખોલો અને તમારી ફૉલબૅક શૃંખલા સેટ કરો.
+1. ડેશબોર્ડ → `Providers` ખોલો અને ઓછામાં ઓછા એક પ્રદાતાને કનેક્ટ કરો (OAuth અથવા API કી).
+2. ડેશબોર્ડ → `Endpoints` ખોલો અને API કી બનાવો.
+3. (વૈકલ્પિક) ડેશબોર્ડ → `Combos` ખોલો અને તમારી ફોલબેક ચેન સેટ કરો.
 
-### 2) તમારા કોડિંગ સાધનને નિર્દેશિત કરો
-
-```txt
-મૂળ URL: http://localhost:20128/v1
-API કી:  [Endpoint પેજ પરથી કૉપિ કરો]
-મોડેલ:    if/qwen3.8-max-preview (અથવા કોઈપણ પ્રદાતા/મોડેલ પ્રીફિક્સ)
-```
-
-જો તમારું એડિટર `Authorization: Bearer ...` મોકલી શકતું ન હોય, તો તેના બદલે ટોકનયુક્ત સુસંગતતા બેઝનો ઉપયોગ કરો:
+### 2) તમારું કોડિંગ ટૂલ પોઇન્ટ કરો
 
 ```txt
-મૂળ URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/
-મોડેલ્સ URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/models
-ચૅટ URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
-Ollama ટૅગ્સ URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
+Base URL: http://localhost:20128/v1
+API Key:  [copy from Endpoint page]
+Model:    if/qwen3.8-max-preview (or any provider/model prefix)
 ```
 
-Claude Code, Codex CLI, Cursor, Cline, OpenClaw, OpenCode અને OpenAI-સુસંગત SDKs સાથે કાર્ય કરે છે.
+જો તમારા સંપાદક `Authorization: Bearer ...` મોકલી શકતા નથી, તો તેના બદલે ટોકનાઇઝ્ડ સુસંગતતા આધારનો ઉપયોગ કરો:
 
-#### `setup-*` વડે સ્વચાલિત રીતે ગોઠવો
+```txt
+Base URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/
+Models URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/models
+Chat URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
+Ollama Tags URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
+```
 
-મૂળ URL અને કી હાથથી પેસ્ટ કરવાને બદલે, OmniRoute ને લાઇવ મોડેલ કૅટલૉગમાંથી દરેક સાધનની
-પોતાની ગોઠવણી લખવા દો. દરેક સાધન માટે એક કમાન્ડ:
+વિનંતી લોગ અને ઉપયોગ ઇતિહાસ આ પાથને કીની જગ્યાએ `[redacted]` સાથે સંગ્રહિત કરે છે. OmniRoute ની સામે રિવર્સ પ્રોક્સી અથવા એક્સેસ લોગ હજુ પણ સંપૂર્ણ URL જુએ છે, તેથી જ્યારે પણ એડિટર તેને મોકલી શકે ત્યારે `Authorization` હેડરને પસંદ કરો.
+
+Claude કોડ, Codex CLI, Cursor, Cline, OpenClaw, OpenCode અને OpenAI- સુસંગત SDKs સાથે કામ કરે છે.
+
+#### `setup-*` સાથે સ્વતઃ રૂપરેખાંકિત કરો
+
+આધાર URL અને કીને હાથથી પેસ્ટ કરવાને બદલે, OmniRoute લાઇવ મોડલ કેટલોગમાંથી દરેક ટૂલની પોતાની રૂપરેખા લખવા દો. ટૂલ દીઠ એક આદેશ:
 
 ```bash
-omniroute setup-codex        # ~/.codex/<name>.config.toml પ્રોફાઇલ્સ
+omniroute setup-codex        # ~/.codex/<name>.config.toml profiles
 omniroute setup-claude       # ~/.claude/profiles/<name>/settings.json
-omniroute setup-opencode     # ~/.config/opencode/opencode.json (openai-સુસંગત)
-omniroute setup-cline        # Cline CLI + VS Code એક્સ્ટેન્શન સેટિંગ્સ
+omniroute setup-opencode     # ~/.config/opencode/opencode.json (openai-compatible)
+omniroute setup-cline        # Cline CLI + VS Code extension settings
 omniroute setup-kilo         # Kilo Code
 omniroute setup-continue     # ~/.continue/config.yaml (Continue / cn)
-omniroute setup-cursor       # Cursorનાં ઍપની અંદરનાં પગલાં પ્રિન્ટ કરે છે
-omniroute setup-roo          # Roo Code ઇમ્પોર્ટ + autoImport પોઇન્ટર
+omniroute setup-cursor       # prints Cursor's in-app steps
+omniroute setup-roo          # Roo Code import + autoImport pointer
 omniroute setup-crush        # ~/.config/crush/crush.json
 omniroute setup-zed          # ~/.config/zed/settings.json (openai_compatible)
 omniroute setup-goose        # ~/.config/goose/config.yaml
@@ -186,16 +187,11 @@ omniroute setup-aider        # ~/.aider.conf.yml
 omniroute setup-qwen         # ~/.qwen/settings.json + ~/.qwen/.env
 ```
 
-દરેક કમાન્ડ સ્થાનિક સાધનને **રિમોટ** OmniRoute સામે ગોઠવવા માટે `--remote <url> --api-key <key>` સ્વીકારે છે, તેમજ પૂર્વાવલોકન માટે `--dry-run` સ્વીકારે છે. યોગ્ય
-env ઇન્જેક્ટ કરીને અને કોઈપણ ગોઠવણી લખ્યા વિના CLI શરૂ કરવા માટે, સામાન્ય લૉન્ચર
-`omniroute run <target>` (claude, codex, aider, goose, opencode, qwen, gemini) નો ઉપયોગ કરો;
-જૂના દરેક-સાધન માટેના લૉન્ચર્સ `omniroute launch` (Claude Code) અને
-`omniroute launch-codex` (Codex) હજી પણ ઉપલબ્ધ છે.
+દરેક એક સ્થાનિક સાધનને a સામે ગોઠવવા માટે `--remote <url> --api-key <key>` સ્વીકારે છે** દૂરસ્થ** પૂર્વાવલોકન માટે OmniRoute, વત્તા `--dry-run`. જમણી એન્વ ઇન્જેક્ટ સાથે CLI લૉન્ચ કરવા માટે અને કોઈ પણ રૂપરેખા લખેલી નથી, સામાન્ય લોન્ચર `omniroute run <target>` (claude, codex, aider, goose, opencode, qwen, gemini) નો ઉપયોગ કરો; `omniroute launch` (Claude કોડ) અને `omniroute launch-codex` (Codex) પ્રતિ-ટૂલ લૉન્ચર્સ લેગસી ઉપલબ્ધ રહે છે.
 
-સંપૂર્ણ કોષ્ટક માટે (દરેક કમાન્ડ શું લખે છે, દરેક ફ્લૅગ, સ્થાનિક વિરુદ્ધ રિમોટ, મૂળ-URL
-`/v1` પ્રણાલીઓ), **[CLI એકીકરણો](./CLI-INTEGRATIONS.md)** જુઓ.
+સંપૂર્ણ કોષ્ટક માટે (દરેક આદેશ શું લખે છે, દરેક ધ્વજ, સ્થાનિક વિ રિમોટ, આધાર-URL `/v1` સંમેલનો), જુઓ** [CLI એકીકરણ](./CLI-INTEGRATIONS.md)** .
 
-દરેક સાધનની વિગતવાર ગોઠવણી માટે (Claude Code, Codex CLI, Cursor, Cline, OpenClaw, Kilo Code, Copilot અને વધુ), સમર્પિત **[CLI સાધનો માર્ગદર્શિકા](../reference/CLI-TOOLS.md)** જુઓ.
+વિગતવાર પ્રતિ-ટૂલ ગોઠવણી માટે (Claude કોડ, Codex CLI, Cursor, Cline, OpenClaw, કિલો કોડ, Copilot, અને વધુ), સમર્પિત જુઓ** [CLI સાધનો માર્ગદર્શિકા](../reference/CLI-TOOLS.md)** .
 
 ---
 
@@ -286,10 +282,10 @@ curl -X POST http://localhost:20128/a2a \
 
 મોટાભાગના ડિપ્લોયમેન્ટ્સ માટે, તમને ફક્ત આ બે વેરિએબલ્સની જરૂર છે:
 
-| વેરિએબલ                  | ડિફૉલ્ટ                                | હેતુ                                                                                                                                                      |
-| ------------------------ | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `REQUEST_TIMEOUT_MS`     | `600000`                               | અપસ્ટ્રીમ પ્રતિસાદ શરૂ થવાના ટાઇમઆઉટ, છુપાયેલા Undici ટાઇમઆઉટ્સ, TLS ફિંગરપ્રિન્ટ વિનંતીઓ અને API બ્રિજ વિનંતી/પ્રોક્સી ટાઇમઆઉટ્સ માટેની સહિયારી આધારરેખા |
-| `STREAM_IDLE_TIMEOUT_MS` | `REQUEST_TIMEOUT_MS` વારસામાં મેળવે છે | OmniRoute દ્વારા SSE સ્ટ્રીમ રદ કરવામાં આવે તે પહેલાં સ્ટ્રીમિંગ ચંક્સ વચ્ચેનો મહત્તમ વિરામ                                                               |
+| વેરિએબલ                   | ડિફૉલ્ટ                             | હેતુ                                                                                                                                     |
+| ------------------------ | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `REQUEST_TIMEOUT_MS`     | `600000`                           | અપસ્ટ્રીમ પ્રતિસાદ શરૂ થવાના ટાઇમઆઉટ, છુપાયેલા Undici ટાઇમઆઉટ્સ, TLS ફિંગરપ્રિન્ટ વિનંતીઓ અને API બ્રિજ વિનંતી/પ્રોક્સી ટાઇમઆઉટ્સ માટેની સહિયારી આધારરેખા |
+| `STREAM_IDLE_TIMEOUT_MS` | `REQUEST_TIMEOUT_MS` વારસામાં મેળવે છે | OmniRoute દ્વારા SSE સ્ટ્રીમ રદ કરવામાં આવે તે પહેલાં સ્ટ્રીમિંગ ચંક્સ વચ્ચેનો મહત્તમ વિરામ                                                            |
 
 પશ્ચાદવર્તી સુસંગતતા જાળવવામાં આવી છે: હાલના `FETCH_TIMEOUT_MS`, `API_BRIDGE_PROXY_TIMEOUT_MS` અને અન્ય પ્રતિ-સ્તર ટાઇમઆઉટ વેરિએબલ્સ હજી પણ કાર્ય કરે છે અને સહિયારી આધારરેખાને ઓવરરાઇડ કરે છે.
 
@@ -301,19 +297,19 @@ Claude Code-સુસંગત અપસ્ટ્રીમ્સ (`anthropic-com
 
 ### અદ્યતન ટાઇમઆઉટ ઓવરરાઇડ્સ
 
-| વેરિએબલ                                  | ડિફૉલ્ટ                                              | હેતુ                                                                     |
-| ---------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------ |
-| `FETCH_TIMEOUT_MS`                       | `REQUEST_TIMEOUT_MS` વારસામાં મેળવે છે               | પ્રતિસાદ હેડર્સ આવે ત્યાં સુધી વપરાતો અપસ્ટ્રીમ પ્રતિસાદ-પ્રારંભ ટાઇમઆઉટ |
-| `FETCH_HEADERS_TIMEOUT_MS`               | `FETCH_TIMEOUT_MS` વારસામાં મેળવે છે                 | અપસ્ટ્રીમ પ્રતિસાદ હેડર્સ મેળવવા માટેની Undici સમયમર્યાદા                |
-| `FETCH_BODY_TIMEOUT_MS`                  | `FETCH_TIMEOUT_MS` વારસામાં મેળવે છે                 | અપસ્ટ્રીમ બોડી ચંક્સ વચ્ચેની Undici સમયમર્યાદા (`0` તેને અક્ષમ કરે છે)   |
-| `FETCH_CONNECT_TIMEOUT_MS`               | `30000`                                              | Undici TCP કનેક્ટ ટાઇમઆઉટ                                                |
-| `FETCH_KEEPALIVE_TIMEOUT_MS`             | `4000`                                               | Undici નિષ્ક્રિય કીપ-અલાઇવ સોકેટ ટાઇમઆઉટ                                 |
-| `TLS_CLIENT_TIMEOUT_MS`                  | `FETCH_TIMEOUT_MS` વારસામાં મેળવે છે                 | `wreq-js` મારફતે કરવામાં આવેલી TLS ફિંગરપ્રિન્ટ વિનંતીઓ માટેનો ટાઇમઆઉટ   |
-| `API_BRIDGE_PROXY_TIMEOUT_MS`            | `REQUEST_TIMEOUT_MS` અથવા `600000` વારસામાં મેળવે છે | API પોર્ટથી ડેશબોર્ડ પોર્ટ પર `/v1` પ્રોક્સી ફોરવર્ડિંગ માટેનો ટાઇમઆઉટ   |
-| `API_BRIDGE_SERVER_REQUEST_TIMEOUT_MS`   | `max(API_BRIDGE_PROXY_TIMEOUT_MS, 300000)`           | API બ્રિજ સર્વર પર ઇનકમિંગ વિનંતીનો ટાઇમઆઉટ                              |
-| `API_BRIDGE_SERVER_HEADERS_TIMEOUT_MS`   | `60000`                                              | API બ્રિજ સર્વર પર ઇનકમિંગ હેડરનો ટાઇમઆઉટ                                |
-| `API_BRIDGE_SERVER_KEEPALIVE_TIMEOUT_MS` | `5000`                                               | API બ્રિજ સર્વર પર કીપ-અલાઇવ ટાઇમઆઉટ                                     |
-| `API_BRIDGE_SERVER_SOCKET_TIMEOUT_MS`    | `0`                                                  | API બ્રિજ સર્વર પર સોકેટ નિષ્ક્રિયતા ટાઇમઆઉટ (`0` તેને અક્ષમ કરે છે)     |
+| વેરિએબલ                                   | ડિફૉલ્ટ                                           | હેતુ                                                             |
+| ---------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------- |
+| `FETCH_TIMEOUT_MS`                       | `REQUEST_TIMEOUT_MS` વારસામાં મેળવે છે               | પ્રતિસાદ હેડર્સ આવે ત્યાં સુધી વપરાતો અપસ્ટ્રીમ પ્રતિસાદ-પ્રારંભ ટાઇમઆઉટ   |
+| `FETCH_HEADERS_TIMEOUT_MS`               | `FETCH_TIMEOUT_MS` વારસામાં મેળવે છે                 | અપસ્ટ્રીમ પ્રતિસાદ હેડર્સ મેળવવા માટેની Undici સમયમર્યાદા              |
+| `FETCH_BODY_TIMEOUT_MS`                  | `FETCH_TIMEOUT_MS` વારસામાં મેળવે છે                 | અપસ્ટ્રીમ બોડી ચંક્સ વચ્ચેની Undici સમયમર્યાદા (`0` તેને અક્ષમ કરે છે)     |
+| `FETCH_CONNECT_TIMEOUT_MS`               | `30000`                                          | Undici TCP કનેક્ટ ટાઇમઆઉટ                                        |
+| `FETCH_KEEPALIVE_TIMEOUT_MS`             | `4000`                                           | Undici નિષ્ક્રિય કીપ-અલાઇવ સોકેટ ટાઇમઆઉટ                          |
+| `TLS_CLIENT_TIMEOUT_MS`                  | `FETCH_TIMEOUT_MS` વારસામાં મેળવે છે                 | `wreq-js` મારફતે કરવામાં આવેલી TLS ફિંગરપ્રિન્ટ વિનંતીઓ માટેનો ટાઇમઆઉટ |
+| `API_BRIDGE_PROXY_TIMEOUT_MS`            | `REQUEST_TIMEOUT_MS` અથવા `600000` વારસામાં મેળવે છે | API પોર્ટથી ડેશબોર્ડ પોર્ટ પર `/v1` પ્રોક્સી ફોરવર્ડિંગ માટેનો ટાઇમઆઉટ  |
+| `API_BRIDGE_SERVER_REQUEST_TIMEOUT_MS`   | `max(API_BRIDGE_PROXY_TIMEOUT_MS, 300000)`       | API બ્રિજ સર્વર પર ઇનકમિંગ વિનંતીનો ટાઇમઆઉટ                        |
+| `API_BRIDGE_SERVER_HEADERS_TIMEOUT_MS`   | `60000`                                          | API બ્રિજ સર્વર પર ઇનકમિંગ હેડરનો ટાઇમઆઉટ                          |
+| `API_BRIDGE_SERVER_KEEPALIVE_TIMEOUT_MS` | `5000`                                           | API બ્રિજ સર્વર પર કીપ-અલાઇવ ટાઇમઆઉટ                             |
+| `API_BRIDGE_SERVER_SOCKET_TIMEOUT_MS`    | `0`                                              | API બ્રિજ સર્વર પર સોકેટ નિષ્ક્રિયતા ટાઇમઆઉટ (`0` તેને અક્ષમ કરે છે)     |
 
 > **નોંધ:** સ્ટ્રીમિંગ વિનંતીઓ માટે, `FETCH_TIMEOUT_MS` ફક્ત કનેક્શન સેટઅપ / પ્રથમ અપસ્ટ્રીમ પ્રતિસાદની રાહ જોવાને આવરી લે છે. સ્ટ્રીમ સક્રિય થયા પછી, OmniRoute ફક્ત વાસ્તવિક અવરોધ (`STREAM_IDLE_TIMEOUT_MS`) અથવા Undici બોડી નિષ્ક્રિયતા (`FETCH_BODY_TIMEOUT_MS`) પર જ તેને રદ કરશે.
 
@@ -425,9 +421,9 @@ post_install() {
 
 ## અનઇન્સ્ટૉલ કરવું
 
-| કમાન્ડ                   | ક્રિયા                                                                                               |
-| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| કમાન્ડ                    | ક્રિયા                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------- |
 | `npm run uninstall`      | સિસ્ટમ ઍપને દૂર કરે છે, પરંતુ `~/.omniroute`માં રહેલા તમારા DB અને કૉન્ફિગરેશનોને **જાળવી રાખે છે**. |
-| `npm run uninstall:full` | ઍપને દૂર કરે છે અને **તમામ કૉન્ફિગરેશનો, કીઓ અને ડેટાબેસને કાયમ માટે ભૂંસી નાખે છે**.                |
+| `npm run uninstall:full` | ઍપને દૂર કરે છે અને **તમામ કૉન્ફિગરેશનો, કીઓ અને ડેટાબેસને કાયમ માટે ભૂંસી નાખે છે**.                 |
 
 > બધી પદ્ધતિઓ માટેની વિગતવાર અનઇન્સ્ટૉલ સૂચનાઓ માટે [UNINSTALL.md](./UNINSTALL.md) જુઓ.

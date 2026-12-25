@@ -177,7 +177,7 @@ Fun eyikeyi sakani ọjọ, Layer atupale ṣe iṣiro:
 | **Awoṣe didenukole**         | Paii chart ti iye owo nipa awoṣe                               |
 | **Iyatọ ti olupese**         | Bar chart ti awọn ibeere nipasẹ olupese                        |
 | **Awọn bọtini API oke**      | Tabili ti oke 10 bọtini nipa iye owo                           |
-| **Aṣiṣe onínọmbà**           | Oṣuwọn aṣiṣe lori akoko, awọn kilasi aṣiṣe oke                 |
+| **Itupalẹ aṣiṣe**            | Oṣuwọn aṣiṣe lori akoko, awọn kilasi aṣiṣe oke                 |
 
 ### Wiwọle ti eto
 
@@ -276,7 +276,7 @@ curl -X PUT http://localhost:20128/api/providers/<connection-id> \
 
 ## OpenAdapter ètò ipin
 
-awọn asopọ OpenAdapter ṣe afihan ipin ipin wọn ninu** Lilo → Awọn opin Olupese** , ka lati `https://api.openadapter.in/v1/usage` pẹlu bọtini API kanna bi iwiregbe (`open-sse/services/usage/openadapter.ts`). OpenAdapter ṣe ijabọ awọn ipin ogorun, kii ṣe awọn iṣiro ibeere, fun awọn window mẹrin: wakati 5, lojoojumọ, ọsẹ ati oṣooṣu. Ferese ojoojumọ jẹ ifihan nikan ati pe ko gba akọọlẹ kan kuro ni afisona. Isopọ pẹlu URL ipilẹ aṣa lori agbalejo miiran ko fihan ipin kankan, nitori bọtini rẹ ko firanṣẹ si OpenAdapter rara.
+awọn asopọ OpenAdapter ṣe afihan ipin ipin wọn ninu** Lilo → Olupese ifilelẹ** , ka lati `https://api.openadapter.in/v1/usage` pẹlu bọtini API kanna bi iwiregbe (`open-sse/services/usage/openadapter.ts`). OpenAdapter ṣe ijabọ awọn ipin ogorun, kii ṣe awọn iṣiro ibeere, fun awọn window mẹrin: wakati 5, lojoojumọ, ọsẹ ati oṣooṣu. Ferese ojoojumọ jẹ ifihan nikan ati pe ko gba akọọlẹ kan kuro ni afisona. Isopọ pẹlu URL ipilẹ aṣa lori agbalejo miiran ko fihan ipin kankan, nitori bọtini rẹ ko firanṣẹ si OpenAdapter rara.
 
 ---
 
@@ -382,7 +382,7 @@ Idaduro itan lilo jẹ tunto nipasẹ Awọn Eto aaye data ni UI tabi nipasẹ `
 
 Nipa aiyipada, itan lilo wa ni idaduro fun** 90 ọjọ** .
 
-Awọn aworan ifaworanhan ipin olupese jẹ gbigba lọtọ, pẹlu gige ti a ṣe sinu rẹ ti awọn ọjọ 90. Iye ti o fipamọ ni rọpo rẹ:** Awọn ifaworanhan Quota (awọn ọjọ)** ninu awọn Eto aaye data gba 1 si 365, ati `retention.quotaSnapshots` ninu API gba 1 si 3650. Eyikeyi fifipamọ lori oju-iwe dasibodu yẹn tun tọju iye ti o han ni aaye naa.
+Awọn aworan ifaworanhan ipin olupese jẹ gbigba lọtọ, pẹlu gige ti a ṣe sinu rẹ ti awọn ọjọ 90. Iye ti o fipamọ ni rọpo rẹ:** Awọn ifaworanhan Quota (awọn ọjọ)** ninu awọn Eto aaye data gba 1 si 365, ati `retention.quotaSnapshots` ninu API gba 1 si 3650. Fifipamọ awọn Eto aaye data ni dasibodu tun tọju iye ti o han ni aaye yẹn.
 
 ### Nu kuro
 
@@ -435,7 +435,7 @@ const response = await openai.chat({
 
 ### 3. Lo funmorawon
 
-RTK + Caveman funmorawon fipamọ** 15-95% lori awọn akoko ọpa-eru** :
+RTK + Caveman funmorawon fipamọ** 15-95% lori awọn akoko irinṣẹ-eru** :
 
 ```ts
 const config = {

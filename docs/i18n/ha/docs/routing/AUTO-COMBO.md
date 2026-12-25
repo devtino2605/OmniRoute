@@ -266,7 +266,7 @@ Don kasafin kuɗi mai laushi, ana amfani da nau'ikan nau'ikan samfuran da suka d
 
 ## Duk Dabarun Dabaru
 
-Injin combo na OmniRoute yana goyan bayan** 22 dabarun kwatance** (an bayyana a cikin `src/shared/constants/routingStrategies.ts` → `ROUTING_STRATEGY_VALUES`). Injin Combo da kansa yana fallasa a ƙarƙashin dabarun `auto` ; sauran suna samuwa don dagewar combos.
+Injin combo na OmniRoute yana goyan bayan** 22 dabarun sarrafa hanya** (an bayyana a cikin `src/shared/constants/routingStrategies.ts` → `ROUTING_STRATEGY_VALUES`). Injin Combo da kansa yana fallasa a ƙarƙashin dabarun `auto` ; sauran suna samuwa don dagewar combos.
 
 | Dabarun             | Bayani                                                                                                                                                                                                                                                                                                                                                                                                    |
 | :------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -310,14 +310,15 @@ Zaɓin yana canza tsari kawai. Ba zai taɓa ɗaga `max_tokens` na abokin ciniki 
 - Buɗewar tsarin buɗaɗɗen AI yana zuwa maƙasudin tsarin Claude tare da kasafin tunani na lamba. Mai fassarar ya ƙara da cewa kasafin kuɗi zuwa `max_tokens`, har zuwa rufin da aka yi niyya (`open-sse/translator/request/openai-to-claude/thinkingBudget.ts`).
 - an saita `OMNIROUTE_REASONING_MIN_BUDGET` sama da ƙimar da aka nema. OmniRoute sai ya daga `max_tokens` zuwa wancan bene, har zuwa silin da aka nufa.
 
-Abubuwa hudu suna iyakance canji:
+Abubuwa biyar suna iyakance canji:
 
 - Maƙasudin da aka saita don ci gaba kawai a kan gajiyar ƙididdiga yana kiyaye wurinsa, kuma babu wani abin da ake nufi da zai ci gaba da gaba da shi.
 - A cikin haɗaɗɗen `weighted`, maƙasudin wanda matakinsa yana da nauyi `0` ba ya ci gaba. Ya tsaya koma baya.
 - Maƙasudin da taga mahallin da ba a sani ba baya wuce wanda aka san ya dace.
+- Babu manufa da ke motsawa daga rukunin mahallin zuwa wancan. Lokacin da aka ƙiyasta buƙatun za ta wuce iyakar sanannen mahallin mahallin, maƙasudin dacewa tare da mahallin da aka adana sun ƙetare ƙungiyar da ta tsaya gaban katalogi-kawai, ko da ba a bar wurin fitarwa ba. `priority` da `auto` sun raba ƙungiyoyi ne kawai lokacin da ƙididdigewa ya kasance sama da mahallin da hannu ya soke amma bai wuce sau biyar ba (`open-sse/services/combo/comboStructure.ts`).
 - `outputLimitAdvisory: true` tana kiyaye odar da aka ajiye.
 
-Zaɓin ba shi da tasiri a cikin `round-robin`, `jev`, `fusion` da `pipeline` combos. Hakanan baya sake yin odar shigarwar haɗaɗɗiyar haɗaɗɗiyar da ke gudanar da haɗaɗɗen gida tare da `nestedComboMode: "execute"`; haɗaɗɗen gida yana bin tsarin kansa. A cikin dabaru irin su `cost-optimized`, `least-used` da `random`, kusancin cache na gaggawa yana gudana daga baya kuma yana iya sake tsara maƙasudin.
+Zaɓin ba shi da tasiri a cikin `round-robin`, `jev`, `fusion` da `pipeline` combos. Hakanan baya sake yin odar shigarwar haɗaɗɗiyar haɗaɗɗiyar da ke gudanar da haɗaɗɗen gida tare da `nestedComboMode: "execute"`; haɗaɗɗen gida yana bin tsarin kansa. A cikin dabaru irin su `cost-optimized`, `least-used` da `random`, kusancin cache na gaggawa yana gudana daga baya kuma yana iya sake tsara maƙasudin. A cikin `context-relay` wannan yana faruwa ne kawai lokacin da abokin ciniki ya aika `prompt_cache_key`, a saman matakin ko a cikin `metadata` (`open-sse/services/combo/targetResolution.ts`).
 
 Na dabam, idan an kunna `evalRouting`, ƙwararrun sakamakon kimantawa na baya-bayan nan na iya sake tsara maƙasudi kafin tacewar dacewa ta gudana.
 
@@ -354,7 +355,7 @@ Waɗannan su ne jerin kasafin kuɗin halin JSON da mai aiki ya zaɓa, ba alamar 
 
 A ci gaba da sakamakon kayan aiki, OmniRoute kuma yana dakatar da aiwatarwa lokacin da zagaye biyu da aka kammala a jere suna maimaita kiran kayan aiki iri ɗaya tare da sakamakon da bai canza ba, ko kuma lokacin da kowane sakamako da aka yiwa alama a zagaye biyu jere ya gaza. Canje-canjen sakamako yana ba da izinin kira akai-akai (misali, zabe). Mai gadin yana sake saita sabon buƙatun mai amfani, ƙungiyoyi masu layi ɗaya suna kira zuwa zagaye ɗaya, kuma suna goyan bayan Anthropic, Ƙarshen Taɗi, Amsoshi da tarihin Gemini. Mai tsarawa yana karɓar dalili kuma ya mallaki amsar ƙarshe ko da ta nemi wani zagaye na kayan aiki.
 
-Ƙarin samfura bayan manufa ta biyu ana ba da odar madaidaitan zartarwa. Amsar HTTP da ta gaza ko kuma keɓanta jigilar jigilar kayayyaki zuwa ga mai zartarwa na gaba, ɗauke da shawarar mai tsara iri ɗaya da kayan aikin ɗan ƙasa amma matakin mai aiwatar da kansa ya yi gaggawar warware haɗin gwiwa. An mayar da martanin nasara na farko ba canzawa, gami da yawo na SSE ; Ba za a iya sake gwada gazawar bayan rafi mai nasara ba a nan. Idan duk masu zartarwa sun gaza, za a dawo da gazawar ƙarshe. Abokin zubar da ciki yana dakatar da aikawa.
+Ƙarin samfura bayan manufa ta biyu ana ba da odar madodin masu zartarwa. Amsar HTTP da ta gaza ko kuma keɓanta jigilar jigilar kayayyaki zuwa ga mai zartarwa na gaba, ɗauke da shawarar mai tsara iri ɗaya da kayan aikin ɗan ƙasa amma matakin mai aiwatar da kansa ya yi gaggawar warware haɗin gwiwa. An mayar da martanin nasara na farko ba canzawa, gami da yawo na SSE ; Ba za a iya sake gwada gazawar bayan rafi mai nasara ba a nan. Idan duk masu zartarwa sun gaza, za a dawo da gazawar ƙarshe. Abokin zubar da ciki yana dakatar da aikawa.
 
 ```json
 {
@@ -366,7 +367,7 @@ A ci gaba da sakamakon kayan aiki, OmniRoute kuma yana dakatar da aiwatarwa loka
 }
 ```
 
-Mai aiwatarwa na iya aika kiraye-kiraye masu zaman kansu da yawa a cikin amsa ɗaya. Ana sarrafa kira masu dogara a cikin juyi sakamakon kayan aikin abokin ciniki daga baya, tare da mai tsarawa yana duba kowane sakamako. `maxToolRounds` ya sabawa `8` kuma ya karɓi `1`–`32`; da zarar an kai, dole ne mai tsarawa ya samar da mafi kyawun amsa ta ƙarshe. An kayyade yanke shawara mai tsarawa na ciki, yayin da zaɓin amsawar abokin ciniki yana kiyaye ainihin zaɓin yawo.
+Mai aiwatarwa na iya aika kiraye-kiraye masu zaman kansu da yawa a cikin amsa ɗaya. Ana sarrafa kira masu dogara a cikin sakamakon aikin abokin ciniki daga baya, tare da mai tsarawa yana duba kowane sakamako. `maxToolRounds` ya sabawa `8` kuma ya karɓi `1`–`32`; da zarar an kai, dole ne mai tsarawa ya samar da mafi kyawun amsa ta ƙarshe. An kayyade yanke shawara mai tsarawa na ciki, yayin da zaɓin amsawar abokin ciniki yana kiyaye ainihin zaɓin yawo.
 
 ### `round-robin` m batch da fadada asusu
 
@@ -404,11 +405,11 @@ Ta hanyar tsohuwa haɗin gwiwa yana aiwatar da manufa mai yawo a lokacin da abin
 
 Riƙewar da ke sama tana ɗaukar yanke yayin tunani. Yanke bayan wani ɓangare na amsar ya kai ga abokin ciniki wani lamari ne na daban: haɗakarwa na iya ci gaba da shi a manufa ta gaba.
 
-- Yana buƙatar alamar alamar `COMBO_STREAM_CHECKPOINT_ENABLED` (default** kashe** ), `resumeStreamFromCheckpoint: true` a cikin haɗin gwiwa** nasa** config da `reasoningCheckpointProviders` mara amfani; kawai manufa daga baya na mai bada da aka jera zai iya ɗauka. Ba ya buƙatar `retainReasoningBeforeAnswer`.
-- Matsakaicin daidai yake da riƙewa (fitowa, Cikakkun Taɗi guda ɗaya, tarihin rubutu a sarari, babu zaman da aka ɗaure ko ƙirar ƙira, aika jeri).
-- Sauya ɗaya a kowane yanke, shigar da ƙofofin al'ada, ta amfani da rami ɗaya na `maxGlobalAttempts`. Dole ne ya maimaita ainihin anka daga rubutun da aka aika; abokin ciniki sai ya karɓi abin da ya biyo baya kawai. Ba tare da anga madaidaici ba, ko akan kowace gazawa, abokin ciniki yana kiyaye prefix ɗin sa kuma ya sami gazawar ta asali.
+- Yana buƙatar alamar alamar `COMBO_STREAM_CHECKPOINT_ENABLED` (default** kashe** ), `resumeStreamFromCheckpoint: true` a cikin haduwar** nasa** config da `reasoningCheckpointProviders` mara amfani; kawai manufa daga baya na mai bada da aka jera zai iya ɗauka. Ba ya buƙatar `retainReasoningBeforeAnswer`.
+- Matsakaicin daidai yake da riƙon baya (fitowa, Cikakkun Taɗi guda ɗaya, tarihin rubutu a sarari, babu zaman ɗaure ko ƙirar ƙira, aika jeri).
+- Sauya ɗaya a kowane yanke, shigar da ƙofofin al'ada, ta amfani da rami ɗaya na `maxGlobalAttempts`. Dole ne ya sake maimaita ainihin anka daga rubutun da aka aika; abokin ciniki sai ya karɓi abin da ya biyo baya kawai. Ba tare da anga madaidaici ba, ko akan kowace gazawa, abokin ciniki yana kiyaye prefix ɗin sa kuma ya sami gazawar ta asali.
 
-Cikakkun bayanai, iyaka da fifiko akan ci gaba da manufa iri ɗaya: [`REASONING_REPLAY.md`](REASONING_REPLAY.md#resuming-a-cut-stream-at-the-next-target-opt-in).
+Cikakkun bayanai, iyakoki da fifiko akan ci gaba da manufa iri ɗaya: [`REASONING_REPLAY.md`](REASONING_REPLAY.md#resuming-a-cut-stream-at-the-next-target-opt-in).
 
 ```json
 {

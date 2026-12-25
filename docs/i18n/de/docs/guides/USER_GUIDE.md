@@ -740,7 +740,7 @@ Jedes Gateway, das OpenAI API spricht (ein selbstgehosteter Proxy, vLLM, ein Agg
 3. **Präfix** : der Routing-Name. Clients nennen Modelle `<prefix>/<model>`, sodass ein Knoten mit dem Präfix `mygw` `mygw/gpt-4o-mini` bedient. Erforderlich; Es gibt keine Zeichenbeschränkung.
 4. **API Typ** : die Endpunktfamilie, die das Gateway bedient (Chat-Abschlüsse, Antworten, Einbettungen, Audio, Bilder).
 5. **Basis URL** : das API Stammverzeichnis bis einschließlich `/v1` (z. B. `https://gateway.example.com/v1`), nicht der vollständige `/chat/completions` Pfad. Gateways mit nicht standardmäßigen Pfaden legen sie fest** Erweiterte Einstellungen** (Chatpfad, Modellpfad).
-6. Der**API -Schlüssel (zur Prüfung)** Das Feld testet nur die Verbindung. Nachdem Sie den Knoten erstellt haben, öffnen Sie ihn und verwenden Sie ihn** Verbindung hinzufügen** um den Schlüssel zu speichern, den Anfragen verwenden.
+6. Der**API -Schlüssel (zur Überprüfung)** Das Feld testet nur die Verbindung. Nachdem Sie den Knoten erstellt haben, öffnen Sie ihn und verwenden Sie ihn** Verbindung hinzufügen** um den Schlüssel zu speichern, den Anfragen verwenden.
 
 Der Knoten erhält eine interne ID der Form `openai-compatible-<apiType>-<uuid>`; Sie müssen es nie eingeben, das Präfix ist der öffentliche Name.
 
@@ -760,7 +760,7 @@ Diese Schlüssel gehen in den `providerSpecificData` einer Verbindung (zum Beisp
 
 - `toolNameMaxLength` (Ganzzahl, 1–1024) — für OpenAI -Chat-Format kompatible Verbindungen, deren Gateway lange Tool-Namen ablehnt. Längere Namen werden als kurze Aliase gesendet und in der Antwort wiederhergestellt. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go und Muse Code haben bereits Aliasnamen mit mehr als 64 Zeichen ohne Einstellung. Ein Verbindungswert ersetzt den Azure OpenAI /Azure AI Foundry-Standard (eine Azure-Verbindung hinter einem strengeren Gateway) und legt den Grenzwert für einen benutzerdefinierten kompatiblen Knoten fest; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go und Muse Code behalten ihr Registrierungslimit und ignorieren es.
 - `quotaEndpoint` — Der quota/credits Endpunkt des Gateways, gelesen für den Dashboard-Kontingentstreifen und das kontingentbewusste Routing. Funktioniert sowohl mit OpenAI- als auch mit Anthropic-kompatiblen Verbindungen; Die vollständige Form ist in `open-sse/services/usage/openaiCompatible.ts` dokumentiert.
-- `cache.cacheControlPassthrough`: Setzen Sie es auf `"openai-format"`, um Client `cache_control` -Marker in Anfragen im OpenAI-Format für Upstreams beizubehalten, die sie akzeptieren, wie LiteLLM oder Anthropic-kompatible Proxys. Es ist standardmäßig deaktiviert. OpenAI-kompatible Verbindungen haben es auch im Dashboard, z** Passthrough der Cache-Steuerung** in den Dialogen „Verbindung hinzufügen“ und „Verbindung bearbeiten“. Diese Option allein reicht nicht aus. Mit** Client-Cache-Steuerung** Bei der automatischen Einstellung (Standardeinstellung) werden Markierungen nur für Claude -Code-Anfragen beibehalten und nur, wenn die Verbindung auch `cache.supportsPromptCaching` auf `true` setzt, wie im folgenden Beispiel. Um sie für jeden Kunden aufzubewahren, wählen Sie** Immer bewahren** stattdessen. `PUT` ersetzt das gesamte `cache` Objekt, also senden Sie beide Schlüssel.
+- `cache.cacheControlPassthrough`: Setzen Sie es auf `"openai-format"`, um Client `cache_control` -Marker in Anfragen im OpenAI-Format für Upstreams beizubehalten, die sie akzeptieren, wie LiteLLM oder Anthropic-kompatible Proxys. Es ist standardmäßig deaktiviert. OpenAI-kompatible Verbindungen haben es auch im Dashboard, z** Passthrough der Cache-Steuerung** in den Dialogen „Verbindung hinzufügen“ und „Verbindung bearbeiten“. Diese Option allein reicht nicht aus. Mit** Client-Cache-Steuerung** Bei der automatischen Einstellung (Standardeinstellung) werden Markierungen nur für Claude -Code-Anfragen beibehalten und nur, wenn die Verbindung auch `cache.supportsPromptCaching` auf `true` setzt, wie im folgenden Beispiel. Um sie für jeden Client aufzubewahren, lassen Sie den Passthrough eingeschaltet und eingestellt** Client-Cache-Steuerung** Zu** Immer bewahren** . `PUT` ersetzt das gesamte `cache` Objekt, also senden Sie beide Schlüssel.
 
 ```json
 {
@@ -1082,7 +1082,7 @@ curl -X POST http://localhost:20128/api/db-backups/import \
 
 ### Einstellungs-Dashboard
 
-Die Einstellungsseite ist unterteilt in:** 7 Registerkarten** zur einfachen Navigation:
+Die Einstellungsseite ist unterteilt in** 7 Registerkarten** zur einfachen Navigation:
 
 | Tab                      | Inhalt                                                                                                                                                                                                           |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

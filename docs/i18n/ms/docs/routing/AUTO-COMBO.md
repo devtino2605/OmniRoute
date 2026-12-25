@@ -371,14 +371,15 @@ Pilihan hanya mengubah susunan. Ia tidak pernah menaikkan `max_tokens` pelanggan
 - Permintaan format OpenAI pergi ke sasaran format Claude dengan belanjawan pemikiran berangka. Penterjemah menambah belanjawan itu kepada `max_tokens`, sehingga siling sasaran (`open-sse/translator/request/openai-to-claude/thinkingBudget.ts`).
 - `OMNIROUTE_REASONING_MIN_BUDGET` ditetapkan di atas nilai yang diminta. OmniRoute kemudian menaikkan `max_tokens` ke tingkat itu, sehingga ke siling sasaran.
 
-Empat perkara mengehadkan perubahan:
+Lima perkara mengehadkan perubahan:
 
 - Sasaran yang ditetapkan untuk maju hanya pada kehabisan kuota mengekalkan tempatnya, dan tiada sasaran kemudiannya bergerak di hadapannya.
 - Dalam kombo `weighted`, sasaran yang langkahnya mempunyai berat `0` tidak pernah bergerak ke hadapan. Ia kekal sebagai sandaran.
 - Sasaran dengan tetingkap konteks yang tidak diketahui tidak pernah melepasi tetingkap yang diketahui sesuai.
+- Tiada sasaran berpindah dari satu kumpulan konteks ke kumpulan konteks yang lain. Apabila permintaan dianggarkan melebihi had konteks sasaran yang diketahui, sasaran yang sesuai dengan konteks tersimpan menimpa membentuk kumpulan yang kekal mendahului yang katalog sahaja, walaupun tanpa ruang keluaran yang tinggal. `priority` dan `auto` membahagikan kumpulan hanya apabila anggaran melebihi konteks manual mengatasi tetapi tidak lebih daripada lima kali ganda (`open-sse/services/combo/comboStructure.ts`).
 - `outputLimitAdvisory: true` menyimpan pesanan yang disimpan.
 
-Pilihan tidak mempunyai kesan dalam kombo `round-robin`, `jev`, `fusion` dan `pipeline`. Ia juga tidak menyusun semula entri kombo yang menjalankan kombo bersarang dengan `nestedComboMode: "execute"`; kombo bersarang mengikut tetapannya sendiri. Dalam strategi seperti `cost-optimized`, `least-used` dan `random`, perkaitan cache segera dijalankan kemudian dan boleh menyusun semula sasaran sekali lagi.
+Pilihan tidak mempunyai kesan dalam kombo `round-robin`, `jev`, `fusion` dan `pipeline`. Ia juga tidak menyusun semula entri kombo yang menjalankan kombo bersarang dengan `nestedComboMode: "execute"`; kombo bersarang mengikut tetapannya sendiri. Dalam strategi seperti `cost-optimized`, `least-used` dan `random`, perkaitan cache segera dijalankan kemudian dan boleh menyusun semula sasaran sekali lagi. Dalam `context-relay` itu berlaku hanya apabila pelanggan menghantar `prompt_cache_key`, di peringkat atas atau dalam `metadata` (`open-sse/services/combo/targetResolution.ts`).
 
 Secara berasingan, jika `evalRouting` didayakan, keputusan penilaian terkini yang layak boleh menyusun semula sasaran sebelum penapis keserasian dijalankan.
 
@@ -463,7 +464,7 @@ Secara lalai kombo melakukan sasaran penstriman apabila peristiwa pertamanya mem
 
 ### Menyambung semula aliran potong (ikut serta)
 
-Penahanan di atas mengendalikan pemotongan semasa penaakulan. Pemotongan demi sebahagian daripada jawapan yang sampai kepada pelanggan adalah kes yang berbeza: kombo boleh menyambung semula pada sasaran seterusnya.
+Penahanan di atas mengendalikan pemotongan semasa membuat penaakulan. Potongan demi bahagian jawapan yang sampai kepada pelanggan adalah kes yang berbeza: kombo boleh menyambung semula pada sasaran seterusnya.
 
 - Ia memerlukan ciri bendera `COMBO_STREAM_CHECKPOINT_ENABLED` (default** dimatikan** ), `resumeStreamFromCheckpoint: true` dalam kombo** sendiri** config dan `reasoningCheckpointProviders` bukan kosong; hanya sasaran kemudian penyedia tersenarai boleh mengambil alih. Ia tidak memerlukan `retainReasoningBeforeAnswer`.
 - Skop adalah sama dengan penangguhan (penstriman, Selesai Sembang pilihan tunggal, sejarah teks biasa, tiada sesi terikat atau model disematkan, penghantaran berurutan).

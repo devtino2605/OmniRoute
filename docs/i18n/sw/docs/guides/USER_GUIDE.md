@@ -754,7 +754,7 @@ Nodi hupata kitambulisho cha ndani cha fomu `openai-compatible-<apiType>-<uuid>`
 
 #### Viambishi awali vilivyohifadhiwa
 
-Kiambishi awali hakiwezi kuwa kitambulisho au lakabu ya mtoa huduma aliyejengewa ndani (kwa mfano `openai`, `cf`), wala kitambulisho cha mtoa huduma aliyestaafu. Kitatuzi cha mfano hukagua vitambulisho vilivyojengewa ndani na lakabu kabla ya nodi maalum, kwa hivyo nodi inayotumia mojawapo ya viambishi awali haitawahi kupokea trafiki: `<prefix>/model` ingeenda kwa mtoa huduma aliyejengewa ndani badala yake, au kushindwa kufungwa ikiwa mtoaji huyo angestaafu. Kuunda au kuhariri nodi iliyo na kiambishi awali kama hicho imekataliwa na:
+Kiambishi awali hakiwezi kuwa kitambulisho au lakabu ya mtoa huduma aliyejengewa ndani (kwa mfano `openai`, `cf`), wala kitambulisho cha mtoa huduma aliyestaafu. Kitatuzi cha modeli hukagua vitambulisho vilivyojengewa ndani na lakabu kabla ya nodi maalum, kwa hivyo nodi inayotumia mojawapo ya viambishi awali haitawahi kupokea trafiki: `<prefix>/model` ingeenda kwa mtoa huduma aliyejengewa ndani badala yake, au kushindwa kufungwa ikiwa mtoaji huyo angestaafu. Kuunda au kuhariri nodi iliyo na kiambishi awali kama hicho imekataliwa na:
 
 ```text
 prefix: "<prefix>" is a reserved provider prefix — choose a different prefix (reserved ids/aliases cannot be used for custom nodes because requests like <prefix>/model route to a built-in provider or fail closed when retired)
@@ -768,7 +768,7 @@ Vifunguo hivi huenda kwenye `providerSpecificData` ya unganisho (kwa mfano kupit
 
 - `toolNameMaxLength` (integer, 1–1024) — kwa miunganisho inayooana ya umbizo la OpenAI ambalo lango lake linakataa majina ya zana ndefu. Majina marefu hutumwa kama lakabu fupi na kurejeshwa katika jibu. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go na Msimbo wa Muse tayari zina majina zaidi ya vibambo 64 bila mpangilio wowote. Thamani ya muunganisho inachukua nafasi ya chaguo-msingi la Azure OpenAI / Azure AI Foundry (muunganisho wa Azure nyuma ya lango kali zaidi) na kuweka kikomo kwa nodi maalum inayoendana; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go na Msimbo wa Muse huweka kikomo chao cha usajili na kupuuza.
 - `quotaEndpoint` — sehemu ya mwisho ya quota/credits ya lango, soma kwa ukanda wa kiasi cha dashibodi na uelekezaji wa kufahamu kiasi. Inafanya kazi kwenye viunganisho vinavyoendana na OpenAI- na Anthropic; umbo kamili umeandikwa katika `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: iweke kuwa `"openai-format"` ili kuweka alama za `cache_control` mteja katika maombi ya umbizo la OpenAI, kwa mikondo ya juu inayokubali kama vile proksi LiteLLM au Anthropic-patanifu. Imezimwa kwa chaguo-msingi. Viunganishi vinavyoendana na OpenAI pia vina kwenye dashibodi, kama** Njia ya kudhibiti akiba** katika Ongeza na Hariri vidadisi vya muunganisho. Chaguo hilo haitoshi peke yake. Na** Udhibiti wa Akiba ya Mteja** kwa kiotomatiki (chaguo-msingi), alama huwekwa tu kwa ombi la Msimbo wa Claude, na tu wakati unganisho pia huweka `cache.supportsPromptCaching` kwa `true`, kama katika mfano hapa chini. Ili kuwaweka kwa kila mteja, chagua** Daima Hifadhi** badala yake. `PUT` inachukua nafasi ya kitu kizima `cache`, kwa hivyo tuma funguo zote mbili.
+- `cache.cacheControlPassthrough`: iweke kuwa `"openai-format"` ili kuweka alama za `cache_control` mteja katika maombi ya umbizo la OpenAI, kwa mikondo ya juu inayokubali kama vile proksi LiteLLM au Anthropic-patanifu. Imezimwa kwa chaguo-msingi. Viunganishi vinavyoendana na OpenAI pia vina kwenye dashibodi, kama** Njia ya kudhibiti akiba** katika Ongeza na Hariri vidadisi vya muunganisho. Chaguo hilo haitoshi peke yake. Na** Udhibiti wa Akiba ya Mteja** kwa kiotomatiki (chaguo-msingi), alama huwekwa tu kwa ombi la Msimbo wa Claude, na tu wakati unganisho pia huweka `cache.supportsPromptCaching` kwa `true`, kama katika mfano hapa chini. Ili kuziweka kwa kila mteja, acha njia ya kupita na uweke** Udhibiti wa Akiba ya Mteja** kwa** Daima Hifadhi** . `PUT` inachukua nafasi ya kitu kizima `cache`, kwa hivyo tuma funguo zote mbili.
 
 ```json
 {
@@ -876,12 +876,12 @@ Hurejesha miundo iliyopangwa kulingana na mtoa huduma na aina (`chat`, `embeddin
 
 Ufikiaji kupitia** Dashibodi → Mtafsiri** . Tatua na uone jinsi OmniRoute inavyotafsiri maombi API kati ya watoa huduma.
 
-| Hali                  | Kusudi                                                                                                |
-| --------------------- | ----------------------------------------------------------------------------------------------------- |
-| **Uwanja wa michezo** | Teua umbizo la source/target, bandika ombi, na uone towe lililotafsiriwa papo hapo                    |
-| **Kijaribu Chat**     | Tuma ujumbe wa gumzo la moja kwa moja kupitia seva mbadala na ukague mzunguko kamili request/response |
-| **Benchi la Mtihani** | Fanya majaribio ya bechi kwenye michanganyiko mingi ya umbizo ili kuthibitisha usahihi wa tafsiri     |
-| **Live Monitor**      | Tazama tafsiri za wakati halisi huku maombi yakipita kupitia seva mbadala                             |
+| Hali                   | Kusudi                                                                                                |
+| ---------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Uwanja wa michezo**  | Teua umbizo la source/target, bandika ombi, na uone towe lililotafsiriwa papo hapo                    |
+| **Kijaribu cha Gumzo** | Tuma ujumbe wa gumzo la moja kwa moja kupitia seva mbadala na ukague mzunguko kamili request/response |
+| **Benchi la Mtihani**  | Fanya majaribio ya bechi kwenye michanganyiko mingi ya umbizo ili kuthibitisha usahihi wa tafsiri     |
+| **Live Monitor**       | Tazama tafsiri za wakati halisi huku maombi yakipita kupitia seva mbadala                             |
 
 **Kesi za matumizi:**
 
@@ -901,7 +901,7 @@ Sanidi kupitia** Dashibodi → Mipangilio → Njia** . Dashibodi inafichua mikak
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | **Jaza Kwanza**                 | Hutumia akaunti katika mpangilio wa kipaumbele akaunti ya msingi ya — hushughulikia maombi yote hadi isipatikane |
 | **Mzunguko wa Robin**           | Hupitia akaunti zote zilizo na kikomo cha kunata kinachoweza kusanidiwa (chaguo-msingi: simu 3 kwa kila akaunti) |
-| **P2C (Nguvu ya Chaguo Mbili)** | Huchagua akaunti 2 nasibu na njia kuelekea kwenye salio bora — moja na ufahamu wa afya                           |
+| **P2C (Nguvu ya Chaguo Mbili)** | Huchagua akaunti 2 nasibu na njia kuelekea kwenye salio bora zaidi — moja na ufahamu wa afya                     |
 | **Nasibu**                      | Nasibu huchagua akaunti kwa kila ombi kwa kutumia uchanganuzi wa Fisher-Yates                                    |
 | **Angalau Inatumika**           | Njia za kwenda kwenye akaunti yenye muhuri wa zamani zaidi `lastUsedAt`, unaosambaza trafiki kwa usawa           |
 | **Gharama Imeboreshwa**         | Njia za kwenda kwenye akaunti yenye thamani ya chini zaidi, zikiboresha kwa watoa huduma wa bei ya chini         |
@@ -965,7 +965,7 @@ Hapa kuna mifano ya mifumo ya kuchanganya watoa huduma wengi na kuelekeza kati y
 
 #### 1. Mchanganyiko wa Wakala wa Usimbaji: Hoja ya Hali ya Juu na Cost/Speed Fallback
 
-Inafaa kwa mawakala wa usimbaji (OpenCode, Claude Code, Cursor, Cline). Njia za mwanzo hadi miundo ya hoja za mipaka, kurudi nyuma kwa miundo ya usimbaji ya haraka juu ya uchovu wa mgawo au hitilafu.
+Inafaa kwa mawakala wa usimbaji (OpenCode, Claude Code , Cursor, Cline). Njia za mwanzo hadi miundo ya hoja ya mipaka, kurudi nyuma kwa miundo ya usimbaji ya haraka juu ya uchovu wa mgawo au hitilafu.
 
 - **Dashibodi** : Combos → Combo Mpya → Jina: `agent-coding` → Mkakati: `Priority`
 - **Mifano** :
@@ -1008,7 +1008,7 @@ omniroute combo create free-stack \
 
 #### 3. Multimodal / Maono & Nakala Bomba
 
-Kuoanisha miundo maalum ya maono na utengenezaji wa maandishi ya kasi ya juu kwa mtiririko wa kazi unaohusisha uelewa wa picha na utengenezaji wa msimbo.
+Kuoanisha miundo maalum ya maono na utengenezaji wa maandishi ya kasi ya juu kwa mtiririko wa kazi unaohusisha uelewaji wa picha na utengenezaji wa msimbo.
 
 - **Muundo** : Mchanganyiko `Priority` unaoorodhesha miundo inayoweza kuona kwanza na muundo wa text/code wenye matokeo ya juu mwisho.
 - **Mifano** :
@@ -1029,10 +1029,10 @@ OmniRoute inatekeleza uthabiti wa kiwango cha mtoa huduma na vipengele vitano:
    - **Muda mdogo kati ya Maombi** — Kima cha chini cha pengo katika milisekunde kati ya maombi
    - **Maombi ya Juu Sanjari** — Upeo wa maombi ya wakati mmoja kwa kila akaunti
 
-2. **Cooldown ya Muunganisho** — usanidi wa aina ya Per-auth kwa muunganisho mmoja baada ya hitilafu zinazoweza kujaribu tena:
+2. **Cooldown ya Muunganisho** — usanidi wa aina ya Per-auth kwa muunganisho mmoja baada ya kushindwa kujaribu tena:
    - **Upungufu wa Msingi** — Dirisha chaguo-msingi la kupozea kwa hitilafu zinazoweza kujaribiwa tena juu ya mkondo
    - **Tumia Vidokezo vya Kujaribu tena Mkondo wa Juu** — Inaheshimu `Retry-After` iliyoidhinishwa au weka upya vidokezo inapotolewa
-   - **Max Backoff Hatua** — Kiwango cha juu cha urejesho wa kielelezo kwa kushindwa mara kwa mara
+   - **Max Backoff Hatua** — Kiwango cha juu kabisa cha kurudi nyuma kwa kushindwa mara kwa mara
 3. **Mtoa huduma Mzunguko** — Hufuatilia kutofaulu kwa watoa huduma kutoka mwisho hadi mwisho, huashiria mtoaji aliyepunguzwa kiwango kwenye kizingiti cha onyo kilichosanidiwa, na hufungua kivunja wakati kizingiti cha kutofaulu kilichosanidiwa kinapofikiwa:
    - **Kizingiti cha Uharibifu** — Kushindwa kwa mtoa huduma mfululizo kabla ya kuingia `DEGRADED`
    - **Kizingiti cha Kushindwa** — Kushindwa kwa mtoa huduma mfululizo kabla ya kuingia `OPEN`
@@ -1048,7 +1048,7 @@ OmniRoute inatekeleza uthabiti wa kiwango cha mtoa huduma na vipengele vitano:
 
 4. **Subiri Kwa Kupoa** — Ikiwa kila muunganisho wa mteuliwa tayari unapungua, OmniRoute inaweza kusubiri upunguzaji wa haraka zaidi na ujaribu tena ombi lile lile la mteja kiotomatiki.
 
-5. **Kiwango cha Kikomo cha Utambuzi wa Kiotomatiki** — Wakati watoa huduma wa juu hurejesha madirisha machafu ya kungojea, vidokezo hivyo hubatilisha upunguzaji wa muunganisho wa karibu wakati mpangilio umewashwa.
+5. **Kiwango cha Kikomo cha Utambuzi wa Kiotomatiki** — Wakati watoa huduma wa sehemu ya juu hurejesha madirisha machafu ya kusubiri, vidokezo hivyo hubatilisha upunguzaji wa muunganisho wa karibu wakati mpangilio umewashwa.
 
 **Kidokezo cha Pro:** Tumia** Afya** ukurasa wa kukagua na kuweka upya vivunja huduma vya moja kwa moja baada ya kukatika. Ukurasa wa Ustahimilivu hubadilisha tu usanidi.
 
@@ -1092,15 +1092,15 @@ curl -X POST http://localhost:20128/api/db-backups/import \
 
 Ukurasa wa mipangilio umepangwa kuwa** 7 tabo** kwa urambazaji rahisi:
 
-| Kichupo          | Yaliyomo                                                                                                                                                                                                       |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Mkuu**         | Zana za uhifadhi wa mfumo, tabia chaguo-msingi, mwonekano wa njia ya mwisho                                                                                                                                    |
-| **Muonekano**    | Vidhibiti vya mandhari (light/dark/system), mwonekano wa upau wa pembeni, vibadilishaji vya paneli vya kadi za handaki Cloudflare/Tailscale/ngrok                                                              |
-| **AI**           | Bajeti ya kufikiria (njia / ukanda wa kiotomatiki / maalum / — inayoweza kubadilika tazama [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), ari ya mfumo wa kimataifa, takwimu za akiba za haraka                 |
-| **Usalama**      | mipangilio Login/Password, Udhibiti wa Ufikiaji IP, uthibitisho wa API wa `/models`, Uzuiaji wa Mtoa Huduma, mlinzi wa kudunga haraka                                                                          |
-| **Kuelekeza**    | Mbinu ya kimataifa ya uelekezaji (Jaza Kwanza / Mzunguko wa Robin / P2C / Nasibu / Haijatumika Chache / Gharama Imeboreshwa), lakabu za miundo ya kadi-mwitu, minyororo mbadala, chaguo-msingi za mchanganyiko |
-| **Ustahimilivu** | Omba foleni, upunguzaji wa muunganisho, usanidi wa kivunja mtoa huduma, na tabia ya kusubiri-utulivu                                                                                                           |
-| **Advanced**     | Usanidi wa wakala wa kimataifa (HTTP/SOCKS5), seva mbadala kwa kila mtoaji hubatilisha                                                                                                                         |
+| Kichupo          | Yaliyomo                                                                                                                                                                                                        |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Mkuu**         | Zana za uhifadhi wa mfumo, tabia chaguo-msingi, mwonekano wa njia ya mwisho                                                                                                                                     |
+| **Muonekano**    | Vidhibiti vya mandhari (light/dark/system), mwonekano wa upau wa pembeni, vibadilishaji vya paneli vya kadi za handaki Cloudflare/Tailscale/ngrok                                                               |
+| **AI**           | Bajeti ya kufikiria (njia / ukanda wa kiotomatiki / maalum / — inayoweza kubadilika tazama [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), ari ya mfumo wa kimataifa, takwimu za akiba za haraka                  |
+| **Usalama**      | mipangilio Login/Password, Udhibiti wa Ufikiaji IP, uthibitisho wa API wa `/models`, Uzuiaji wa Mtoa Huduma, mlinzi wa kudunga haraka                                                                           |
+| **Kuelekeza**    | Mbinu ya kimataifa ya uelekezaji (Jaza Kwanza / Mzunguko wa Robin / P2C / Nasibu / Haijatumika Chache / Gharama Iliyoboreshwa), lakabu za modeli ya kadi-mwitu, minyororo mbadala, chaguomsingi za mchanganyiko |
+| **Ustahimilivu** | Omba foleni, upunguzaji wa muunganisho, usanidi wa kivunja mtoa huduma, na tabia ya kusubiri-utulivu                                                                                                            |
+| **Advanced**     | Usanidi wa wakala wa kimataifa (HTTP/SOCKS5), seva mbadala kwa kila mtoaji hubatilisha                                                                                                                          |
 
 Kwa ujumla hairudishi tena ukataji wa kusoma tu na madokezo ya akiba. Mipangilio ya kuhifadhi hifadhidata na uboreshaji inaendelea kupitia `/api/settings/database`; ufutaji kache wa mwongozo hutumia `DELETE /api/cache`. Ombi na vifuniko vya safu mlalo vya wakala vinadhibitiwa na `CALL_LOGS_TABLE_MAX_ROWS` na `PROXY_LOGS_TABLE_MAX_ROWS`.
 
@@ -1110,10 +1110,10 @@ Kwa ujumla hairudishi tena ukataji wa kusoma tu na madokezo ya akiba. Mipangilio
 
 Ufikiaji kupitia** Dashibodi → Gharama** .
 
-| Kichupo        | Kusudi                                                                                                                |
-| -------------- | --------------------------------------------------------------------------------------------------------------------- |
-| **Bajeti**     | Weka vikomo vya matumizi kwa kila ufunguo wa API ukitumia bajeti daily/weekly/monthly na ufuatiliaji wa wakati halisi |
-| **Kuweka bei** | Tazama na uhariri maingizo ya bei ya muundo — gharama kwa tokeni 1K input/output kwa kila mtoaji                      |
+| Kichupo    | Kusudi                                                                                                                |
+| ---------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Bajeti** | Weka vikomo vya matumizi kwa kila ufunguo wa API ukitumia bajeti daily/weekly/monthly na ufuatiliaji wa wakati halisi |
+| **Bei**    | Tazama na uhariri maingizo ya bei ya muundo — gharama kwa tokeni 1K input/output kwa kila mtoaji                      |
 
 ```bash
 # API: Set a budget
@@ -1125,7 +1125,7 @@ curl -X POST http://localhost:20128/api/usage/budget \
 curl http://localhost:20128/api/usage/budget
 ```
 
-**Ufuatiliaji wa Gharama:** Kila ombi huweka kumbukumbu ya matumizi ya tokeni na kukokotoa gharama kwa kutumia jedwali la bei. Tazama uchanganuzi ndani** Dashibodi → Matumizi** kwa mtoaji, modeli, na ufunguo wa API.
+**Ufuatiliaji wa Gharama:** Kila ombi huweka kumbukumbu ya matumizi ya tokeni na kukokotoa gharama kwa kutumia jedwali la bei. Tazama uchanganuzi katika** Dashibodi → Matumizi** kwa mtoaji, modeli, na ufunguo wa API.
 
 ---
 
@@ -1185,7 +1185,7 @@ Sanidi usawazishaji wa kila-combo** Dashibodi → Combos → Create/Edit →** .
 | Mkakati                     | Maelezo                                                                                         |
 | --------------------------- | ----------------------------------------------------------------------------------------------- |
 | **Mzunguko-Robin**          | Inazunguka kupitia mifano kwa mfululizo                                                         |
-| **Kipaumbele**              | Daima hujaribu mfano wa kwanza; inarudi nyuma tu kwa makosa                                     |
+| **Kipaumbele**              | Daima hujaribu mfano wa kwanza; inarudi kwa makosa tu                                           |
 | **Nasibu**                  | Huchagua muundo nasibu kutoka kwa mseto kwa kila ombi                                           |
 | **Uzito**                   | Njia sawia kulingana na uzani uliowekwa kwa kila modeli                                         |
 | **Inatumika Angalau**       | Njia za modeli zilizo na maombi machache zaidi ya hivi majuzi (hutumia vipimo vya mchanganyiko) |
@@ -1203,14 +1203,14 @@ Zima** Akiba ya ishara** wakati watoa huduma wa juu wanahitaji mipaka kali `max_
 
 Ufikiaji kupitia** Dashibodi → Afya** . Muhtasari wa wakati halisi wa afya wa mfumo na kadi 6:
 
-| Kadi                    | Kinachoonyesha                                                               |
-| ----------------------- | ---------------------------------------------------------------------------- |
-| **Hali ya Mfumo**       | Uptime, toleo, utumiaji wa kumbukumbu, saraka ya data                        |
-| **Afya ya Mtoa huduma** | hali ya wakati wa kutekeleza kivunja mzunguko wa mtoa huduma duniani kote    |
-| **Vikomo vya Viwango**  | Kupunguza kasi kwa muunganisho unaotumika kwa kila akaunti kwa muda uliobaki |
-| **Kufungiwa Amilifu**   | Kufungia kwa modeli zinazotumika na kutengwa kwa muda                        |
-| **Akiba ya Sahihi**     | Takwimu za akiba ya upunguzaji (funguo zinazotumika, kiwango cha kugonga)    |
-| **Latency Telemetry**   | p50/p95/p99 ujumlisho wa muda wa kusubiri kwa kila mtoa huduma               |
+| Kadi                    | Kinachoonyesha                                                            |
+| ----------------------- | ------------------------------------------------------------------------- |
+| **Hali ya Mfumo**       | Uptime, toleo, utumiaji wa kumbukumbu, saraka ya data                     |
+| **Afya ya Mtoa huduma** | hali ya wakati wa kutekeleza kivunja mzunguko wa mtoa huduma duniani kote |
+| **Vikomo vya Viwango**  | Utulivu wa muunganisho unaotumika kwa kila akaunti kwa muda uliosalia     |
+| **Kufungiwa Amilifu**   | Kufungia kwa modeli zinazotumika na kutengwa kwa muda                     |
+| **Akiba ya Sahihi**     | Takwimu za akiba ya upunguzaji (funguo zinazotumika, kiwango cha kugonga) |
+| **Latency Telemetry**   | p50/p95/p99 ujumlisho wa muda wa kusubiri kwa kila mtoa huduma            |
 
 **Kidokezo cha Pro:** Ukurasa wa Afya husasishwa kiotomatiki kila baada ya sekunde 10. Tumia kadi ya kikatiza mzunguko ili kutambua ni watoa huduma gani wanakumbana na matatizo.
 

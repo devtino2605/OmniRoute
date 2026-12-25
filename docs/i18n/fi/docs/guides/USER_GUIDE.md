@@ -769,7 +769,7 @@ Nämä näppäimet menevät yhteyden `providerSpecificData` (esimerkiksi `PUT /a
 
 - `toolNameMaxLength` (kokonaisluku, 1–1024) — OpenAI -keskustelumuotoyhteensopiville yhteyksille, joiden yhdyskäytävä hylkää pitkät työkalujen nimet. Pidemmät nimet lähetetään lyhyinä aliaksina ja palautetaan vastaukseen. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go ja Muse Code sisältävät jo yli 64 merkin aliastenimiä ilman asetuksia. Yhteysarvo korvaa Azure OpenAI / Azure AI Foundry -oletusasetuksen (tiukemman yhdyskäytävän takana oleva Azure-yhteys) ja asettaa rajan mukautetulle yhteensopivalle solmulle. OpenAI, Mistral, NVIDIA, OpenCode Zen/Go ja Muse Code pitävät rekisterirajoituksensa ja jättävät sen huomiotta.
 - `quotaEndpoint` — yhdyskäytävän quota/credits päätepiste, lue kojelaudan kiintiönauha ja kiintiötietoinen reititys. Toimii sekä OpenAI- että Anthropic-yhteensopivissa liitännöissä; koko muoto on dokumentoitu `open-sse/services/usage/openaiCompatible.ts` ssä.
-- `cache.cacheControlPassthrough`: aseta se arvoon `"openai-format"` pitääksesi asiakkaan `cache_control` merkit OpenAI-muotoisissa pyynnöissä niitä hyväksyville ylävirtaan, kuten LiteLLM tai Anthropic-yhteensopiva välityspalvelin. Se on oletuksena pois päältä. OpenAI-yhteensopivissa liitännöissä se on myös kojelaudassa, kuten** Välimuistin hallinnan läpivienti** Lisää ja Muokkaa yhteyttä -valintaikkunoissa. Se vaihtoehto ei yksinään riitä. Kanssa** Asiakkaan välimuistin hallinta** automaattisessa (oletus) merkit säilytetään vain Claude -koodipyynnöille ja vain silloin, kun yhteys myös asettaa `cache.supportsPromptCaching` arvoksi `true`, kuten alla olevassa esimerkissä. Jos haluat säilyttää ne jokaiselle asiakkaalle, valitse** Säilytä aina** sen sijaan. `PUT` korvaa koko `cache` objektin, joten lähetä molemmat avaimet.
+- `cache.cacheControlPassthrough`: aseta se arvoon `"openai-format"` pitääksesi asiakkaan `cache_control` merkit OpenAI-muotoisissa pyynnöissä niitä hyväksyville ylävirtaan, kuten LiteLLM tai Anthropic-yhteensopiva välityspalvelin. Se on oletuksena pois päältä. OpenAI-yhteensopivissa liitännöissä se on myös kojelaudassa, kuten** Välimuistin hallinnan läpivienti** Lisää ja Muokkaa yhteyttä -valintaikkunoissa. Se vaihtoehto ei yksinään riitä. Kanssa** Asiakkaan välimuistin hallinta** automaattisessa (oletus) merkit säilytetään vain Claude -koodipyynnöille ja vain silloin, kun yhteys myös asettaa `cache.supportsPromptCaching` arvoksi `true`, kuten alla olevassa esimerkissä. Jos haluat säilyttää ne jokaiselle asiakkaalle, jätä läpivienti päälle ja aseta se käyttöön** Asiakkaan välimuistin hallinta** to** Säilytä aina** . `PUT` korvaa koko `cache` objektin, joten lähetä molemmat avaimet.
 
 ```json
 {
@@ -964,9 +964,9 @@ Chain: production-fallback
 
 Tässä on esimerkkejä useiden palveluntarjoajien yhdistämisestä ja niiden välisestä reitityksestä OmniRoute ssa:
 
-#### 1. Koodausagentin yhdistelmä: Huippuluokan päättely ja Cost/Speed Fallback
+#### 1. Koodausagenttiyhdistelmä: Huippuluokan päättely Cost/Speed Fallbackin kanssa
 
-Ihanteellinen koodaaville aineille (OpenCode, Claude Code, Cursor, Cline). Reitit alunperin rajapäättelymalleihin, palaten nopeisiin koodausmalleihin kiintiön loppuun kulumisen tai virheiden vuoksi.
+Ihanteellinen koodaaville aineille (OpenCode, Claude Code, Cursor, Cline). Reitit alunperin rajapäättelymalleihin, palaten nopeisiin koodausmalleihin kiintiöiden loppuun kulumisen tai virheiden vuoksi.
 
 - **Kojelauta** : Combos → Uusi Combo → Nimi: `agent-coding` → Strategia: `Priority`
 - **Mallit** :
@@ -1030,7 +1030,7 @@ OmniRoute toteuttaa toimittajatason joustavuutta viidellä komponentilla:
    - **Minimiaika pyyntöjen välillä** — Pienin ero millisekunteina pyyntöjen välillä
    - **Samanaikaisia pyyntöjä enintään** — Samanaikaisten pyyntöjen enimmäismäärä tiliä kohden
 
-2. **Yhteyden jäähdytys** — Auth-tyyppinen konfiguraatio yhdelle yhteydelle uudelleenyritettävän epäonnistumisen jälkeen:
+2. **Yhteyden jäähdytys** — Auth-tyyppinen konfiguraatio yhdelle yhteydelle uudelleen yritettävissä olevien virheiden jälkeen:
    - **Perusjäähdytys** — Oletusjäähdytysikkuna uudelleen yritettävissä oleville alkuvirran virheille
    - **Käytä Upstream Retry Vinkkejä** — Kunnioita arvovaltaisia `Retry-After` tai nollausvinkkejä, jos niitä on saatavilla
    - **Max peruutusvaiheet** — Suurin eksponentiaalinen perääntymistaso toistuvia vikoja varten
@@ -1039,7 +1039,7 @@ OmniRoute toteuttaa toimittajatason joustavuutta viidellä komponentilla:
    - **Epäonnistumisen kynnys** — Peräkkäiset palveluntarjoajan viat ennen `OPEN` syöttämistä
    - **Nollaa aikakatkaisu** — Aikaikkuna ennen kuin palveluntarjoaja testataan uudelleen
    - **CLOSED** (Terve) — Pyynnöt kulkevat normaalisti
-   - **DEGRADED** — Pyynnöt jatkuvat edelleen, kun kohonneita vikoja seurataan
+   - **DEGRADED** — Pyynnöt jatkuvat, kun kohonneita vikoja seurataan
    - **OPEN** — Provider on tilapäisesti estetty toistuvien vikojen jälkeen
    - **HALF_OPEN** — Testaa, onko palveluntarjoaja palautunut
 
@@ -1109,11 +1109,11 @@ Yleiset eivät enää kopioi vain luku -lokia ja välimuistin muistiinpanoja. Ti
 
 ### Kustannusten ja budjetin hallinta
 
-Pääsy kautta** Kojelauta → kustannukset** .
+Pääsy kautta** Kojelaudan → kustannukset** .
 
 | Tab             | Tarkoitus                                                                                                        |
 | --------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **Budjetti**    | Aseta kulutusrajat API -avainta kohti daily/weekly/monthly -budjeteilla ja reaaliaikaisella seurannalla          |
+| **Budjetti**    | Aseta kulutusrajat API avainta kohti daily/weekly/monthly -budjeteilla ja reaaliaikaisella seurannalla           |
 | **Hinnoittelu** | Tarkastele ja muokkaa mallin hinnoittelumerkintöjä: — hinta 1 000 input/output -tunnusta palveluntarjoajaa kohti |
 
 ```bash
@@ -1190,11 +1190,11 @@ Määritä yhdistelmätasapainotus** Dashboard → Combos → Create/Edit → St
 | **Satunnainen**        | Valitsee satunnaisen mallin yhdistelmästä jokaiselle pyynnölle                         |
 | **Painotettu**         | Reitit suhteellisesti mallikohtaisten painojen perusteella                             |
 | **Vähiten käytetty**   | Reitit malliin, jolla on vähiten viimeaikaisia pyyntöjä (käyttää yhdistelmämittareita) |
-| **Kustannusoptimoitu** | Reitit halvimpaan saatavilla olevaan malliin (käyttää hinnoittelutaulukkoa)            |
+| **Kustannusoptimoitu** | Reitit halvimpaan saatavilla olevaan malliin (käyttää hintataulukkoa)                  |
 
 Yleiset yhdistelmäoletukset voidaan asettaa** Dashboard → Settings → Routing → Combo Oletukset** . Yhdistelmäkohteen aikakatkaisut perivät oletuksena nykyisen pyynnön aikakatkaisun. Käyttää** Tavoitteen aikakatkaisu (sekuntia)** yhdistelmä-oletusasetuksissa tai yksittäisessä yhdistelmässä vain silloin, kun lyhyemmän kohdekohtaisen rajan pitäisi käynnistää nopeampi palautus.
 
-Nollaviiveen yhdistelmäoptimoinnit ovat valinnaisia. Lähde** Nollalatenssioptimointi** poistettu käytöstä estämään näitä latenssiominaisuuksia kilpailemasta varatavoitteista, ohittamasta TTFT historiaan perustuvia kohteita tai pakkaamasta varapyyntöjä; Sen ottaminen käyttöön mahdollistaa määritetyn suojauksen, ennakoivan TTFT ohitukset ja ennakoivan varapakkauksen routing/request -tarkkuuden vaihtamiseksi pienempään hännän latenssiin.
+Nollaviiveen yhdistelmäoptimoinnit ovat valinnaisia. Lähde** Nollalatenssioptimointi** poistettu käytöstä estämään näitä latenssiominaisuuksia kilpailemasta varatavoitteista, ohittamasta TTFT historiaan perustuvia kohteita tai pakkaamasta varapyyntöjä; Sen ottaminen käyttöön mahdollistaa määritetyn suojauksen, ennakoivan TTFT ohitukset ja ennakoivan varapakkauksen routing/request -tarkkuuden vaihtamiseksi pienempään loppuviiveeseen.
 
 Poista käytöstä** Päättelytunnistepuskuri** kun alkupään palveluntarjoajat vaativat tiukkoja `max_tokens` / `maxOutputTokens` rajoja. Kun yhdistelmäreititys on käytössä, se lisää päättelymallin liikkumavaraa vain malleille, joiden lähtöraja on tunnettu, ja jättää asiakastunnisteen rajan ennalleen, kun turvallinen puskuroitu arvo ylittää tämän rajan. Jos asiakasraja on jo tunnetun ylärajan yläpuolella, OmniRoute kiinnittää sen kyseiseen rajaan ennen ylävirran pyynnön lähettämistä.
 
@@ -1204,14 +1204,14 @@ Poista käytöstä** Päättelytunnistepuskuri** kun alkupään palveluntarjoaja
 
 Pääsy kautta** Kojelauta → Health** . Reaaliaikainen järjestelmän kunnon yleiskatsaus 6 kortilla:
 
-| Kortti                        | Mitä se näyttää                                                          |
-| ----------------------------- | ------------------------------------------------------------------------ |
-| **Järjestelmän tila**         | Käyttöaika, versio, muistin käyttö, tietohakemisto                       |
-| **Palveluntarjoajan terveys** | Globaalin palveluntarjoajan katkaisijan ajonaikainen tila                |
-| **Rate Limits**               | Aktiiviset yhteyden jäädytykset tiliä kohden jäljellä olevan ajan kanssa |
-| **Aktiiviset lukitukset**     | Aktiiviset mallikohtaiset lukitukset ja väliaikaiset poissulkemiset      |
-| **Allekirjoitusvälimuisti**   | Päällekkäisten välimuistin tilastot (aktiiviset avaimet, osumaprosentti) |
-| **Latenssi-telemetria**       | p50/p95/p99 viiveen yhdistäminen palveluntarjoajaa kohti                 |
+| Kortti                        | Mitä se näyttää                                                                      |
+| ----------------------------- | ------------------------------------------------------------------------------------ |
+| **Järjestelmän tila**         | Käyttöaika, versio, muistin käyttö, tietohakemisto                                   |
+| **Palveluntarjoajan terveys** | Globaalin palveluntarjoajan katkaisijan ajonaikainen tila                            |
+| **Rate Limits**               | Aktiiviset yhteyden jäädytykset tiliä kohden jäljellä olevan ajan kanssa             |
+| **Aktiiviset lukitukset**     | Aktiiviset mallikohtaiset lukitukset ja väliaikaiset poissulkemiset                  |
+| **Allekirjoitusvälimuisti**   | Päällekkäisyyden poistamisen välimuistitilastot (aktiiviset avaimet, osumaprosentti) |
+| **Latenssi-telemetria**       | p50/p95/p99 viiveen yhdistäminen palveluntarjoajaa kohti                             |
 
 **Provinkki:** Terveyssivu päivittyy automaattisesti 10 sekunnin välein. Käytä katkaisijakorttia tunnistaaksesi, millä palveluntarjoajilla on ongelmia.
 

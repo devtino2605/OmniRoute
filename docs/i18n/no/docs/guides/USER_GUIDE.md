@@ -769,7 +769,7 @@ Disse tastene går i en tilkoblings `providerSpecificData` (for eksempel via `PU
 
 - `toolNameMaxLength` (heltall, 1–1024) — for OpenAI chat-format-kompatible tilkoblinger hvis gateway avviser lange verktøynavn. Lengre navn sendes som korte aliaser og gjenopprettes i svaret. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go og Muse Code aliaser allerede over 64 tegn uten innstillinger. En tilkoblingsverdi erstatter Azure OpenAI / Azure AI Foundry-standarden (en Azure-tilkobling bak en strengere gateway) og setter grensen for en tilpasset kompatibel node; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go og Muse Code beholder sin registergrense og ignorerer den.
 - `quotaEndpoint` — gatewayens quota/credits endepunkt, les for dashboard-kvotestripen og kvotebevisst ruting. Fungerer på både OpenAI- og Anthropic-kompatible tilkoblinger; den fullstendige formen er dokumentert i `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: sett den til `"openai-format"` for å beholde klientens `cache_control` markører i OpenAI-formatforespørsler, for oppstrøms som aksepterer dem, for eksempel LiteLLM eller Anthropic-kompatible proxyer. Den er av som standard. OpenAI-kompatible tilkoblinger har det også i dashbordet, som** Gjennomføring av bufferkontroll** i dialogboksene Legg til og Rediger tilkobling. Det alternativet er ikke nok alene. Med** Klientbufferkontroll** på automatisk (standard) beholdes markører kun for Claude -kodeforespørsler, og bare når tilkoblingen også setter `cache.supportsPromptCaching` til `true`, som i eksemplet nedenfor. For å beholde dem for hver klient, velg** Bevar alltid** i stedet. `PUT` erstatter hele `cache` objektet, så send begge nøklene.
+- `cache.cacheControlPassthrough`: sett den til `"openai-format"` for å beholde klientens `cache_control` markører i OpenAI-formatforespørsler, for oppstrøms som aksepterer dem, for eksempel LiteLLM eller Anthropic-kompatible proxyer. Den er av som standard. OpenAI-kompatible tilkoblinger har det også i dashbordet, som** Gjennomføring av bufferkontroll** i dialogboksene Legg til og Rediger tilkobling. Det alternativet er ikke nok alene. Med** Klientbufferkontroll** på automatisk (standard) beholdes markører kun for Claude -kodeforespørsler, og bare når tilkoblingen også setter `cache.supportsPromptCaching` til `true`, som i eksemplet nedenfor. For å beholde dem for hver klient, la passthrough-en være på og sett** Klientbufferkontroll** til** Bevar alltid** . `PUT` erstatter hele `cache` objektet, så send begge nøklene.
 
 ```json
 {
@@ -1032,7 +1032,7 @@ OmniRoute implementerer motstandskraft på leverandørnivå med fem komponenter:
 
 2. **Tilkobling Nedkjøling** — Per-auth-type konfigurasjon for en enkelt tilkobling etter feil som kan prøves på nytt:
    - **Base Nedkjøling** — Standard nedkjølingsvindu for oppstrømsfeil som kan prøves på nytt
-   - **Bruk oppstrøms prøvetips** — respekterer autoritative `Retry-After` eller tilbakestill hint når det er gitt
+   - **Bruk oppstrøms prøvetips** — respekterer autoritative `Retry-After` eller tilbakestill hint når gitt
    - **Max Backoff Steps** — Maksimalt eksponentielt backoff-nivå for gjentatte feil
 3. **Leverandørs strømbryter** — Sporer ende-til-ende-leverandørfeil, merker en leverandør som er degradert ved den konfigurerte advarselsterskelen, og åpner bryteren når den konfigurerte feilterskelen er nådd:
    - **Degraderingsterskel** — Konsekutive leverandørfeil før du går inn i `DEGRADED`
@@ -1207,7 +1207,7 @@ Tilgang via** Dashboard → Health** . Sanntids systemhelseoversikt med 6 kort:
 | Kort                  | Hva den viser                                                  |
 | --------------------- | -------------------------------------------------------------- |
 | **Systemstatus**      | Oppetid, versjon, minnebruk, datakatalog                       |
-| **Leverandørhelse**   | Global leverandørs strømbryter kjøretidstilstand               |
+| **Leverandørhelse**   | Global leverandør strømbryter kjøretidstilstand                |
 | **Satsgrenser**       | Aktive tilkoblingsnedkjølinger per konto med gjenværende tid   |
 | **Aktive lockouter**  | Aktive lockouter med modellomfang og midlertidige utelukkelser |
 | **Signaturbuffer**    | Dedupliseringsbufferstatistikk (aktive nøkler, trefffrekvens)  |
@@ -1395,7 +1395,7 @@ omniroute --mcp                    # Start MCP server over stdio
 omniroute --port 3000              # Start the server on a custom port
 ```
 
-Tips: par `omniroute doctor --json` med overvåkingsverktøyet ditt for å varsle om en ødelagt lokal installasjon. `doctor` tester ikke leverandørtilkoblinger; bruk `omniroute providers test <id>` for det.
+Tips: par `omniroute doctor --json` med overvåkingsverktøyet ditt for å varsle om en ødelagt lokal installasjon. `doctor` tester ikke leverandørtilkoblinger; Bruk `omniroute providers test <id>` for det.
 
 ---
 

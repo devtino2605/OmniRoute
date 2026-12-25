@@ -768,7 +768,7 @@ Ces clés vont dans le `providerSpecificData` d'une connexion (par exemple via `
 
 - `toolNameMaxLength` (entier, 1-1024) — pour les connexions compatibles au format de chat OpenAI dont la passerelle rejette les noms d'outils longs. Les noms plus longs sont envoyés sous forme d'alias courts et restaurés dans la réponse. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go et Muse Code ont déjà des noms d'alias de plus de 64 caractères sans paramètre. Une valeur de connexion remplace la valeur par défaut d'Azure OpenAI / Azure AI Foundry (une connexion Azure derrière une passerelle plus stricte) et définit la limite pour un nœud compatible personnalisé ; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go et Muse Code conservent leur limite de registre et l'ignorent.
 - `quotaEndpoint` — le point de terminaison quota/credits de la passerelle, à lire pour la bande de quota du tableau de bord et le routage prenant en compte les quotas. Fonctionne sur les connexions compatibles OpenAI et Anthropic ; la forme complète est documentée dans `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: définissez-le sur `"openai-format"` pour conserver les marqueurs `cache_control` clients dans les requêtes au format OpenAI, pour les amonts qui les acceptent comme les proxys compatibles LiteLLM ou Anthropic. Il est désactivé par défaut. Les connexions compatibles OpenAI l'ont également dans le tableau de bord, comme** Passage du contrôle du cache** dans les boîtes de dialogue Ajouter et Modifier une connexion. Cette option ne suffit pas à elle seule. Avec** Contrôle du cache client** en mode automatique (valeur par défaut), les marqueurs sont conservés uniquement pour les requêtes Claude Code, et uniquement lorsque la connexion définit également `cache.supportsPromptCaching` sur `true`, comme dans l'exemple ci-dessous. Pour les conserver pour chaque client, choisissez** Préservez toujours** plutôt. `PUT` remplace tout l'objet `cache`, envoyez donc les deux clés.
+- `cache.cacheControlPassthrough`: définissez-le sur `"openai-format"` pour conserver les marqueurs `cache_control` clients dans les requêtes au format OpenAI, pour les amonts qui les acceptent comme les proxys compatibles LiteLLM ou Anthropic. Il est désactivé par défaut. Les connexions compatibles OpenAI l'ont également dans le tableau de bord, comme** Passage du contrôle du cache** dans les boîtes de dialogue Ajouter et Modifier une connexion. Cette option ne suffit pas à elle seule. Avec** Contrôle du cache client** en mode automatique (valeur par défaut), les marqueurs sont conservés uniquement pour les requêtes Claude Code, et uniquement lorsque la connexion définit également `cache.supportsPromptCaching` sur `true`, comme dans l'exemple ci-dessous. Pour les conserver pour chaque client, laissez le relais activé et définissez** Contrôle du cache client** à** Préservez toujours** . `PUT` remplace tout l'objet `cache`, envoyez donc les deux clés.
 
 ```json
 {
@@ -876,12 +876,12 @@ Renvoie des modèles regroupés par fournisseur avec des types (`chat`, `embeddi
 
 Accès via** Tableau de bord → Traducteur** . Déboguez et visualisez comment OmniRoute traduit les requêtes API entre les fournisseurs.
 
-| Mode                   | But                                                                                                           |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
-| **Aire de jeux**       | Sélectionnez les formats source/target, collez une demande et voyez instantanément le résultat traduit        |
-| **Testeur de chat**    | Envoyez des messages de chat en direct via le proxy et inspectez le cycle complet request/response            |
-| **Banc d'essai**       | Exécutez des tests par lots sur plusieurs combinaisons de formats pour vérifier l'exactitude de la traduction |
-| **Moniteur en direct** | Regardez les traductions en temps réel à mesure que les demandes transitent par le proxy                      |
+| Mode                      | But                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Aire de jeux**          | Sélectionnez les formats source/target, collez une demande et voyez instantanément le résultat traduit        |
+| **Testeur de discussion** | Envoyez des messages de chat en direct via le proxy et inspectez le cycle complet request/response            |
+| **Banc d'essai**          | Exécutez des tests par lots sur plusieurs combinaisons de formats pour vérifier l'exactitude de la traduction |
+| **Moniteur en direct**    | Regardez les traductions en temps réel à mesure que les demandes transitent par le proxy                      |
 
 **Cas d'utilisation :**
 

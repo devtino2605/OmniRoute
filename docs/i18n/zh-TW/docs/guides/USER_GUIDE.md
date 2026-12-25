@@ -756,7 +756,7 @@ prefix: "<prefix>" is a reserved provider prefix — choose a different prefix (
 
 - `toolNameMaxLength` （整數，1–1024） —用於OpenAI聊天格式相容的連接，其網關拒絕長工具名稱。較長的名稱會作為短別名發送並在回應中恢復。 OpenAI、 Azure OpenAI、 Azure AI Foundry、 Mistral、 NVIDIA、 OpenCode Zen/Go和 Muse Code 的別名已超過 64 個字符，無需設定。連接值取代 Azure OpenAI / Azure AI Foundry 預設值（更嚴格網關後面的 Azure 連接）並設定自訂相容節點的限制； OpenAI、 Mistral、 NVIDIA、 OpenCode Zen/Go和 Muse Code 保留其註冊表限制並忽略它。
 - `quotaEndpoint` —閘道的quota/credits端點，讀取儀表板配額條和配額感知路由。適用於 OpenAI 和 Anthropic 相容連接；完整的形狀記錄在`open-sse/services/usage/openaiCompatible.ts`中。
-- `cache.cacheControlPassthrough`：將其設為`"openai-format"`以將客戶端`cache_control`標記保留在 OpenAI 格式請求中，供接受它們的上游（例如LiteLLM或 Anthropic 相容代理）使用。預設情況下它是關閉的。與 OpenAI 相容的連線也出現在儀表板中，如下所示**快取控制透傳**在「新增」和「編輯連線」對話方塊中。該選項本身還不夠。和**客戶端快取控制**自動（預設）時，僅針對Claude程式碼請求保留標記，且僅當連線也將`cache.supportsPromptCaching`設為`true`時，如下例所示。若要為每個客戶保留它們，請選擇**永遠保存**反而。 `PUT`會取代整個`cache`對象，因此發送兩個金鑰。
+- `cache.cacheControlPassthrough`：將其設為`"openai-format"`以將客戶端`cache_control`標記保留在 OpenAI 格式請求中，供接受它們的上游（例如LiteLLM或 Anthropic 相容代理）使用。預設情況下它是關閉的。與 OpenAI 相容的連線也出現在儀表板中，如下所示**快取控制透傳**在「新增」和「編輯連線」對話方塊中。該選項本身還不夠。和**客戶端快取控制**自動（預設）時，僅針對Claude程式碼請求保留標記，且僅當連線也將`cache.supportsPromptCaching`設為`true`時，如下例所示。要為每個客戶保留它們，請保持直通並設置**客戶端快取控制**到**永遠保存**。 `PUT`會取代整個`cache`對象，因此發送兩個金鑰。
 
 ```json
 {
@@ -1181,7 +1181,7 @@ curl -X POST http://localhost:20128/v1/audio/transcriptions \
 
 全域組合預設值可以在**儀表板→設定→路由→組合預設值**。預設情況下，組合目標逾時繼承目前請求逾時。使用**目標超時（秒）**只有當較短的每個目標限制應觸發更快的回退時，才在組合預設值或單一組合上。
 
-零延遲組合最佳化是可選的。離開**零延遲優化**停用以防止這些延遲功能與後備目標競爭、根據TTFT歷史跳過目標或壓縮後備請求；啟用它允許配置對沖、預測TTFT跳過和主動回退壓縮，以犧牲routing/request保真度來降低尾部延遲。
+零延遲組合最佳化是可選的。離開**零延遲優化**停用以防止這些延遲功能與回退目標競爭、根據TTFT歷史跳過目標或壓縮回退請求；啟用它允許配置對沖、預測TTFT跳過和主動回退壓縮，以犧牲routing/request保真度來降低尾部延遲。
 
 停用**推理令牌緩衝區**當上游提供者需要嚴格的`max_tokens` / `maxOutputTokens`限制時。啟用後，組合路由只會為具有已知輸出上限的模型添加推理模型餘裕，並在安全緩衝值超過該上限時保持客戶端令牌限制不變。如果客戶端限制已經高於已知上限， OmniRoute在發送上游請求之前將其限製到該上限。
 

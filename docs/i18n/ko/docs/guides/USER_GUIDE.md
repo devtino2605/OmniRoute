@@ -732,7 +732,7 @@ OpenAI API (자체 호스팅 프록시, vLLM, 타사 수집기)를 사용하는 
 
 1. **공급자 → OpenAI 호환 추가** .
 2. **이름** : 노드의 표시 레이블입니다.
-3. **접두사** : 라우팅 이름입니다. 클라이언트는 모델을 `<prefix>/<model>` 로 호출하므로 접두사가 `mygw` 인 노드는 `mygw/gpt-4o-mini` 제공합니다. 필수의; 문자 제한은 없습니다.
+3. **접두사** : 라우팅 이름입니다. 클라이언트는 모델을 `<prefix>/<model>` 로 호출하므로 접두사 `mygw` 가 있는 노드는 `mygw/gpt-4o-mini` 제공합니다. 필수의; 문자 제한은 없습니다.
 4. **API 유형** : 게이트웨이가 제공하는 엔드포인트 제품군(채팅 완료, 응답, 임베딩, 오디오, 이미지)입니다.
 5. **베이스 URL** : 전체 `/chat/completions` 경로가 아닌 `/v1` 까지의 API 루트(예: `https://gateway.example.com/v1`). 비표준 경로가 있는 게이트웨이는 다음과 같이 설정됩니다.** 고급 설정** (채팅 경로, 모델 경로).
 6. 그만큼**API 키(확인용)** 필드는 연결만 테스트합니다. 노드를 생성한 후 열어서 사용하세요.** 연결 추가** 요청에 사용할 키를 저장합니다.
@@ -755,7 +755,7 @@ prefix: "<prefix>" is a reserved provider prefix — choose a different prefix (
 
 - `toolNameMaxLength` (정수, 1–1024) — - 게이트웨이가 긴 도구 이름을 거부하는 OpenAI 채팅 형식 호환 연결용. 더 긴 이름은 짧은 별칭으로 전송되고 응답으로 복원됩니다. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go 및 Muse Code는 이미 설정 없이 64자 이상의 별칭 이름을 지정했습니다. 연결 값은 Azure OpenAI / Azure AI Foundry 기본값(더 엄격한 게이트웨이 뒤의 Azure 연결)을 대체하고 사용자 지정 호환 노드에 대한 제한을 설정합니다. OpenAI, Mistral, NVIDIA, OpenCode Zen/Go 및 Muse Code는 레지스트리 제한을 유지하고 이를 무시합니다.
 - `quotaEndpoint` — 게이트웨이의 quota/credits 엔드포인트, 대시보드 할당량 스트립 및 할당량 인식 라우팅을 읽어보세요. OpenAI 및 Anthropic 호환 연결 모두에서 작동합니다. 전체 모양은 `open-sse/services/usage/openaiCompatible.ts` 에 문서화되어 있습니다.
-- `cache.cacheControlPassthrough`: set it to `"openai-format"` to keep client `cache_control` markers in OpenAI-format requests, for upstreams that accept them such as LiteLLM or Anthropic-compatible proxies. It is off by default. OpenAI-compatible connections also have it in the dashboard, as **Cache control passthrough** in the Add and Edit connection dialogs. That option is not enough on its own. With **Client Cache Control** on automatic (the default), markers are kept only for Claude Code requests, and only when the connection also sets `cache.supportsPromptCaching` to `true`, as in the example below. To keep them for every client, choose **Always Preserve** instead. `PUT` replaces the whole `cache` object, so send both keys.
+- `cache.cacheControlPassthrough`: set it to `"openai-format"` to keep client `cache_control` markers in OpenAI-format requests, for upstreams that accept them such as LiteLLM or Anthropic-compatible proxies. It is off by default. OpenAI-compatible connections also have it in the dashboard, as **Cache control passthrough** in the Add and Edit connection dialogs. That option is not enough on its own. With **Client Cache Control** on automatic (the default), markers are kept only for Claude Code requests, and only when the connection also sets `cache.supportsPromptCaching` to `true`, as in the example below. To keep them for every client, leave the passthrough on and set **Client Cache Control** to **Always Preserve**. `PUT` replaces the whole `cache` object, so send both keys.
 
 ```json
 {

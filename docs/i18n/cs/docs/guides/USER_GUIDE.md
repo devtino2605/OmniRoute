@@ -731,7 +731,7 @@ Nebo použijte Dashboard:** Poskytovatelé → [Poskytovatel] → Vlastní model
 
 Poznámky:
 
-- Poskytovatelé OpenRouter a OpenAI/Anthropic-compatible jsou spravováni z** Dostupné modely** pouze. Ručně přidávejte, importujte a automaticky synchronizujte všechny pozemky ve stejném seznamu dostupných modelů, takže pro tyto poskytovatele neexistuje žádná samostatná sekce Vlastní modely.
+- Poskytovatelé OpenRouter a OpenAI/Anthropic-compatible jsou spravováni z** Dostupné modely** pouze. Ručně přidávejte, importujte a automaticky synchronizujte všechny pozemky ve stejném seznamu dostupných modelů, takže pro tyto poskytovatele neexistuje samostatná sekce Vlastní modely.
 - The** Vlastní modely** je určena pro poskytovatele, kteří nevystavují importy spravovaných dostupných modelů.
 
 ### Vestavěná Anthropic s vlastním koncovým bodem zpráv
@@ -769,7 +769,7 @@ Tyto klíče jdou do `providerSpecificData` připojení (například přes `PUT 
 
 - `toolNameMaxLength` (celé číslo, 1–1024) — pro připojení kompatibilní s formátem chatu OpenAI, jejichž brána odmítá dlouhé názvy nástrojů. Delší názvy jsou odesílány jako krátké aliasy a obnoveny v odpovědi. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go a Muse Code již aliasové názvy delší než 64 znaků bez nastavení. Hodnota připojení nahrazuje výchozí nastavení Azure OpenAI / Azure AI Foundry (připojení Azure za přísnější bránou) a nastavuje limit pro vlastní kompatibilní uzel; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go a Muse Code zachovávají svůj limit registru a ignorují ho.
 - `quotaEndpoint` — koncový bod quota/credits brány, přečtěte si pás kvót řídicího panelu a směrování s ohledem na kvóty. Funguje na připojení kompatibilních s OpenAI i Anthropic; plný tvar je dokumentován v `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: nastavte jej na `"openai-format"`, chcete-li zachovat klientské značky `cache_control` v požadavcích ve formátu OpenAI pro upstreamy, které je přijímají, jako jsou proxy kompatibilní se LiteLLM nebo Anthropic. Ve výchozím nastavení je vypnuto. Připojení kompatibilní s OpenAI to mají také na palubní desce, as** Průchod řízením mezipaměti** v dialogových oknech Přidat a Upravit připojení. Tato možnost sama o sobě nestačí. S** Řízení mezipaměti klienta** na automatice (výchozí nastavení) se značky uchovávají pouze pro požadavky kódu Claude a pouze tehdy, když připojení také nastaví `cache.supportsPromptCaching` na `true`, jako v příkladu níže. Chcete-li je zachovat pro každého klienta, vyberte si** Vždy zachovat** místo toho. `PUT` nahradí celý objekt `cache`, pošlete tedy oba klíče.
+- `cache.cacheControlPassthrough`: nastavte jej na `"openai-format"`, chcete-li zachovat klientské značky `cache_control` v požadavcích ve formátu OpenAI pro upstreamy, které je přijímají, jako jsou proxy kompatibilní se LiteLLM nebo Anthropic. Ve výchozím nastavení je vypnuto. Připojení kompatibilní s OpenAI to mají také na palubní desce, as** Průchod řízením mezipaměti** v dialogových oknech Přidat a Upravit připojení. Tato možnost sama o sobě nestačí. S** Řízení mezipaměti klienta** na automatice (výchozí nastavení) se značky uchovávají pouze pro požadavky kódu Claude a pouze tehdy, když připojení také nastaví `cache.supportsPromptCaching` na `true`, jako v příkladu níže. Chcete-li je zachovat pro každého klienta, ponechte průchod zapnutý a nastavte jej** Řízení mezipaměti klienta** na** Vždy zachovat** . `PUT` nahradí celý objekt `cache`, pošlete tedy oba klíče.
 
 ```json
 {
@@ -807,7 +807,7 @@ OMNIROUTE_PEER_MAX_HOPS=4
 
 Záhlaví `X-OmniRoute-Peer-Trace` obdrží pouze požadavky odeslané přímo uvedenému peer URL. Brána odmítne opakovanou instanci ID nebo vyčerpaný skokový rozpočet pomocí HTTP `508 Loop Detected`; běžní upstream poskytovatelé neobdrží žádná peer metadata.
 
-Zřetězení rovnocenných partnerů není replikace databáze nebo převzetí služeb při selhání hostitele. Každá brána udržuje nezávislý stav SQLite, mezipaměti, čítače rychlosti a relace. Pro dostupnost active/passive nebo active/active použijte reverzní proxy s kontrolou stavu nebo převzetí služeb při selhání klienta a nikdy nepřipojujte jednu databázi SQLite do více spuštěných instancí OmniRoute.
+Zřetězení rovnocenných partnerů není replikace databáze nebo převzetí služeb při selhání hostitele. Každá brána udržuje nezávislý stav SQLite, mezipaměti, čítače rychlosti a relace. Pro dostupnost active/passive nebo active/active použijte reverzní proxy nebo klient s kontrolou stavu při selhání a nikdy nepřipojujte jednu databázi SQLite do více spuštěných instancí OmniRoute.
 
 ### Vyhrazené trasy poskytovatelů
 
@@ -898,14 +898,14 @@ Konfigurovat přes** Ovládací panel → Nastavení → Směrování** . Přís
 
 **Strategie viditelné na panelu (směrování na úrovni účtu):**
 
-| Strategie                    | Popis                                                                                                |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------- |
-| **Nejprve vyplnit**          | Používá účty v pořadí priority — primární účet zpracovává všechny požadavky, dokud není k dispozici  |
-| **Round Robin**              | Prochází všechny účty s nastavitelným limitem (výchozí: 3 volání na účet)                            |
-| **P2C (síla dvou možností)** | Vybere 2 náhodné účty a cesty ke zdravějšímu — vyrovnává zátěž s vědomím zdraví                      |
-| **Náhodný**                  | Náhodně vybere účet pro každý požadavek pomocí Fisher-Yates shuffle                                  |
-| **Nejméně používané**        | Směruje na účet s nejstarším časovým razítkem `lastUsedAt`, distribuuje provoz rovnoměrně            |
-| **Optimalizace nákladů**     | Směruje na účet s nejnižší hodnotou priority, optimalizuje se pro poskytovatele s nejnižšími náklady |
+| Strategie                    | Popis                                                                                               |
+| ---------------------------- | --------------------------------------------------------------------------------------------------- |
+| **Nejprve vyplnit**          | Používá účty v pořadí priority — primární účet zpracovává všechny požadavky, dokud není k dispozici |
+| **Round Robin**              | Prochází všechny účty s nastavitelným limitem (výchozí: 3 volání na účet)                           |
+| **P2C (síla dvou možností)** | Vybere 2 náhodné účty a cesty ke zdravějšímu — vyrovnává zátěž s vědomím zdraví                     |
+| **Náhodný**                  | Náhodně vybere účet pro každý požadavek pomocí Fisher-Yates shuffle                                 |
+| **Nejméně používané**        | Směruje na účet s nejstarším časovým razítkem `lastUsedAt`, distribuuje provoz rovnoměrně           |
+| **Optimalizace nákladů**     | Směruje na účet s nejnižší prioritou, optimalizuje se pro poskytovatele s nejnižšími náklady        |
 
 **Pokročilé kombinované a automatické strategie** (lze konfigurovat pomocí kombinace nebo pomocí předpon `auto/*` — viz [AUTO-COMBO.md](../routing/AUTO-COMBO.md) ):
 
@@ -1093,17 +1093,17 @@ curl -X POST http://localhost:20128/api/db-backups/import \
 
 Stránka nastavení je uspořádána do** 7 karet** pro snadnou navigaci:
 
-| Tab             | Obsah                                                                                                                                                                                     |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Generál**     | Nástroje systémového úložiště, výchozí chování, viditelnost tunelu koncového bodu                                                                                                         |
-| **Vzhled**      | Ovládání motivu (light/dark/system), viditelnost postranního panelu, přepínání panelů pro karty tunelu Cloudflare/Tailscale/ngrok                                                         |
-| **AI**          | Rozpočet na přemýšlení (průchozí / automatické stahování / vlastní / adaptivní — viz [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), výzva globálního systému, rychlé statistiky mezipaměti |
-| **Zabezpečení** | Login/Password nastavení, IP Access Control, API auth for `/models`, Provider Blocking, prompt-injection guard                                                                            |
-| **Směrování**   | Globální strategie směrování (Fill First / Round Robin / P2C / Random / Least Used / Cost Optimized), zástupné aliasy modelu, záložní řetězce, výchozí kombinace                          |
-| **Odolnost**    | Fronta požadavků, ochlazení připojení, konfigurace přerušovače poskytovatele a chování při čekání na ochlazení                                                                            |
-| **Moderní**     | Globální konfigurace proxy (HTTP/SOCKS5), přepsání proxy podle poskytovatele                                                                                                              |
+| Tab             | Obsah                                                                                                                                                                             |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Generál**     | Nástroje systémového úložiště, výchozí chování, viditelnost tunelu koncového bodu                                                                                                 |
+| **Vzhled**      | Ovládání motivu (light/dark/system), viditelnost postranního panelu, přepínání panelů pro karty tunelu Cloudflare/Tailscale/ngrok                                                 |
+| **AI**          | Rozpočet na přemýšlení (passthrough / auto-strip / custom / adaptive — viz [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), globální systémová výzva, promptní statistiky mezipaměti |
+| **Zabezpečení** | Login/Password nastavení, IP Access Control, API auth for `/models`, Provider Blocking, prompt-injection guard                                                                    |
+| **Směrování**   | Globální strategie směrování (Fill First / Round Robin / P2C / Random / Least Used / Cost Optimized), zástupné aliasy modelu, záložní řetězce, výchozí kombinace                  |
+| **Odolnost**    | Fronta požadavků, ochlazení připojení, konfigurace přerušovače poskytovatele a chování při čekání na ochlazení                                                                    |
+| **Moderní**     | Globální konfigurace proxy (HTTP/SOCKS5), přepsání proxy podle poskytovatele                                                                                                      |
 
-Obecné již neduplikuje protokolování pouze pro čtení a poznámky mezipaměti. Nastavení uchovávání databáze a optimalizace jsou zachována prostřednictvím `/api/settings/database`; ruční vymazání mezipaměti používá `DELETE /api/cache`. Omezení řádků protokolu požadavků a proxy se řídí pomocí `CALL_LOGS_TABLE_MAX_ROWS` a `PROXY_LOGS_TABLE_MAX_ROWS`.
+Obecné již neduplikuje protokolování pouze pro čtení a poznámky mezipaměti. Nastavení uchovávání databáze a optimalizace jsou zachována prostřednictvím `/api/settings/database`; ruční vymazání mezipaměti používá `DELETE /api/cache`. Omezení řádků protokolu požadavků a proxy jsou řízena `CALL_LOGS_TABLE_MAX_ROWS` a `PROXY_LOGS_TABLE_MAX_ROWS`.
 
 ---
 
@@ -1368,7 +1368,7 @@ curl -X POST http://localhost:20128/api/keys -H "Authorization: Bearer $OMNIROUT
 
 ## 💻 Vnitřní CLI
 
-OmniRoute dodává interní CLI (`omniroute …`) pro nastavení, diagnostiku a řízení běhu. Tohle je** odděleně od stránky „Nástroje CLI “ na řídicím panelu** , který konfiguruje CLIs třetích stran (Claude Code, Cursor, Codex, Cline, …), aby mohli mluvit se OmniRoute.
+OmniRoute dodává interní CLI (`omniroute …`) pro nastavení, diagnostiku a řízení běhu. Tohle je** odděleně od stránky „CLI Tools“ na řídicím panelu** , který konfiguruje CLIs třetích stran (Claude Code, Cursor, Codex, Cline, …), aby mohli mluvit se OmniRoute.
 
 ```bash
 omniroute setup                    # Interactive wizard (password, providers, combos)

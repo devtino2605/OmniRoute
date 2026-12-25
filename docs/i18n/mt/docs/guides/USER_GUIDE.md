@@ -752,7 +752,7 @@ Dawn iċ-ċwievet imorru `providerSpecificData` ta' konnessjoni (per eżempju pe
 
 - `toolNameMaxLength` (numru sħiħ, 1–1024) — għal konnessjonijiet kompatibbli mal-format taċ-chat OpenAI li l-gateway tagħhom jirrifjuta ismijiet twal ta' għodda. Ismijiet itwal jintbagħtu bħala psewdonimi qosra u restawrati fit-tweġiba. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go u Muse Code diġà psewdonimu ismijiet ta 'aktar minn 64 karattru mingħajr ebda setting. Valur ta' konnessjoni jissostitwixxi l-inadempjenza ta' Azure OpenAI / Azure AI Foundry (konnessjoni Azure wara gateway aktar strett) u jistabbilixxi l-limitu għal node kompatibbli apposta; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go u Muse Code iżommu l-limitu tar-reġistru tagħhom u jinjorawh.
 - `quotaEndpoint` — l-endpoint quota/credits tal-gateway, aqra għall-istrixxa tal-kwota tad-dashboard u rotta konxja mill-kwota. Jaħdem kemm fuq konnessjonijiet kompatibbli mal-OpenAI kif ukoll mal-Antropiku; il-forma sħiħa hija dokumentata `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: issettjaha għal `"openai-format"` biex iżżomm il-markers `cache_control` tal-klijenti f'talbiet tal-format OpenAI, għal upstreams li jaċċettawhom bħal LiteLLM jew proxys kompatibbli mal-Antropiku. Huwa mitfi awtomatikament. Konnessjonijiet kompatibbli mal-OpenAI għandhom ukoll fid-dashboard, kif** Passthrough tal-kontroll tal-cache** fid-djalogi tal-konnessjoni Żid u Editja. Dik l-għażla mhix biżżejjed waħedha. Bil** Kontroll tal-Cache tal-Klijent** fuq awtomatiku (l-default), il-markaturi jinżammu biss għal talbiet Claude Code, u biss meta l-konnessjoni tistabbilixxi wkoll `cache.supportsPromptCaching` għal `true`, bħal fl-eżempju hawn taħt. Biex iżżommhom għal kull klijent, agħżel** Dejjem Ippreserva** minflok. `PUT` jissostitwixxi l-oġġett `cache` kollu, għalhekk ibgħat iż-żewġ ċwievet.
+- `cache.cacheControlPassthrough`: issettjaha għal `"openai-format"` biex iżżomm il-markers `cache_control` tal-klijenti f'talbiet tal-format OpenAI, għal upstreams li jaċċettawhom bħal LiteLLM jew proxys kompatibbli mal-Antropiku. Huwa mitfi awtomatikament. Konnessjonijiet kompatibbli mal-OpenAI għandhom ukoll fid-dashboard, kif** Passthrough tal-kontroll tal-cache** fid-djalogi tal-konnessjoni Żid u Editja. Dik l-għażla mhix biżżejjed waħedha. Bil** Kontroll tal-Cache tal-Klijent** fuq awtomatiku (l-default), il-markaturi jinżammu biss għal talbiet Claude Code, u biss meta l-konnessjoni tistabbilixxi wkoll `cache.supportsPromptCaching` għal `true`, bħal fl-eżempju hawn taħt. Biex iżżommhom għal kull klijent, ħalli l-passthrough fuq u ssettja** Kontroll tal-Cache tal-Klijent** biex** Dejjem Ippreserva** . `PUT` jissostitwixxi l-oġġett `cache` kollu, għalhekk ibgħat iż-żewġ ċwievet.
 
 ```json
 {
@@ -998,7 +998,7 @@ Tqabbil ta’ mudelli ta’ viżjoni speċjalizzati ma’ ġenerazzjoni ta’ te
 - **Mudelli** :
   1. `gemini/gemini-2.5-pro` (Fehim image/multimodal qawwi)
   2. `openai/gpt-4o` (Viżjoni bilanċjata u użu tal-għodda)
-  3. `deepseek/deepseek-v4-flash` (ġenerazzjoni Text/code )
+  3. `deepseek/deepseek-v4-flash` ( ġenerazzjoni Text/code )
 
 ---
 
@@ -1179,7 +1179,7 @@ Defaults globali tal-combo jistgħu jiġu stabbiliti** Dashboard → Settings �
 
 L-ottimizzazzjonijiet tal-combo ta' latenza żero huma opt-in. Ħalli** Ottimizzazzjonijiet ta' latenza żero** diżattivati biex jipprevjenu dawn il-karatteristiċi ta 'latency milli jġegħlu l-miri fallback, jaqbżu miri bbażati fuq l-istorja TTFT, jew jikkompressaw talbiet fallback; li tippermetti li tippermetti hedging konfigurat, skips TTFT previttivi, u kompressjoni ta 'riżerva proattiva biex jinnegozjaw fedeltà routing/request għal latency ta' denb aktar baxx.
 
-Itfi** Raġunar token buffer** meta l-fornituri upstream jeħtieġu limiti stretti `max_tokens` / `maxOutputTokens`. Meta jkun attivat, ir-routing kombinat iżid biss headroom ta' mudell ta' raġunament għal mudelli b'limitu tal-output magħruf u jħalli l-limitu tat-token tal-klijent mhux mibdul meta l-valur buffered sikur jaqbeż dak il-limitu. Jekk il-limitu tal-klijent ikun diġà 'l fuq minn limitu magħruf, OmniRoute jorbotha għal dak il-limitu qabel ma tibgħat it-talba upstream.
+Itfi** Raġunar token buffer** meta l-fornituri upstream jeħtieġu limiti stretti `max_tokens` / `maxOutputTokens`. Meta jkun attivat, ir-routing kombinat iżid biss headroom ta' mudell ta' raġunament għal mudelli b'limitu tal-output magħruf u jħalli l-limitu tat-token tal-klijent mhux mibdul meta l-valur buffered sikur jaqbeż dak il-limitu. Jekk il-limitu tal-klijent huwa diġà 'l fuq minn limitu magħruf, OmniRoute jorbotha għal dak il-limitu qabel ma tibgħat it-talba upstream.
 
 ---
 
@@ -1192,7 +1192,7 @@ Aċċess permezz** Dashboard → Health** . Ħarsa ġenerali tas-saħħa tas-sis
 | **Status tas-Sistema**      | Uptime, verżjoni, użu tal-memorja, direttorju tad-dejta                |
 | **Saħħa tal-Fornitur**      | Stat ta 'runtime ta' circuit breaker tal-fornitur globali              |
 | **Limiti tar-Rata**         | Cooldowns tal-konnessjoni attiva għal kull kont bil-ħin li jifdal      |
-| **Lockouts Attivi**         | Lockouts attivi u esklużjonijiet temporanji skond il-mudell            |
+| **Lockouts Attivi**         | Lockouts attivi skont il-mudell u esklużjonijiet temporanji            |
 | **Cache tal-Firem**         | Statstiċi tal-cache tad-deduplikazzjoni (ċwievet attivi, rata tal-hit) |
 | **Telemetrija tal-Latenza** | p50/p95/p99 latency aggregation għal kull fornitur                     |
 

@@ -768,7 +768,7 @@ Ezek a billentyűk egy kapcsolat `providerSpecificData` jába kerülnek (példá
 
 - `toolNameMaxLength` (egész szám, 1–1024) — OpenAI chat-formátummal kompatibilis kapcsolatokhoz, amelyek átjárója elutasítja a hosszú eszközneveket. A hosszabb neveket rövid álnévként küldi el a rendszer, és visszaállítja a válaszban. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go és a Muse Code már több mint 64 karakterből álló álneveket tartalmaz beállítás nélkül. A kapcsolati érték lecseréli az Azure OpenAI / Azure AI Foundry alapértelmezett értékét (szigorúbb átjáró mögötti Azure-kapcsolat), és beállítja az egyéni kompatibilis csomópontok korlátját; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go és a Muse Code megtartja a rendszerleíró adatbázis korlátját, és figyelmen kívül hagyja azt.
 - `quotaEndpoint` — az átjáró quota/credits végpontja, olvassa el az irányítópult kvótasávját és a kvóta-tudatos útválasztást. OpenAI- és Anthropic-kompatibilis kapcsolatokon egyaránt működik; a teljes alakzat `open-sse/services/usage/openaiCompatible.ts` van dokumentálva.
-- `cache.cacheControlPassthrough`: állítsa `"openai-format"` -re, hogy a kliens `cache_control` jelölői megmaradjanak az OpenAI-formátumú kérésekben, az azokat elfogadó upstreameknél, mint például LiteLLM vagy az Anthropic-kompatibilis proxyk. Alapértelmezés szerint ki van kapcsolva. Az OpenAI-kompatibilis kapcsolatoknál a műszerfalon is megtalálható, mint** Gyorsítótár-vezérlési áthaladás** a Kapcsolat hozzáadása és szerkesztése párbeszédablakban. Ez a lehetőség önmagában nem elegendő. Vel** Kliens gyorsítótár vezérlése** automatikus (alapértelmezett) esetén a jelölők csak Claude kód kéréseinél maradnak meg, és csak akkor, ha a kapcsolat `cache.supportsPromptCaching` is `true` értékre állítja, mint az alábbi példában. Ha minden ügyfél számára szeretné megtartani őket, válasszon** Mindig Tartsa meg** helyette. `PUT` lecseréli az egész `cache` objektumot, ezért mindkét kulcsot el kell küldeni.
+- `cache.cacheControlPassthrough`: állítsa `"openai-format"` -re, hogy a kliens `cache_control` jelölői megmaradjanak az OpenAI-formátumú kérésekben, az azokat elfogadó upstreameknél, mint például LiteLLM vagy az Anthropic-kompatibilis proxyk. Alapértelmezés szerint ki van kapcsolva. Az OpenAI-kompatibilis kapcsolatoknál a műszerfalon is megtalálható, mint** Gyorsítótár-vezérlési áthaladás** a Kapcsolat hozzáadása és szerkesztése párbeszédablakban. Ez a lehetőség önmagában nem elegendő. Vel** Kliens gyorsítótár vezérlése** automatikus (alapértelmezett) esetén a jelölők csak Claude kód kéréseinél maradnak meg, és csak akkor, ha a kapcsolat `cache.supportsPromptCaching` is `true` értékre állítja, mint az alábbi példában. Ha azt szeretné, hogy minden ügyfél számára megmaradjanak, hagyja bekapcsolva az áthárítót, és állítsa be** Kliens gyorsítótár vezérlése** hogy** Mindig Tartsa meg** . `PUT` lecseréli az egész `cache` objektumot, ezért mindkét kulcsot el kell küldeni.
 
 ```json
 {
@@ -855,7 +855,7 @@ A modelleket szolgáltató szerint csoportosítva adja vissza típusokkal (`chat
 ### Cloudflare Quick Tunnel
 
 - Elérhető:** Irányítópult → végpontok** Docker hez és más saját üzemeltetésű telepítésekhez
-- Létrehoz egy ideiglenes `https://*.trycloudflare.com` URL, amely továbbítja az aktuális OpenAI-kompatibilis `/v1` végponthoz
+- Létrehoz egy ideiglenes `https://*.trycloudflare.com` URL, amely továbbítja a jelenlegi OpenAI-kompatibilis `/v1` végpontot
 - Az első engedélyezés csak szükség esetén telepíti `cloudflared` ; a későbbi újraindítások újra felhasználják ugyanazt a felügyelt bináris fájlt
 - A gyors alagutak nem állnak vissza automatikusan a OmniRoute vagy a tároló újraindítása után; szükség esetén újra engedélyezze őket a műszerfalról
 - Az alagút URLs múlékony, és minden alkalommal változik, amikor az alagutat stop/start
@@ -1078,7 +1078,7 @@ curl -X POST http://localhost:20128/api/db-backups/import \
 
 **Import ellenőrzés:** Az importált fájl sértetlenségét (SQLite pragma check), a szükséges táblákat (`provider_connections`, `provider_nodes`, `combos`, `api_keys`) és méretét (maximum 100 MB) ellenőrzi.
 
-**Rendszer API billentyűk:** mindkét letöltés figyelmen kívül hagyja a rendszer tulajdonában lévő API kulcsok titkát (olyan kulcsok, amelyeket egy kiszolgáló szolgáltatás létrehoz, és csak a szerveren belül használ). A `.sqlite` fájl és az archívum ehelyett egy nem titkos jelölőt tartalmaz, így a letöltött fájl importálása után ezek a kulcsok már nem használhatók (`required_api_key_unavailable`), és az őket birtokló szolgáltatásnak új kulcsot kell kötnie. A szerver biztonsági másolatának visszaállítása azonosítóval (`POST /api/db-backups`) megőrzi őket. A közönséges API billentyűket a rendszer ugyanúgy exportálja, mint korábban.
+**Rendszer API billentyűk:** mindkét letöltés figyelmen kívül hagyja a rendszer tulajdonában lévő API kulcsok titkát (olyan kulcsok, amelyeket egy kiszolgáló szolgáltatás létrehoz, és csak a szerveren belül használ). A `.sqlite` fájl és az archívum ehelyett egy nem titkos jelölőt tartalmaz, így a letöltött fájl importálása után ezek a kulcsok már nem használhatók (`required_api_key_unavailable`), és az őket birtokló szolgáltatásnak új kulcsot kell kötnie. A szerver biztonsági másolatának visszaállítása azonosítóval (`POST /api/db-backups`) megőrzi őket. A közönséges API kulcsok exportálása ugyanúgy történik, mint korábban.
 
 **Használati esetek:**
 
@@ -1099,7 +1099,7 @@ A beállítások oldala a következőbe van rendezve** 7 lap** az egyszerű navi
 | **AI**          | Átgondolt költségvetés (passthrough / auto-strip / egyéni / adaptív — lásd [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), globális rendszerkérdés, gyorsítótár-statisztikák                  |
 | **Biztonság**   | Login/Password beállítások, IP hozzáférés-vezérlés, API hitelesítés `/models` hez, szolgáltató blokkolása, azonnali befecskendezési védelem                                                 |
 | **Útválasztás** | Globális útválasztási stratégia (Fill First / Round Robin / P2C / Random / Least Used / Cost Optimized), helyettesítő karakteres modellálnevek, tartalék láncok, kombinált alapértelmezések |
-| **Rugalmasság** | Várólista kérése, kapcsolat leállása, szolgáltatói megszakító konfigurációja és várakozás a lehűlésre                                                                                       |
+| **Rugalmasság** | Várólista kérése, kapcsolat leállása, szolgáltató megszakító konfigurációja és várakozás a lehűlésre                                                                                        |
 | **Fejlett**     | Globális proxykonfiguráció (HTTP/SOCKS5), szolgáltatónkénti proxy-felülbírálások                                                                                                            |
 
 Az Általános többé nem duplikálja a csak olvasható naplózási és gyorsítótári jegyzeteket. Az adatbázis-megőrzési és -optimalizálási beállítások `/api/settings/database` keresztül megmaradnak; a gyorsítótár kézi törlése `DELETE /api/cache` használja. A kérések és a proxy naplósorok sapkáit `CALL_LOGS_TABLE_MAX_ROWS` és `PROXY_LOGS_TABLE_MAX_ROWS` vezérli.
@@ -1110,10 +1110,10 @@ Az Általános többé nem duplikálja a csak olvasható naplózási és gyorsí
 
 Hozzáférés a következőn keresztül** Irányítópult → költségek** .
 
-| Tab              | Cél                                                                                                              |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **Költségvetés** | Állítson be költési határokat API kulcsonként daily/weekly/monthly költségvetéssel és valós idejű követéssel     |
-| **Árképzés**     | Tekintse meg és szerkessze a modell árazási bejegyzéseit: — költség 1K input/output tokenenként szolgáltatónként |
+| Tab              | Cél                                                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Költségvetés** | Állítson be költési határokat API kulcsonként daily/weekly/monthly költségvetéssel és valós idejű követéssel       |
+| **Árképzés**     | Tekintse meg és szerkessze a modell árképzési bejegyzéseit: — költség 1K input/output tokenenként szolgáltatónként |
 
 ```bash
 # API: Set a budget
@@ -1201,7 +1201,7 @@ Letiltás** Érvelési token puffer** amikor az upstream szolgáltatók szigorú
 
 ### Egészségügyi irányítópult
 
-Hozzáférés a következőn keresztül** Irányítópult → Health** . Valós idejű rendszerállapot áttekintése 6 kártyával:
+Hozzáférés a következőn keresztül** Irányítópult → Health** . Valós idejű rendszerállapot-áttekintés 6 kártyával:
 
 | Kártya                    | Mit mutat                                                              |
 | ------------------------- | ---------------------------------------------------------------------- |

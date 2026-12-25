@@ -768,7 +768,7 @@ Estas claves van en el `providerSpecificData` de una conexión (por ejemplo a tr
 
 - `toolNameMaxLength` (entero, 1–1024) — para conexiones compatibles con el formato de chat OpenAI cuya puerta de enlace rechaza nombres de herramientas largos. Los nombres más largos se envían como alias cortos y se restauran en la respuesta. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go y Muse Code ya tienen nombres de alias de más de 64 caracteres sin configuración. Un valor de conexión reemplaza el valor predeterminado de Azure OpenAI /Azure AI Foundry (una conexión de Azure detrás de una puerta de enlace más estricta) y establece el límite para un nodo compatible personalizado; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go y Muse Code mantienen su límite de registro y lo ignoran.
 - `quotaEndpoint` — el punto final quota/credits de la puerta de enlace, lea la franja de cuota del panel y el enrutamiento basado en cuotas. Funciona en conexiones compatibles con OpenAI y Anthropic; la forma completa está documentada en `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: configúrelo en `"openai-format"` para mantener los marcadores `cache_control` del cliente en solicitudes de formato OpenAI, para canales ascendentes que los acepten, como LiteLLM o proxies compatibles con Anthropic. Está desactivado de forma predeterminada. Las conexiones compatibles con OpenAI también lo tienen en el tablero, como** Paso de control de caché** en los cuadros de diálogo Agregar y Editar conexión. Esa opción no es suficiente por sí sola. Con** Control de caché del cliente** en automático (el valor predeterminado), los marcadores se mantienen solo para solicitudes de Código Claude, y solo cuando la conexión también establece `cache.supportsPromptCaching` en `true`, como en el siguiente ejemplo. Para conservarlos para cada cliente, elija** Preservar siempre** en cambio. `PUT` reemplaza todo el objeto `cache`, así que envíe ambas claves.
+- `cache.cacheControlPassthrough`: configúrelo en `"openai-format"` para mantener los marcadores `cache_control` del cliente en solicitudes de formato OpenAI, para canales ascendentes que los acepten, como LiteLLM o proxies compatibles con Anthropic. Está desactivado de forma predeterminada. Las conexiones compatibles con OpenAI también lo tienen en el tablero, como** Paso de control de caché** en los cuadros de diálogo Agregar y Editar conexión. Esa opción no es suficiente por sí sola. Con** Control de caché del cliente** en automático (el valor predeterminado), los marcadores se mantienen solo para solicitudes de Código Claude, y solo cuando la conexión también establece `cache.supportsPromptCaching` en `true`, como en el siguiente ejemplo. Para conservarlos para cada cliente, deje la transferencia activada y configure** Control de caché del cliente** a** Preservar siempre** . `PUT` reemplaza todo el objeto `cache`, así que envíe ambas claves.
 
 ```json
 {
@@ -904,7 +904,7 @@ Configurar mediante** Panel de control → Configuración → Enrutamiento** . E
 | **P2C (Poder de dos opciones)** | Elige 2 cuentas aleatorias y rutas hacia la más saludable. Los saldos — se cargan con conciencia de la salud.      |
 | **Aleatorio**                   | Selecciona aleatoriamente una cuenta para cada solicitud mediante la reproducción aleatoria de Fisher-Yates        |
 | **Menos usado**                 | Rutas a la cuenta con la marca de tiempo `lastUsedAt` más antigua, distribuyendo el tráfico de manera uniforme     |
-| **Costo optimizado**            | Rutas a la cuenta con el valor de prioridad más bajo, optimizando para proveedores de menor costo                  |
+| **Costo optimizado**            | Rutas a la cuenta con el valor de prioridad más bajo, optimizando para proveedores de menor costo.                 |
 
 **Combo avanzado y estrategias automáticas.** (configurable por combo o mediante prefijos `auto/*` — ver [AUTO-COMBO.md](../routing/AUTO-COMBO.md) ):
 
@@ -1099,7 +1099,7 @@ La página de configuración está organizada en** 7 pestañas** para facilitar 
 | **AI**           | Pensando en el presupuesto (transferencia/auto-strip/ — personalizado/adaptativo ver [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), aviso del sistema global, aviso de estadísticas de caché              |
 | **Seguridad**    | Configuración Login/Password, control de acceso IP, autenticación API para `/models`, bloqueo de proveedor, protección de inyección rápida                                                               |
 | **Enrutamiento** | Estrategia de enrutamiento global (completar primero / Round Robin / P2C / Aleatorio / Menos usado / Costo optimizado), alias de modelo comodín, cadenas de respaldo, valores predeterminados combinados |
-| **Resiliencia**  | Cola de solicitudes, tiempo de recuperación de la conexión, configuración del disyuntor del proveedor y comportamiento de espera de tiempo de recuperación                                               |
+| **Resiliencia**  | Cola de solicitudes, tiempo de reutilización de la conexión, configuración del disyuntor del proveedor y comportamiento de espera del tiempo de reutilización                                            |
 | **Avanzado**     | Configuración de proxy global (HTTP/SOCKS5), anulaciones de proxy por proveedor                                                                                                                          |
 
 General ya no duplica registros de solo lectura y notas de caché. Las configuraciones de retención y optimización de la base de datos se conservan a través de `/api/settings/database`; El borrado manual de caché utiliza `DELETE /api/cache`. Los límites de las filas del registro de solicitudes y proxy están controlados por `CALL_LOGS_TABLE_MAX_ROWS` y `PROXY_LOGS_TABLE_MAX_ROWS`.
@@ -1367,7 +1367,7 @@ Consulta [API_REFERENCE.md](../reference/API_REFERENCE.md) para ver el catálogo
 
 ## 💻 Interno CLI
 
-OmniRoute incluye un CLI interno (`omniroute …`) para configuración, diagnóstico y control del tiempo de ejecución. Esto es** Separado de la página "Herramientas CLI " en el tablero.** , que configura CLIs de terceros (Claude Code, Cursor, Codex, Cline,…) para que puedan hablar con OmniRoute.
+OmniRoute envía un CLI interno (`omniroute …`) para configuración, diagnóstico y control de tiempo de ejecución. Esto es** Separado de la página "Herramientas CLI " en el tablero.** , que configura CLIs de terceros (Claude Code, Cursor, Codex, Cline,…) para que puedan hablar con OmniRoute.
 
 ```bash
 omniroute setup                    # Interactive wizard (password, providers, combos)

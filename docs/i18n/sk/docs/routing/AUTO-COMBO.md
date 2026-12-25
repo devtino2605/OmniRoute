@@ -310,14 +310,15 @@ Voľba mení iba poradie. Nikdy nezvyšuje klientovu `max_tokens`, takže sama o
 - Požiadavka vo formáte OpenAI smeruje k cieľu vo formáte Claude s rozpočtom na numerické myslenie. Prekladateľ pridá tento rozpočet do `max_tokens`, až po strop cieľa (`open-sse/translator/request/openai-to-claude/thinkingBudget.ts`).
 - `OMNIROUTE_REASONING_MIN_BUDGET` je nastavená nad požadovanú hodnotu. OmniRoute potom zdvihne `max_tokens` na toto poschodie až po strop cieľa.
 
-Zmenu obmedzujú štyri veci:
+Zmenu obmedzuje päť vecí:
 
 - Cieľ nastavený na postup až po vyčerpaní kvóty si udrží svoje miesto a žiadny neskorší cieľ sa pred ním nepohne.
 - V kombinácii `weighted` sa cieľ, ktorého krok má váhu `0` nikdy nepohne dopredu. Zostáva záložným prvkom.
 - Cieľ s neznámym kontextovým oknom nikdy neprejde cez okno, o ktorom je známe, že sa hodí.
+- Žiadny cieľ sa nepresúva z jednej kontextovej skupiny do druhej. Keď sa odhadne, že požiadavka prekročí známy kontextový limit cieľa, prispôsobené ciele s uloženým kontextovým prepísaním vytvoria skupinu, ktorá zostane pred tými, ktoré sú len v katalógu, aj keď nezostane žiadny výstupný priestor. `priority` a `auto` rozdeľujú skupiny iba vtedy, keď je odhad nad manuálnym prepísaním kontextu, ale nie viac ako päťkrát (`open-sse/services/combo/comboStructure.ts`).
 - `outputLimitAdvisory: true` uchováva uloženú objednávku.
 
-Táto možnosť nemá žiadny vplyv na kombinácie `round-robin`, `jev`, `fusion` a `pipeline`. Taktiež nezmení poradie položiek komba, ktoré spúšťa vnorené kombo so `nestedComboMode: "execute"`; vnorené kombo má svoje vlastné nastavenie. V stratégiách ako `cost-optimized`, `least-used` a `random` sa afinita rýchlej vyrovnávacej pamäte spustí neskôr a môže znova zmeniť poradie cieľov.
+Táto možnosť nemá žiadny vplyv na kombinácie `round-robin`, `jev`, `fusion` a `pipeline`. Taktiež nezmení poradie položiek komba, ktoré spúšťa vnorené kombo so `nestedComboMode: "execute"`; vnorené kombo má svoje vlastné nastavenie. V stratégiách ako `cost-optimized`, `least-used` a `random` sa afinita rýchlej vyrovnávacej pamäte spustí neskôr a môže znova zmeniť poradie cieľov. V `context-relay` sa to stane iba vtedy, keď klient pošle `prompt_cache_key`, na najvyššej úrovni alebo v `metadata` (`open-sse/services/combo/targetResolution.ts`).
 
 Samostatne, ak je povolené `evalRouting`, vhodné výsledky nedávneho hodnotenia môžu zmeniť poradie cieľov pred spustením filtra kompatibility.
 
@@ -328,7 +329,7 @@ Pri skúmaní zmeny v poradí porovnajte ciele, o ktoré sa pokúšate pre aktu�
 `weighted` je a** proporcionálne náhodné žrebovanie na žiadosť** (`open-sse/services/combo/targetSorters.ts` → `selectWeightedTarget`), nie ekvalizér:
 
 - Každá žiadosť sa žrebuje** jeden** krok s pravdepodobnosťou `weight / totalWeight`; zostávajúce kroky sú zoradené podľa zostupnej váhy ako záložný reťazec pre danú požiadavku.
-- Krok, ktorého hmotnosť je `0` (alebo chýba), je** nikdy nekreslené** zatiaľ čo akýkoľvek iný krok má váhu > 0 — môže slúžiť len ako záložný krok, keď nakreslený krok zlyhá. Len keď** všetky** váhy sú 0, výber bude jednotný.
+- Krok, ktorého hmotnosť je `0` (alebo chýba), je** nikdy nekreslené** zatiaľ čo ktorýkoľvek iný krok má váhu > 0 — môže slúžiť len ako záložný krok, keď nakreslený krok zlyhá. Len keď** všetky** váhy sú 0, výber bude jednotný.
 - Kroky, ktorých ciele sú nedostupné — poskytovateľ obvodu `OPEN`, ochladzovanie pripojenia, blokovanie modelu — sú odstránené zo žrebovania skôr, ako sa tak stane (`open-sse/services/combo/targetResolution.ts`), takže každú požiadavku môže dočasne vyhrať jeden zdravý krok.
 - `stickyWeightedLimit` (kombinovaná konfigurácia, predvolené `1` = vypnuté) pripne nakreslený krok pre toľko po sebe nasledujúcich úspechov pred opätovným vykreslením.
 
@@ -402,10 +403,10 @@ V predvolenom nastavení combo potvrdí cieľ streamovania v momente, keď jeho 
 
 ### Obnovenie prerušeného streamu (prihlásenie)
 
-Vyššie uvedené obmedzenie rieši rez počas uvažovania. Strih po tom, čo sa časť odpovede dostala ku klientovi, je iný prípad: kombo ho môže obnoviť na ďalšom cieli.
+Vyššie uvedené obmedzenie rieši rez počas uvažovania. Strih po tom, čo sa časť odpovede dostala ku klientovi, je iný prípad: kombinácia môže pokračovať v ďalšom cieli.
 
 - Vyžaduje to príznak funkcie `COMBO_STREAM_CHECKPOINT_ENABLED` (predvolené** vypnuté** ), `resumeStreamFromCheckpoint: true` v kombo** vlastné** config a neprázdne `reasoningCheckpointProviders`; môže prevziať iba neskorší cieľ kótovaného poskytovateľa. Nepotrebuje `retainReasoningBeforeAnswer`.
-- Rozsah je rovnaký ako pozastavenie (streamovanie, dokončenia rozhovoru s jedným výberom, história čistého textu, žiadna viazaná relácia alebo pripnutý model, postupné odosielanie).
+- Rozsah je rovnaký ako pozastavenie (streamovanie, dokončenia rozhovoru s jedným výberom, história čistého textu, žiadna viazaná relácia alebo pripnutý model, sekvenčné odosielanie).
 - Jedna výmena na rez, povolená bežnými bránami, s použitím jedného slotu `maxGlobalAttempts`. Musí odrážať presnú kotvu z doručeného textu; klient potom dostane len to, čo nasleduje. Bez zodpovedajúcej kotvy alebo pri akomkoľvek zlyhaní si klient ponechá svoju predponu a získa pôvodné zlyhanie.
 
 Podrobnosti, limity a prednosť pred pokračovaním s rovnakým cieľom: [`REASONING_REPLAY.md`](REASONING_REPLAY.md#resuming-a-cut-stream-at-the-next-target-opt-in).

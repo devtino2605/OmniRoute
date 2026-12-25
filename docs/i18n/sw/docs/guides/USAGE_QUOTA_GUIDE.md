@@ -382,7 +382,7 @@ Uhifadhi wa historia ya matumizi husanidiwa kupitia Mipangilio ya Hifadhidata ka
 
 Kwa chaguo-msingi, historia ya matumizi huhifadhiwa kwa** siku 90** .
 
-Vijipicha vya sehemu ya watoa huduma hufagiwa tofauti, na kukatwa kwa ndani kwa siku 90. Thamani iliyohifadhiwa inachukua nafasi yake:** Vifupisho vya Kiasi (siku)** katika Mipangilio ya Hifadhidata inakubali 1 hadi 365, na `retention.quotaSnapshots` katika API inakubali 1 hadi 3650. Hifadhi yoyote kwenye ukurasa huo wa dashibodi pia huhifadhi thamani iliyoonyeshwa kwenye sehemu.
+Vijipicha vya kiasi cha watoa huduma hufagiwa tofauti, na kukatwa kwa ndani kwa siku 90. Thamani iliyohifadhiwa inachukua nafasi yake:** Vifupisho vya Kiasi (siku)** katika Mipangilio ya Hifadhidata inakubali 1 hadi 365, na `retention.quotaSnapshots` katika API inakubali 1 hadi 3650. Kuhifadhi Mipangilio ya Hifadhidata kwenye dashibodi pia huhifadhi thamani iliyoonyeshwa katika sehemu hiyo.
 
 ### Kusafisha
 
@@ -476,7 +476,7 @@ GET /api/usage/analytics?groupBy=apiKey
 
 - Angalia mipangilio ya uhifadhi wa DB chini ya Dashibodi → Hifadhidata → Kusafisha — rekodi za zamani zinafutwa na kazi ya kusafisha mara kwa mara (`src/lib/db/cleanup.ts`)
 - Angalia makosa katika `src/lib/db/usage*.ts` — DB kushindwa kuandika kumeingia lakini haijajitokeza
-- Thibitisha kwamba ombi limefika `chatCore` — angalia uelekezaji wa mchanganyiko
+- Thibitisha kwamba ombi limefikiwa `chatCore` — angalia uelekezaji wa mchanganyiko
 
 ### "Kiwango hakitekelezeki"
 

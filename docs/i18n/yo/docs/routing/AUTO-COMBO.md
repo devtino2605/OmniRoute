@@ -310,14 +310,15 @@ Aṣayan nikan yipada aṣẹ. Ko gbe `max_tokens` alabara soke rara, nitorinaa 
 - Ibeere ọna kika OpenAI kan lọ si ibi-afẹde ọna kika Claude pẹlu isuna ero oni-nọmba kan. Olutumọ ṣe afikun isuna yẹn si `max_tokens`, titi de aja ibi-afẹde (`open-sse/translator/request/openai-to-claude/thinkingBudget.ts`).
 - `OMNIROUTE_REASONING_MIN_BUDGET` ti ṣeto loke iye ti o beere. OmniRoute lẹhinna gbe `max_tokens` soke si ilẹ-ilẹ yẹn, titi de aja ibi-afẹde.
 
-Awọn nkan mẹrin ṣe opin iyipada naa:
+Awọn nkan marun ṣe opin iyipada:
 
 - Ibi-afẹde ti a ṣeto lati ni ilosiwaju nikan lori irẹwẹsi ipin ntọju aaye rẹ, ko si si ibi-afẹde nigbamii ti o lọ siwaju rẹ.
 - Ninu konbo `weighted`, ibi-afẹde ti igbesẹ rẹ ni iwuwo `0` ko lọ siwaju. O duro a fallback.
 - Ibi-afẹde kan pẹlu ferese ọrọ ọrọ aimọ ko kọja ọkan ti o mọ pe o baamu.
+- Ko si ibi-afẹde ti o n gbe lati ẹgbẹ ọrọ-ọrọ kan si ekeji. Nigbati ibeere naa ba ni ifoju pe o kọja opin ibi-afẹde ibi-afẹde ti a mọ, awọn ibi-afẹde ti o baamu pẹlu ipo-ipamọ ti o fipamọ dada ẹgbẹ kan ti o duro niwaju awọn katalogi-nikan, paapaa laisi yara iṣelọpọ ti o ku. `priority` ati `auto` pin awọn ẹgbẹ nikan nigbati iṣiro ba wa loke ipo-ọna afọwọṣe ti o bori ṣugbọn ko ju igba marun lọ (`open-sse/services/combo/comboStructure.ts`).
 - `outputLimitAdvisory: true` ntọju aṣẹ ti o fipamọ.
 
-Aṣayan ko ni ipa ninu `round-robin`, `jev`, `fusion` ati awọn akojọpọ `pipeline`. Ko tun ṣe atunto awọn titẹ sii ti konbo ti o nṣiṣẹ konbo itẹ-ẹiyẹ pẹlu `nestedComboMode: "execute"`; konbo itẹ-ẹiyẹ tẹle eto tirẹ. Ninu awọn ilana bii `cost-optimized`, `least-used` ati `random`, itọsi kaṣe kiakia yoo ṣiṣẹ nigbamii ati pe o le tunto awọn ibi-afẹde lẹẹkansii.
+Aṣayan ko ni ipa ninu `round-robin`, `jev`, `fusion` ati awọn akojọpọ `pipeline`. Ko tun ṣe atunto awọn titẹ sii ti konbo ti o nṣiṣẹ konbo itẹ-ẹiyẹ pẹlu `nestedComboMode: "execute"`; konbo itẹ-ẹiyẹ tẹle eto tirẹ. Ninu awọn ilana bii `cost-optimized`, `least-used` ati `random`, itọsi kaṣe kiakia yoo ṣiṣẹ nigbamii ati pe o le tunto awọn ibi-afẹde lẹẹkansii. Ni `context-relay` ti o ṣẹlẹ nikan nigbati alabara ba fi `prompt_cache_key` ranṣẹ, ni ipele oke tabi ni `metadata` (`open-sse/services/combo/targetResolution.ts`).
 
 Lọtọ, ti `evalRouting` ba ṣiṣẹ, awọn abajade igbelewọn aipẹ ti o yẹ le tunto awọn ibi-afẹde ṣaaju ki àlẹmọ ibaramu ṣiṣẹ.
 
@@ -328,7 +329,7 @@ Nigbati o ba n ṣe iwadii iyipada ni ibere, ṣe afiwe awọn ibi-afẹde igbiy
 `weighted` ni a** iwon ID iyaworan fun ìbéèrè** (`open-sse/services/combo/targetSorters.ts` → `selectWeightedTarget`), kii ṣe oluṣatunṣe:
 
 - Kọọkan ìbéèrè fa** ọkan** igbese pẹlu iṣeeṣe `weight / totalWeight`; Awọn igbesẹ ti o ku ni a paṣẹ nipasẹ iwuwo ti o sọkalẹ bi ẹwọn fallback fun ibeere yẹn.
-- Igbesẹ ti iwuwo rẹ jẹ `0` (tabi sonu) jẹ** ko kale** nigba ti eyikeyi miiran igbese ni o ni a àdánù > 0 — o le nikan sin bi a fallback lẹhin ti awọn iyaworan igbese kuna. Nikan nigbati** gbogbo** òṣuwọn ni 0 ṣe yiyan di aṣọ.
+- Igbesẹ ti iwuwo rẹ jẹ `0` (tabi sonu) jẹ** ko kale** nigba ti eyikeyi igbese miiran ni o ni iwuwo > 0 — o le ṣiṣẹ nikan bi ipadabọ lẹhin igbesẹ iyaworan kuna. Nikan nigbati** gbogbo** òṣuwọn ni 0 ṣe yiyan di aṣọ.
 - Awọn igbesẹ ti awọn ibi-afẹde ni gbogbo ko si — olupese Circuit breaker `OPEN`, asopọ cooldown, model lockout — ti wa ni kuro lati iyaworan ṣaaju ki o to ṣẹlẹ (`open-sse/services/combo/targetResolution.ts`), ki kan nikan ni ilera igbese le fun igba die win gbogbo ìbéèrè.
 - `stickyWeightedLimit` (konfigi konbo, aiyipada `1` = pipa) pin igbesẹ ti o fa fun ọpọlọpọ awọn aṣeyọri itẹlera ṣaaju ki o to tun yiya.
 
@@ -350,7 +351,7 @@ Aṣayan `config.agenticOrchestration.contextCompaction` kan eto isuna isanwo is
 }
 ```
 
-Iwọnyi jẹ awọn eto isuna iwa JSON ti a ṣe ni tẹlentẹle ti a yan nipasẹ oniṣẹ, kii ṣe awọn window ti o tọ tabi iṣeduro awọn opin oke. Gangan awoṣe IDs idojuk aiyipada. Loke iloro, iwapọ n yọ awọn asọye irinṣẹ kanna kuro, ge ẹri ọpa ti o tobijulo pẹlu ijẹẹmu, ati yọkuro awọn ẹgbẹ itan pipe atijọ si ipin ibi-afẹde. O da awọn ilana system/developer duro, ibeere olumulo tuntun, iyipo irinṣẹ to kẹhin pẹlu calls/results ti o jọra, ati itọsọna itọsọna itọsọna Gemini. Awọn itọnisọna ipele-oke ati awọn eto irinṣẹ ti wa ni ipamọ. Awọn igbasilẹ asami aisi kuro ni itan-akọọlẹ; eyi jẹ gige ipinnu ipinnu, kii ṣe akopọ atunmọ kan. Ti o ba ti pinni o tọ si tun koja isuna, awọn ìbéèrè pada 413 ṣaaju ki o to kan si awọn awoṣe. Pẹlu iwapọ alaabo tabi ni isalẹ iloro ibeere naa kọja nipasẹ ko yipada.
+Iwọnyi jẹ awọn eto isuna iwa JSON ti a ṣe ni tẹlentẹle ti a yan nipasẹ oniṣẹ, kii ṣe awọn window ti o tọ tabi iṣeduro awọn opin oke. Gangan awoṣe IDs idojuk aiyipada. Loke iloro, iwapọ n yọ awọn asọye irinṣẹ kanna kuro, ge ẹri ọpa ti o tobijulo pẹlu ijẹẹmu, ati yọkuro awọn ẹgbẹ itan pipe atijọ si ipin ibi-afẹde. O da awọn ilana system/developer duro, ibeere olumulo tuntun, iyipo irinṣẹ to kẹhin pẹlu calls/results ti o jọra, ati itọsọna itọsọna itọsọna Gemini. Awọn itọnisọna ipele-oke ati awọn eto irinṣẹ ti wa ni ipamọ. Awọn igbasilẹ asami aisi kuro ni itan-akọọlẹ; eyi jẹ gige ipinnu ipinnu, kii ṣe akopọ itumọ kan. Ti ọrọ-ọrọ pinni ba tun kọja isuna, ibeere naa pada 413 ṣaaju kikan si awoṣe naa. Pẹlu iwapọ alaabo tabi ni isalẹ iloro ibeere naa kọja nipasẹ ko yipada.
 
 Lori awọn ilọsiwaju esi-irinṣẹ, OmniRoute tun da ipaniyan duro nigbati awọn iyipo meji ti o pari ni itẹlera tun awọn ipe irinṣẹ kanna ṣe pẹlu awọn abajade ti ko yipada, tabi nigbati gbogbo abajade ti o samisi ni gbangba ni awọn iyipo itẹlera meji kuna. Awọn abajade iyipada gba awọn ipe leralera laaye (fun apẹẹrẹ, idibo). Ẹṣọ tunto lori ibeere olumulo titun, awọn ẹgbẹ ti o jọra awọn ipe sinu iyipo kan, ati atilẹyin Anthropic, Iwiregbe Ipari, Awọn idahun ati awọn itan-akọọlẹ Gemini. Alakoso gba idi naa ati pe o ni idahun ikẹhin paapaa ti o ba beere ọpa miiran yika.
 

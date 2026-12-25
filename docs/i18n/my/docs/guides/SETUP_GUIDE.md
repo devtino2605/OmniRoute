@@ -92,21 +92,21 @@ env vars (`INITIAL_PASSWORD`၊ `OMNIROUTE_WS_BRIDGE_SECRET`၊ စသည်ဖ�
 
 ### CLI ရွေးချယ်မှုများ
 
-| အမိန့်ပေးသည်။           | ဖော်ပြချက်                                                                                                 |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `omniroute`             | ဆာဗာစတင်ပါ (`PORT=20128`၊ API နှင့် ဒက်ရှ်ဘုတ် တူညီသောဆိပ်ကမ်း)                                            |
-| `omniroute setup`       | စကားဝှက်နှင့် ပထမဆုံးဝန်ဆောင်မှုပေးသူအတွက် CLI စတင်အသုံးပြုခြင်းကို လမ်းညွှန်ထားသည်။                       |
-| `omniroute doctor`      | ဆာဗာကို မစတင်ဘဲ ဒေသတွင်း ကျန်းမာရေးစစ်ဆေးမှုများကို လုပ်ဆောင်ပါ။                                           |
-| `omniroute providers`   | CLI မှရှာဖွေပါ၊ စာရင်းသွင်းပါ၊ အတည်ပြုပါ၊ နှင့်စမ်းသပ်ပေးသူများ                                            |
-| `omniroute config`      | CLI tool configuration — list၊ get၊ set၊ validate configuration                                            |
-| `omniroute status`      | အော့ဖ်လိုင်းအခြေအနေ ဒက်ရှ်ဘုတ် — ဗားရှင်း၊ DB၊ tools၊ config                                               |
-| `omniroute logs`        | API မှ တိုက်ရိုက်အသုံးပြုမှုမှတ်တမ်းများ ( `--follow` ကို ပံ့ပိုးသည်)                                      |
-| `omniroute update`      | OmniRoute အပ်ဒိတ်များကို စစ်ဆေးပါ သို့မဟုတ် အသုံးပြုပါ။                                                    |
+| အမိန့်ပေးသည်။               | ဖော်ပြချက်                                                                     |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| `omniroute`             | ဆာဗာစတင်ပါ (`PORT=20128`၊ API နှင့် ဒက်ရှ်ဘုတ် တူညီသောဆိပ်ကမ်း)                            |
+| `omniroute setup`       | စကားဝှက်နှင့် ပထမဆုံးဝန်ဆောင်မှုပေးသူအတွက် CLI စတင်အသုံးပြုခြင်းကို လမ်းညွှန်ထားသည်။                   |
+| `omniroute doctor`      | ဆာဗာကို မစတင်ဘဲ ဒေသတွင်း ကျန်းမာရေးစစ်ဆေးမှုများကို လုပ်ဆောင်ပါ။                            |
+| `omniroute providers`   | CLI မှရှာဖွေပါ၊ စာရင်းသွင်းပါ၊ အတည်ပြုပါ၊ နှင့်စမ်းသပ်ပေးသူများ                            |
+| `omniroute config`      | CLI tool configuration — list၊ get၊ set၊ validate configuration              |
+| `omniroute status`      | အော့ဖ်လိုင်းအခြေအနေ ဒက်ရှ်ဘုတ် — ဗားရှင်း၊ DB၊ tools၊ config                             |
+| `omniroute logs`        | API မှ တိုက်ရိုက်အသုံးပြုမှုမှတ်တမ်းများ ( `--follow` ကို ပံ့ပိုးသည်)                              |
+| `omniroute update`      | OmniRoute အပ်ဒိတ်များကို စစ်ဆေးပါ သို့မဟုတ် အသုံးပြုပါ။                                    |
 | `omniroute provider`    | ပံ့ပိုးသူချိတ်ဆက်မှုများကို စီမံပါ — ပေါင်းထည့်ခြင်း၊ စာရင်းသွင်းခြင်း၊ ဖယ်ရှားခြင်း၊ စမ်းသပ်ခြင်း၊ မူရင်း |
-| `omniroute --port 3000` | canonical/API port ကို 3000 သို့သတ်မှတ်ပါ။                                                                 |
-| `omniroute --mcp`       | MCP ဆာဗာ (stdio သယ်ယူပို့ဆောင်ရေး) စတင်ပါ                                                                  |
-| `omniroute --no-open`   | ဘရောက်ဆာကို အလိုအလျောက်ဖွင့်ခြင်း မပြုပါနှင့်                                                              |
-| `omniroute --help`      | အကူအညီပြပါ။                                                                                                |
+| `omniroute --port 3000` | canonical/API port ကို 3000 သို့သတ်မှတ်ပါ။                                           |
+| `omniroute --mcp`       | MCP ဆာဗာ (stdio သယ်ယူပို့ဆောင်ရေး) စတင်ပါ                                           |
+| `omniroute --no-open`   | ဘရောက်ဆာကို အလိုအလျောက်ဖွင့်ခြင်း မပြုပါနှင့်                                              |
+| `omniroute --help`      | အကူအညီပြပါ။                                                                    |
 
 ဦးခေါင်းမပါသော စနစ်ထည့်သွင်းမှုကို အလံများ သို့မဟုတ် ပတ်၀န်းကျင်ဆိုင်ရာ ကိန်းရှင်များဖြင့် ဇာတ်ညွှန်းရေးသားနိုင်သည်-
 
@@ -138,47 +138,48 @@ omniroute providers validate
 
 ---
 
-## CLI Tool ဖွဲ့စည်းသတ်မှတ်ခြင်း
+## CLI Tool Configuration
 
-### 1) Provider များကို ချိတ်ဆက်ပြီး API Key ဖန်တီးခြင်း
+### 1) ဝန်ဆောင်မှုပေးသူများကိုချိတ်ဆက်ပြီး API ကီးကိုဖန်တီးပါ။
 
-1. Dashboard → `Providers` ကိုဖွင့်ပြီး အနည်းဆုံး provider တစ်ခုကို ချိတ်ဆက်ပါ (OAuth သို့မဟုတ် API key)။
-2. Dashboard → `Endpoints` ကိုဖွင့်ပြီး API key တစ်ခု ဖန်တီးပါ။
-3. (ရွေးချယ်နိုင်သည်) Dashboard → `Combos` ကိုဖွင့်ပြီး သင်၏ fallback chain ကို သတ်မှတ်ပါ။
+1. Dashboard → `Providers` ကိုဖွင့်ပြီး အနည်းဆုံး ဝန်ဆောင်မှုပေးသူ (OAuth သို့မဟုတ် API သော့) ကို ချိတ်ဆက်ပါ။
+2. Dashboard → `Endpoints` ကိုဖွင့်ပြီး API သော့တစ်ခုဖန်တီးပါ။
+3. (ချန်လှပ်ထားနိုင်သည်) ဒက်ရှ်ဘုတ် → `Combos` ကိုဖွင့်ပြီး သင်၏ နောက်ပြန်ဆွဲကြိုးကို သတ်မှတ်ပါ။
 
-### 2) သင်၏ Coding Tool ကို ချိတ်ဆက်ခြင်း
+### 2) သင်၏ Coding Tool ကိုညွှန်ပါ။
 
 ```txt
-အခြေခံ URL: http://localhost:20128/v1
-API Key:    [Endpoint စာမျက်နှာမှ ကူးယူပါ]
-Model:      if/qwen3.8-max-preview (သို့မဟုတ် မည်သည့် provider/model prefix မဆို)
+Base URL: http://localhost:20128/v1
+API Key:  [copy from Endpoint page]
+Model:    if/qwen3.8-max-preview (or any provider/model prefix)
 ```
 
-သင်၏ editor သည် `Authorization: Bearer ...` ကို မပို့နိုင်ပါက token ထည့်သွင်းထားသော compatibility base ကို အစားထိုးအသုံးပြုပါ-
+သင့်အယ်ဒီတာက `Authorization: Bearer ...` မပို့နိုင်ပါက၊ ၎င်းအစား တိုကင်ယူထားသော လိုက်ဖက်ညီသော အခြေခံကို အသုံးပြုပါ။
 
 ```txt
-အခြေခံ URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/
+Base URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/
 Models URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/models
 Chat URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
 Ollama Tags URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
 ```
 
-Claude Code၊ Codex CLI၊ Cursor၊ Cline၊ OpenClaw၊ OpenCode နှင့် OpenAI-compatible SDK များဖြင့် အသုံးပြုနိုင်သည်။
+တောင်းဆိုချက်မှတ်တမ်းနှင့် အသုံးပြုမှုမှတ်တမ်းသည် ဤလမ်းကြောင်းများကို သော့အစား `[redacted]` ဖြင့် သိမ်းဆည်းထားသည်။ ပြောင်းပြန်ပရောက်စီ သို့မဟုတ် OmniRoute ၏ရှေ့ရှိ ဝင်သုံးမှတ်တမ်းတစ်ခုသည် URL အပြည့်အစုံကို မြင်နေရဆဲဖြစ်သောကြောင့် တည်းဖြတ်သူပေးပို့သည့်အခါတိုင်း `Authorization` ခေါင်းစီးကို ဦးစားပေးပါ။
 
-#### `setup-*` ဖြင့် အလိုအလျောက် ဖွဲ့စည်းသတ်မှတ်ခြင်း
+Claude ကုဒ်၊ Codex CLI၊ Cursor၊ Cline၊ OpenClaw၊ OpenCode နှင့် OpenAI-compatible SDKs နှင့် အလုပ်လုပ်သည်။
 
-Base URL နှင့် key ကို ကိုယ်တိုင်ကူးထည့်မည့်အစား OmniRoute က live model catalog မှတစ်ဆင့် tool တစ်ခုချင်းစီ၏
-ကိုယ်ပိုင် config ကို ရေးသားပေးပါစေ။ Tool တစ်ခုလျှင် command တစ်ခုစီ အသုံးပြုပါ-
+#### `setup-*` ဖြင့် အလိုအလျောက်ပြင်ဆင်ပါ။
+
+အခြေခံ URL နှင့် သော့ကို လက်ဖြင့် ကူးထည့်မည့်အစား OmniRoute တိုက်ရိုက်မော်ဒယ်ကတ်တလောက်မှ တူးလ်တစ်ခုစီ၏ ကိုယ်ပိုင် config ကို ရေးသားခွင့်ပြုပါ။ ကိရိယာတစ်ခုအတွက် အမိန့်တစ်ခု-
 
 ```bash
-omniroute setup-codex        # ~/.codex/<name>.config.toml ပရိုဖိုင်များ
+omniroute setup-codex        # ~/.codex/<name>.config.toml profiles
 omniroute setup-claude       # ~/.claude/profiles/<name>/settings.json
 omniroute setup-opencode     # ~/.config/opencode/opencode.json (openai-compatible)
-omniroute setup-cline        # Cline CLI + VS Code extension ဆက်တင်များ
+omniroute setup-cline        # Cline CLI + VS Code extension settings
 omniroute setup-kilo         # Kilo Code
 omniroute setup-continue     # ~/.continue/config.yaml (Continue / cn)
-omniroute setup-cursor       # Cursor ၏ app အတွင်း လုပ်ဆောင်ရမည့် အဆင့်များကို ပြသသည်
-omniroute setup-roo          # Roo Code import + autoImport ညွှန်ပြချက်
+omniroute setup-cursor       # prints Cursor's in-app steps
+omniroute setup-roo          # Roo Code import + autoImport pointer
 omniroute setup-crush        # ~/.config/crush/crush.json
 omniroute setup-zed          # ~/.config/zed/settings.json (openai_compatible)
 omniroute setup-goose        # ~/.config/goose/config.yaml
@@ -186,16 +187,11 @@ omniroute setup-aider        # ~/.aider.conf.yml
 omniroute setup-qwen         # ~/.qwen/settings.json + ~/.qwen/.env
 ```
 
-တစ်ခုချင်းစီတွင် local tool တစ်ခုကို **remote** OmniRoute နှင့် အသုံးပြုနိုင်ရန် ဖွဲ့စည်းသတ်မှတ်ဖို့ `--remote <url> --api-key <key>` ကို လက်ခံပြီး အကြိုကြည့်ရှုရန် `--dry-run` ကိုလည်း လက်ခံသည်။ မှန်ကန်သော
-env ကို ထည့်သွင်းပေးထားပြီး မည်သည့် config ကိုမျှ ရေးသားခြင်းမရှိဘဲ CLI တစ်ခုကို စတင်ရန် generic launcher
-`omniroute run <target>` (claude, codex, aider, goose, opencode, qwen, gemini) ကို အသုံးပြုပါ။
-ယခင် tool အလိုက် launcher များဖြစ်သော `omniroute launch` (Claude Code) နှင့်
-`omniroute launch-codex` (Codex) တို့ကိုလည်း ဆက်လက်အသုံးပြုနိုင်သည်။
+တစ်ခုချင်းစီသည် a နှင့်ပတ်သက်ပြီး local tool ကို configure လုပ်ရန် `--remote <url> --api-key <key>` လက်ခံသည်။** အဝေး** OmniRoute၊ အပေါင်း `--dry-run` ကို အစမ်းကြည့်ရန်။ ညာဘက် env ထိုးသွင်းပြီး config လုံးဝမရေးထားသော CLI ဖွင့်ရန်၊ ယေဘုယျ launcher `omniroute run <target>` (claude, codex, aider, goose, opencode, qwen, gemini); တူးလ်တစ်ခုစီ လောင်ချာများ `omniroute launch` (Claude ကုဒ်) နှင့် `omniroute launch-codex` (Codex) တို့ကို ဆက်လက် ရရှိနိုင်ပါသည်။
 
-ဇယားအပြည့်အစုံ (command တစ်ခုချင်းစီက ရေးသားသည့်အရာ၊ flag အားလုံး၊ local နှင့် remote ကွာခြားချက်၊ base-URL
-`/v1` သတ်မှတ်ပုံများ) ကို သိရှိရန် **[CLI ပေါင်းစည်းအသုံးပြုမှုများ](./CLI-INTEGRATIONS.md)** ကို ကြည့်ပါ။
+ဇယားအပြည့်အစုံအတွက် (ကွန်မန်းတစ်ခုစီရေးထားသောအရာ၊ အလံတိုင်း၊ ဒေသန္တရနှင့် အဝေးထိန်း၊ အခြေခံ-URL `/v1` စည်းဝေးပွဲများ) ကိုကြည့်ပါ** [CLI ပေါင်းစည်းမှုများ](./CLI-INTEGRATIONS.md)** .
 
-Tool တစ်ခုချင်းစီအတွက် အသေးစိတ်ဖွဲ့စည်းသတ်မှတ်ပုံ (Claude Code၊ Codex CLI၊ Cursor၊ Cline၊ OpenClaw၊ Kilo Code၊ Copilot နှင့် အခြားအရာများ) ကို သိရှိရန် သီးသန့် **[CLI Tools လမ်းညွှန်](../reference/CLI-TOOLS.md)** ကို ကြည့်ပါ။
+ကိရိယာတစ်ခုစီ၏ အသေးစိတ်ဖွဲ့စည်းမှုပုံစံအတွက် (Claude ကုဒ်၊ Codex CLI၊ Cursor၊ Cline၊ OpenClaw၊ Kilo Code၊ Copilot နှင့် အခြားအရာများ)၊ ရည်ညွှန်းချက်ကို ကြည့်ပါ။** [CLI ကိရိယာများလမ်းညွှန်](../reference/CLI-TOOLS.md)** .
 
 ---
 
@@ -286,10 +282,10 @@ curl -X POST http://localhost:20128/a2a \
 
 Deployment အများစုအတွက် အောက်ပါ variable နှစ်ခုသာ လိုအပ်သည်-
 
-| Variable                 | မူလတန်ဖိုး                        | ရည်ရွယ်ချက်                                                                                                                                                                                            |
-| ------------------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `REQUEST_TIMEOUT_MS`     | `600000`                          | Upstream တုံ့ပြန်မှုစတင်ချိန်ကုန်ဆုံးမှု၊ မမြင်ရသော Undici အချိန်ကုန်ဆုံးမှုများ၊ TLS fingerprint request များနှင့် API bridge request/proxy အချိန်ကုန်ဆုံးမှုများအတွက် မျှဝေသုံးစွဲသည့် အခြေခံတန်ဖိုး |
-| `STREAM_IDLE_TIMEOUT_MS` | `REQUEST_TIMEOUT_MS` ကို ဆက်ခံသည် | OmniRoute က SSE stream ကို မရပ်တန့်မီ streaming chunk များကြား ခွင့်ပြုထားသည့် အများဆုံးကြာချိန်                                                                                                       |
+| Variable                 | မူလတန်ဖိုး                       | ရည်ရွယ်ချက်                                                                                                                                                |
+| ------------------------ | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `REQUEST_TIMEOUT_MS`     | `600000`                     | Upstream တုံ့ပြန်မှုစတင်ချိန်ကုန်ဆုံးမှု၊ မမြင်ရသော Undici အချိန်ကုန်ဆုံးမှုများ၊ TLS fingerprint request များနှင့် API bridge request/proxy အချိန်ကုန်ဆုံးမှုများအတွက် မျှဝေသုံးစွဲသည့် အခြေခံတန်ဖိုး |
+| `STREAM_IDLE_TIMEOUT_MS` | `REQUEST_TIMEOUT_MS` ကို ဆက်ခံသည် | OmniRoute က SSE stream ကို မရပ်တန့်မီ streaming chunk များကြား ခွင့်ပြုထားသည့် အများဆုံးကြာချိန်                                                                       |
 
 နောက်ပြန်လိုက်ဖက်ညီမှုကို ဆက်လက်ထိန်းသိမ်းထားသည်- ရှိပြီးသား `FETCH_TIMEOUT_MS`၊ `API_BRIDGE_PROXY_TIMEOUT_MS` နှင့် layer တစ်ခုချင်းစီအလိုက် အခြား timeout variable များသည် ဆက်လက်အလုပ်လုပ်ပြီး မျှဝေသုံးစွဲသည့် အခြေခံတန်ဖိုးကို အစားထိုးသတ်မှတ်နိုင်သည်။
 
@@ -301,19 +297,19 @@ Third-party Claude Code နှင့် လိုက်ဖက်ညီသော 
 
 ### အဆင့်မြင့် အချိန်ကုန်ဆုံးမှု အစားထိုးသတ်မှတ်ချက်များ
 
-| Variable                                 | မူလတန်ဖိုး                                           | ရည်ရွယ်ချက်                                                                                  |
-| ---------------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `FETCH_TIMEOUT_MS`                       | `REQUEST_TIMEOUT_MS` ကို ဆက်ခံသည်                    | တုံ့ပြန်မှု header များ မရောက်ရှိမီအထိ အသုံးပြုသည့် upstream တုံ့ပြန်မှုစတင်ချိန်ကုန်ဆုံးမှု |
-| `FETCH_HEADERS_TIMEOUT_MS`               | `FETCH_TIMEOUT_MS` ကို ဆက်ခံသည်                      | Upstream တုံ့ပြန်မှု header များကို လက်ခံရရှိရန် Undici ၏ အချိန်ကန့်သတ်ချက်                  |
-| `FETCH_BODY_TIMEOUT_MS`                  | `FETCH_TIMEOUT_MS` ကို ဆက်ခံသည်                      | Upstream body chunk များကြား Undici ၏ အချိန်ကန့်သတ်ချက် (`0` က ၎င်းကို ပိတ်သည်)              |
-| `FETCH_CONNECT_TIMEOUT_MS`               | `30000`                                              | Undici TCP connection အချိန်ကုန်ဆုံးမှု                                                      |
-| `FETCH_KEEPALIVE_TIMEOUT_MS`             | `4000`                                               | Undici ၏ အသုံးမပြုဘဲ ရှိနေသော keep-alive socket အချိန်ကုန်ဆုံးမှု                            |
-| `TLS_CLIENT_TIMEOUT_MS`                  | `FETCH_TIMEOUT_MS` ကို ဆက်ခံသည်                      | `wreq-js` မှတစ်ဆင့် ပြုလုပ်သော TLS fingerprint request များအတွက် အချိန်ကုန်ဆုံးမှု           |
-| `API_BRIDGE_PROXY_TIMEOUT_MS`            | `REQUEST_TIMEOUT_MS` သို့မဟုတ် `600000` ကို ဆက်ခံသည် | API port မှ dashboard port သို့ `/v1` proxy forwarding အတွက် အချိန်ကုန်ဆုံးမှု               |
-| `API_BRIDGE_SERVER_REQUEST_TIMEOUT_MS`   | `max(API_BRIDGE_PROXY_TIMEOUT_MS, 300000)`           | API bridge server ရှိ ဝင်လာသော request များအတွက် အချိန်ကုန်ဆုံးမှု                           |
-| `API_BRIDGE_SERVER_HEADERS_TIMEOUT_MS`   | `60000`                                              | API bridge server ရှိ ဝင်လာသော header များအတွက် အချိန်ကုန်ဆုံးမှု                            |
-| `API_BRIDGE_SERVER_KEEPALIVE_TIMEOUT_MS` | `5000`                                               | API bridge server ရှိ keep-alive အချိန်ကုန်ဆုံးမှု                                           |
-| `API_BRIDGE_SERVER_SOCKET_TIMEOUT_MS`    | `0`                                                  | API bridge server ရှိ socket လှုပ်ရှားမှုမရှိခြင်း အချိန်ကုန်ဆုံးမှု (`0` က ၎င်းကို ပိတ်သည်) |
+| Variable                                 | မူလတန်ဖိုး                                     | ရည်ရွယ်ချက်                                                             |
+| ---------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------- |
+| `FETCH_TIMEOUT_MS`                       | `REQUEST_TIMEOUT_MS` ကို ဆက်ခံသည်               | တုံ့ပြန်မှု header များ မရောက်ရှိမီအထိ အသုံးပြုသည့် upstream တုံ့ပြန်မှုစတင်ချိန်ကုန်ဆုံးမှု       |
+| `FETCH_HEADERS_TIMEOUT_MS`               | `FETCH_TIMEOUT_MS` ကို ဆက်ခံသည်                 | Upstream တုံ့ပြန်မှု header များကို လက်ခံရရှိရန် Undici ၏ အချိန်ကန့်သတ်ချက်            |
+| `FETCH_BODY_TIMEOUT_MS`                  | `FETCH_TIMEOUT_MS` ကို ဆက်ခံသည်                 | Upstream body chunk များကြား Undici ၏ အချိန်ကန့်သတ်ချက် (`0` က ၎င်းကို ပိတ်သည်) |
+| `FETCH_CONNECT_TIMEOUT_MS`               | `30000`                                    | Undici TCP connection အချိန်ကုန်ဆုံးမှု                                     |
+| `FETCH_KEEPALIVE_TIMEOUT_MS`             | `4000`                                     | Undici ၏ အသုံးမပြုဘဲ ရှိနေသော keep-alive socket အချိန်ကုန်ဆုံးမှု                 |
+| `TLS_CLIENT_TIMEOUT_MS`                  | `FETCH_TIMEOUT_MS` ကို ဆက်ခံသည်                 | `wreq-js` မှတစ်ဆင့် ပြုလုပ်သော TLS fingerprint request များအတွက် အချိန်ကုန်ဆုံးမှု   |
+| `API_BRIDGE_PROXY_TIMEOUT_MS`            | `REQUEST_TIMEOUT_MS` သို့မဟုတ် `600000` ကို ဆက်ခံသည် | API port မှ dashboard port သို့ `/v1` proxy forwarding အတွက် အချိန်ကုန်ဆုံးမှု    |
+| `API_BRIDGE_SERVER_REQUEST_TIMEOUT_MS`   | `max(API_BRIDGE_PROXY_TIMEOUT_MS, 300000)` | API bridge server ရှိ ဝင်လာသော request များအတွက် အချိန်ကုန်ဆုံးမှု               |
+| `API_BRIDGE_SERVER_HEADERS_TIMEOUT_MS`   | `60000`                                    | API bridge server ရှိ ဝင်လာသော header များအတွက် အချိန်ကုန်ဆုံးမှု                |
+| `API_BRIDGE_SERVER_KEEPALIVE_TIMEOUT_MS` | `5000`                                     | API bridge server ရှိ keep-alive အချိန်ကုန်ဆုံးမှု                            |
+| `API_BRIDGE_SERVER_SOCKET_TIMEOUT_MS`    | `0`                                        | API bridge server ရှိ socket လှုပ်ရှားမှုမရှိခြင်း အချိန်ကုန်ဆုံးမှု (`0` က ၎င်းကို ပိတ်သည်) |
 
 > **မှတ်ချက်:** Streaming request များအတွက် `FETCH_TIMEOUT_MS` သည် connection စတင်တည်ဆောက်ခြင်း / ပထမဆုံး upstream တုံ့ပြန်မှုကို စောင့်ဆိုင်းခြင်းကိုသာ အကျုံးဝင်သည်။ Stream အလုပ်လုပ်နေပြီဆိုသည်နှင့် OmniRoute သည် အမှန်တကယ် ရပ်တန့်နေခြင်း (`STREAM_IDLE_TIMEOUT_MS`) သို့မဟုတ် Undici body လှုပ်ရှားမှုမရှိခြင်း (`FETCH_BODY_TIMEOUT_MS`) ဖြစ်သည့်အခါမှသာ ရပ်တန့်မည်။
 
@@ -337,7 +333,7 @@ PORT=20128 DASHBOARD_PORT=20129 omniroute
 
 ## Linux (xbps-src) Template ကို ပျက်ပြယ်စေပါသည်။
 
-Void Linux အသုံးပြုသူများအတွက်၊ သင်သည် `xbps-src` အသုံးပြု၍ မူရင်းပက်ကေ့ခ်ျကို တည်ဆောက်နိုင်သည်။ ဤဘလောက်ကို `srcpkgs/omniroute/template` အဖြစ်သိမ်းဆည်းပါ။
+Void Linux အသုံးပြုသူများအတွက်၊ သင်သည် `xbps-src` အသုံးပြု၍ မူလပက်ကေ့ခ်ျတစ်ခုကို တည်ဆောက်နိုင်သည်။ ဤဘလောက်ကို `srcpkgs/omniroute/template` အဖြစ်သိမ်းဆည်းပါ။
 
 ```bash
 # Template file for 'omniroute'
@@ -425,9 +421,9 @@ post_install() {
 
 ## ဖြုတ်ချခြင်း
 
-| Command                  | လုပ်ဆောင်ချက်                                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Command                  | လုပ်ဆောင်ချက်                                                                             |
+| ------------------------ | ------------------------------------------------------------------------------------- |
 | `npm run uninstall`      | စနစ် app ကို ဖယ်ရှားသော်လည်း `~/.omniroute` ရှိ **သင့် DB နှင့် configuration များကို ဆက်လက်သိမ်းထားသည်**။ |
-| `npm run uninstall:full` | app ကို ဖယ်ရှားပြီး **configuration၊ key နှင့် database အားလုံးကို အပြီးတိုင် ဖျက်ပစ်သည်**။                |
+| `npm run uninstall:full` | app ကို ဖယ်ရှားပြီး **configuration၊ key နှင့် database အားလုံးကို အပြီးတိုင် ဖျက်ပစ်သည်**။              |
 
 > နည်းလမ်းအားလုံးအတွက် အသေးစိတ်ဖြုတ်ချနည်းလမ်းညွှန်များကို [UNINSTALL.md](./UNINSTALL.md) တွင် ကြည့်ပါ။

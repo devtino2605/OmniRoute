@@ -729,7 +729,7 @@ Või kasutage juhtpaneeli:** Pakkujad → [Pakkuja] → Kohandatud mudelid** .
 
 Märkused:
 
-- OpenRouter ja OpenAI/Anthropic-compatible pakkujaid hallatakse** Saadaolevad mudelid** ainult. Lisage, importige ja sünkroonige kõik käsitsi samasse saadaolevate mudelite loendisse, nii et nende pakkujate jaoks pole eraldi kohandatud mudelite jaotist.
+- OpenRouter ja OpenAI/Anthropic-compatible pakkujaid hallatakse** Saadaolevad mudelid** ainult. Lisage, importige ja sünkroonige automaatselt kõik samasse saadaolevate mudelite loendisse, seega pole nende pakkujate jaoks eraldi kohandatud mudelite jaotist.
 - The** Kohandatud mudelid** jaotis on mõeldud pakkujatele, kes ei avalda hallatud saadaolevate mudelite importi.
 
 ### Sisseehitatud Anthropic koos kohandatud sõnumite lõpp-punktiga
@@ -767,7 +767,7 @@ Need klahvid lähevad ühenduse `providerSpecificData` (näiteks `PUT /api/provi
 
 - `toolNameMaxLength` (täisarv, 1–1024) — OpenAI vestlusvorminguga ühilduvate ühenduste jaoks, mille lüüs lükkab tagasi pikad tööriistanimed. Pikemad nimed saadetakse lühikeste varjunimedena ja taastatakse vastuses. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go ja Muse Code on juba üle 64 tähemärgi aliasnimed ilma seadistusteta. Ühenduse väärtus asendab Azure OpenAI / Azure AI Foundry vaikeseadet (Azure'i ühendus rangema lüüsi taga) ja määrab kohandatud ühilduva sõlme piirangu; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go ja Muse Code säilitavad oma registripiirangu ja eiravad seda.
 - `quotaEndpoint` — lüüsi quota/credits lõpp-punkt, lugege armatuurlaua kvoodiriba ja kvooditeadlikku marsruutimist. Töötab nii OpenAI- kui ka Anthropic-ühilduvate ühendustega; täiskuju on dokumenteeritud `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: määrake see väärtusele `"openai-format"`, et hoida kliendi `cache_control` markereid OpenAI-vormingus päringutes, neid vastuvõtvates ülesvooludes (nt LiteLLM või Anthropic-ühilduvad puhverserverid). Vaikimisi on see välja lülitatud. OpenAI-ga ühilduvate ühenduste puhul on see ka armatuurlaual, nagu** Vahemälu kontrolli läbimine** ühenduse lisamise ja muutmise dialoogides. Sellest valikust üksi ei piisa. Koos** Kliendi vahemälu juhtimine** automaatsel (vaikeseade) säilitatakse markereid ainult Claude -koodi päringute jaoks ja ainult siis, kui ühendus määrab ka `cache.supportsPromptCaching` väärtuseks `true`, nagu allolevas näites. Kui soovite neid iga kliendi jaoks säilitada, valige** Alati Säilitage** selle asemel. `PUT` asendab kogu `cache` objekti, seega saatke mõlemad võtmed.
+- `cache.cacheControlPassthrough`: määrake see väärtusele `"openai-format"`, et hoida kliendi `cache_control` markereid OpenAI-vormingus päringutes, neid vastuvõtvates ülesvooludes (nt LiteLLM või Anthropic-ühilduvad puhverserverid). Vaikimisi on see välja lülitatud. OpenAI-ga ühilduvate ühenduste puhul on see ka armatuurlaual, nagu** Vahemälu kontrolli läbimine** ühenduse lisamise ja muutmise dialoogides. Sellest valikust üksi ei piisa. Koos** Kliendi vahemälu juhtimine** automaatsel (vaikeseade) säilitatakse markereid ainult Claude -koodi päringute jaoks ja ainult siis, kui ühendus määrab ka `cache.supportsPromptCaching` väärtuseks `true`, nagu allolevas näites. Et need säiliksid iga kliendi jaoks, jätke läbilaskeava sisse ja seadistage** Kliendi vahemälu juhtimine** juurde** Alati Säilitage** . `PUT` asendab kogu `cache` objekti, seega saatke mõlemad võtmed.
 
 ```json
 {
@@ -914,7 +914,7 @@ Seadistamine kaudu** Armatuurlaud → Seaded → Marsruutimine** . Armatuurlaual
 - `p2c` (kahe valiku jõud)
 - `least-used` `cost-optimized`
 - `auto` — kõigi kandidaatide tulemustest sõltuv
-- `lkgp` (viimane tuntud hea teenusepakkuja) — kontaktid viimase eduka pakkuja juurde, seejärel naaseb reeglite juurde
+- `lkgp` (viimane tuntud hea pakkuja) — viivad viimase eduka pakkuja juurde, seejärel naaseb reeglite juurde
 - `context-optimized` — proovib esmalt suurima teadaoleva kontekstiaknaga mudelit
 - `context-relay` — prioriteedi järjekord pluss üleandmise kokkuvõte, kui vestlus liigub teisele kontole
 
@@ -934,7 +934,7 @@ Kui kasutate Nginxi ja saadate alakriipsuvormi päiseid, lubage:
 underscores_in_headers on;
 ```
 
-#### Metamärgimudeli varjunimed
+#### Metamärgi mudeli varjunimed
 
 Looge mudelinimede ümbervastastamiseks metamärgimustrid:
 
@@ -1021,14 +1021,14 @@ Spetsiaalsete nägemismudelite sidumine kiire teksti genereerimisega töövoogud
 
 Seadistamine kaudu** Armatuurlaud → Seaded → Vastupidavus** .
 
-OmniRoute rakendab pakkuja tasemel vastupidavust viie komponendiga:
+OmniRoute rakendab pakkujatasemel vastupidavust viie komponendiga:
 
 1. **Järjekorra ja tempo taotlemine** — Süsteemitaseme päringu kujundamine:
    - **Taotlused minutis (RPM)** — Maksimaalne taotluste arv minutis konto kohta
    - **Minimaalne aeg taotluste vahel** — Minimaalne vahe millisekundites päringute vahel
    - **Maksimaalne samaaegne taotlus** — Maksimaalne samaaegsete päringute arv konto kohta
 
-2. **Ühenduse jahtumine** — Auth-tüüpi konfiguratsioon ühe ühenduse jaoks pärast uuesti proovitavaid tõrkeid:
+2. **Ühenduse jahtumine** — autentimistüüpi konfiguratsioon ühe ühenduse jaoks pärast uuesti proovitavaid tõrkeid:
    - **Baasjahutus** — Vaikimisi jahtumisaken uuesti proovitavate ülesvoolu tõrgete jaoks
    - **Kasutage ülesvoolu uuesti proovimise vihjeid** — austab autoriteetseid `Retry-After` või lähtestamisvihjeid, kui need on olemas
    - **Maksimaalsed tagasilükkamise sammud** — Maksimaalne eksponentsiaalne taganemistase korduvate rikete korral
@@ -1096,10 +1096,10 @@ Seadete leht on korraldatud järgmiselt** 7 vahekaarti** lihtsaks navigeerimisek
 | **Kindral**       | Süsteemi salvestustööriistad, vaikekäitumine, lõpp-punkti tunneli nähtavus                                                                                                                |
 | **Välimus**       | Teema juhtnupud (light/dark/system), külgriba nähtavus, paneeli lülitid Cloudflare/Tailscale/ngrok tunnelikaartide jaoks                                                                  |
 | **AI**            | Eelarve läbimõtlemine (läbilaskmine / automaatne riba / kohandatud / adaptiivne — vt [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), globaalne süsteemiviip, kiire vahemälu statistika      |
-| **Turvalisus**    | Login/Password seaded, IP juurdepääsukontroll, API autentimine `/models` jaoks, teenusepakkuja blokeerimine, kiire süstimise kaitse                                                       |
+| **Turvalisus**    | Login/Password seaded, IP juurdepääsukontroll, API autentimine `/models` jaoks, pakkuja blokeerimine, kiire süstimise kaitse                                                              |
 | **Marsruutimine** | Globaalne marsruutimisstrateegia (Fill First / Round Robin / P2C / Juhuslik / Vähim kasutatud / Kulude optimeerimine), metamärgimudelite varjunimed, varuketid, kombineeritud vaikeseaded |
 | **Vastupidavus**  | Järjekorra taotlemine, ühenduse jahtumine, teenusepakkuja kaitselüliti konfiguratsioon ja jahtumise ootamise käitumine                                                                    |
-| **Täpsemalt**     | Ülemaailmne puhverserveri konfiguratsioon (HTTP/SOCKS5), teenusepakkuja puhverserveri alistamine                                                                                          |
+| **Täiustatud**    | Ülemaailmne puhverserveri konfiguratsioon (HTTP/SOCKS5), teenusepakkuja puhverserveri alistamine                                                                                          |
 
 Üldine ei dubleeri enam kirjutuskaitstud logimise ja vahemälu märkmeid. Andmebaasi säilitamise ja optimeerimise sätted säilitatakse `/api/settings/database` kaudu; käsitsi vahemälu tühjendamine kasutab `DELETE /api/cache`. Päringu ja puhverserveri logiridade ülemmäärasid juhivad `CALL_LOGS_TABLE_MAX_ROWS` ja `PROXY_LOGS_TABLE_MAX_ROWS`.
 

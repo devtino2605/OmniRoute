@@ -310,14 +310,15 @@ Možnost pouze změní pořadí. Nikdy nezvýší `max_tokens` klienta, takže s
 - Požadavek ve formátu OpenAI směřuje k cíli ve formátu Claude s rozpočtem na numerické myšlení. Překladatel přidá tento rozpočet do `max_tokens`, až do stropu cíle (`open-sse/translator/request/openai-to-claude/thinkingBudget.ts`).
 - `OMNIROUTE_REASONING_MIN_BUDGET` je nastaveno nad požadovanou hodnotu. OmniRoute poté zvedne `max_tokens` na toto patro až ke stropu cíle.
 
-Změnu omezují čtyři věci:
+Změnu omezuje pět věcí:
 
 - Cíl nastavený na postup pouze po vyčerpání kvóty si udržuje své místo a žádný pozdější cíl se před ním nepohne.
 - V kombinaci `weighted` cíl, jehož krok má váhu `0` nikdy neposune dopředu. Zůstává záložní.
 - Cíl s neznámým kontextovým oknem nikdy neprojde tím, o kterém je známo, že se hodí.
+- Žádný cíl se nepřesouvá z jedné kontextové skupiny do druhé. Když se odhaduje, že požadavek překročí známý kontextový limit cíle, přizpůsobené cíle s přepsáním uloženého kontextu vytvoří skupinu, která zůstane před těmi pouze z katalogu, i když nezbude žádný výstupní prostor. `priority` a `auto` rozdělují skupiny pouze tehdy, když je odhad vyšší než ruční přepsání kontextu, ale ne více než pětinásobek (`open-sse/services/combo/comboStructure.ts`).
 - `outputLimitAdvisory: true` uchovává uloženou objednávku.
 
-Tato možnost nemá žádný účinek v kombinacích `round-robin`, `jev`, `fusion` a `pipeline`. Také nezmění pořadí položek komba, které spouští vnořené kombo s `nestedComboMode: "execute"`; vnořené kombo má své vlastní nastavení. Ve strategiích jako `cost-optimized`, `least-used` a `random` se afinita rychlé mezipaměti spustí později a může znovu změnit pořadí cílů.
+Tato možnost nemá žádný účinek v kombinacích `round-robin`, `jev`, `fusion` a `pipeline`. Také nezmění pořadí položek komba, které spouští vnořené kombo s `nestedComboMode: "execute"`; vnořené kombo má své vlastní nastavení. Ve strategiích jako `cost-optimized`, `least-used` a `random` se afinita rychlé mezipaměti spustí později a může znovu změnit pořadí cílů. V `context-relay` se to stane pouze tehdy, když klient odešle `prompt_cache_key`, na nejvyšší úrovni nebo v `metadata` (`open-sse/services/combo/targetResolution.ts`).
 
 Samostatně, pokud je povoleno `evalRouting`, mohou vhodné výsledky nedávného hodnocení změnit pořadí cílů před spuštěním filtru kompatibility.
 
@@ -402,7 +403,7 @@ Ve výchozím nastavení combo potvrdí cíl streamování v okamžiku, kdy jeho
 
 ### Obnovení střiženého streamu (přihlášení)
 
-Holdback výše řeší škrt během uvažování. Řez poté, co část odpovědi dorazila ke klientovi, je jiný případ: kombo jej může obnovit na dalším cíli.
+Holdback výše řeší škrt během uvažování. Řez poté, co se část odpovědi dostala ke klientovi, je jiný případ: kombo jej může obnovit na dalším cíli.
 
 - Potřebuje příznak funkce `COMBO_STREAM_CHECKPOINT_ENABLED` (výchozí** vypnuto** ), `resumeStreamFromCheckpoint: true` v kombech** vlastní** config a neprázdné `reasoningCheckpointProviders`; pouze pozdější cíl kótovaného poskytovatele může převzít. Nepotřebuje `retainReasoningBeforeAnswer`.
 - Rozsah je stejný jako pozastavení (streamování, dokončení chatu s jedním výběrem, historie prostého textu, žádná vázaná relace nebo připnutý model, sekvenční odesílání).

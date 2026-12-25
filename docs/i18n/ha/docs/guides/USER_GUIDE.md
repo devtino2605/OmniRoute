@@ -736,7 +736,7 @@ Bayanan kula:
 
 Don aika ginannen ciki**Anthropic** Haɗin maɓallin API ta hanyar ƙofa, shirya haɗin, zaɓi** Na ci gaba: ƙetare tushe URL** , kuma shigar da cikakken saƙon ƙarshen ƙarshen ƙofa, misali `https://gateway.example/v1/messages?deployment=blue`. OmniRoute yana amfani da wannan URL don buƙatun da kuma duba haɗin gwiwa. Yana ƙara `beta=true` kawai lokacin da tambaya ba ta da ma'aunin `beta` kuma ya bar sauran tambayar kamar yadda aka rubuta, don haka URL mai sa hannu ya ci gaba da aiki. URL da ba ya karkata, ko wanda ba `http` ko `https`, ya kasa buqatar a maimakon komawa ga `api.anthropic.com`.
 
-Ƙarshen ya shafi maɓallan API kawai. Alamar Claude OAuth (`sk-ant-oat…`) akan wannan haɗin tana kiyaye ƙarshen Anthropic. Saita alamun suna kan mai bada lambar Claude, duba [lambar Claude tare da alamar `claude setup-token`](../providers/CLAUDE_CODE_SETUP_TOKEN.md).
+Ƙarshen ya shafi maɓallan API kawai. Alamar Claude OAuth (`sk-ant-oat…`) akan wannan haɗin tana kiyaye ƙarshen Anthropic na kansa. Saita alamun suna kan mai bada lambar Claude, duba [lambar Claude tare da alamar `claude setup-token`](../providers/CLAUDE_CODE_SETUP_TOKEN.md).
 
 ### Custom OpenAI-Masu Bada Masu Haɗi
 
@@ -746,7 +746,7 @@ Duk wata ƙofa da ke magana da OpenAI API (wakili mai ɗaukar nauyi, vLLM, mai t
 2. **Suna** : alamar nuni don kumburi.
 3. **Prefix** : sunan hanya. Abokan ciniki suna kiran samfura azaman `<prefix>/<model>`, don haka kumburi tare da prefix `mygw` yana hidimar `mygw/gpt-4o-mini`. Da ake bukata; babu ƙuntata hali.
 4. **API Type** : dangi ƙarshen ƙofar yana hidima (Kammala Taɗi, Amsoshi, Haɗe-haɗe, sauti, hotuna).
-5. **Base URL** : tushen API, har zuwa kuma ya haɗa da `/v1` (misali `https://gateway.example.com/v1`), ba cikakken hanyar `/chat/completions` ba. Ƙofofin da ba daidaitattun hanyoyi ba sun saita su a ƙarƙashin** Babban Saituna** (Hanyar taɗi, hanyar samfuri).
+5. **Base URL** : tushen API, har zuwa kuma ya haɗa da `/v1` (misali `https://gateway.example.com/v1`), ba cikakkiyar hanyar `/chat/completions` ba. Ƙofofin da ba daidaitattun hanyoyi ba sun saita su a ƙarƙashin** Babban Saituna** (Hanyar taɗi, hanyar samfuri).
 6. The**API Key (don Duba)** filin yana gwada haɗin gwiwa kawai. Bayan ƙirƙirar kumburi, buɗe shi kuma amfani** Ƙara Haɗi** don adana maɓallin da buƙatun zai yi amfani da shi.
 
 Kullin yana samun id na ciki na nau'in `openai-compatible-<apiType>-<uuid>`; ba kwa buƙatar buga shi, prefix shine sunan jama'a.
@@ -767,7 +767,7 @@ Waɗannan maɓallan suna shiga cikin `providerSpecificData` na haɗin gwiwa (mis
 
 - `toolNameMaxLength` (integer, 1-1024) — don haɗin haɗin haɗin kai-tsarin taɗi OpenAI waɗanda ƙofarsu ta ƙi dogayen sunayen kayan aiki. Ana aika dogayen sunaye a matsayin gajeriyar laƙabi kuma a mayar da su a cikin martani. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go and Muse Code already alias names over 64 characters with no settings. Ƙimar haɗi ta maye gurbin Azure OpenAI / Azure AI Foundry tsoho (haɗin Azure a bayan ƙofa mai tsauri) kuma yana saita iyaka don kumburin da ya dace da al'ada; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go da Muse Code suna kiyaye iyakar rajista kuma suyi watsi da shi.
 - `quotaEndpoint` — ƙarshen quota/credits na ƙofa, karanta don dashboard keɓaɓɓun tsiri da kuma hanyar keɓancewa. Yana aiki akan duka hanyoyin haɗin gwiwar OpenAI- da Anthropic; An rubuta cikakken siffar a cikin `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: saita shi zuwa `"openai-format"` don kiyaye alamun `cache_control` abokin ciniki a cikin buƙatun tsarin tsarin OpenAI, don manyan rafukan da suka karɓi su kamar LiteLLM ko proxies masu dacewa da Anthropic. An kashe ta ta tsohuwa. Haɗin buɗe AI masu jituwa kuma suna da shi a cikin dashboard, kamar** Hanyar sarrafa cache** a cikin Ƙara da Shirya maganganun haɗin gwiwa. Wannan zabin bai wadatar da kansa ba. Tare da** Ikon Cache Abokin ciniki** a kan atomatik (tsoho), alamomi ana kiyaye su kawai don buƙatun lambar Claude, kuma kawai lokacin da haɗin kuma ya saita `cache.supportsPromptCaching` zuwa `true`, kamar a cikin misalin da ke ƙasa. Don adana su ga kowane abokin ciniki, zaɓi** Ajiye koyaushe** maimakon haka. `PUT` yana maye gurbin duka `cache` abu, don haka aika maɓallan biyu.
+- `cache.cacheControlPassthrough`: saita shi zuwa `"openai-format"` don kiyaye alamun `cache_control` abokin ciniki a cikin buƙatun tsarin tsarin OpenAI, don manyan rafukan da suka karɓi su kamar LiteLLM ko proxies masu dacewa da Anthropic. An kashe ta ta tsohuwa. Haɗin buɗe AI masu jituwa kuma suna da shi a cikin dashboard, kamar** Hanyar sarrafa cache** a cikin Ƙara da Shirya maganganun haɗin gwiwa. Wannan zabin bai wadatar da kansa ba. Tare da** Ikon Cache Abokin ciniki** a kan atomatik (tsoho), alamomi ana kiyaye su kawai don buƙatun lambar Claude, kuma kawai lokacin da haɗin kuma ya saita `cache.supportsPromptCaching` zuwa `true`, kamar a cikin misalin da ke ƙasa. Don adana su ga kowane abokin ciniki, bar wucewar kuma saita** Ikon Cache Abokin ciniki** ku** Ajiye Koyaushe** . `PUT` yana maye gurbin duka `cache` abu, don haka aika maɓallan biyu.
 
 ```json
 {
@@ -805,7 +805,7 @@ OMNIROUTE_PEER_MAX_HOPS=4
 
 Buƙatun da aka aika zuwa ga jerin sunayen takwarorinsu URL kawai suna karɓar taken `X-OmniRoute-Peer-Trace`. Ƙofar ƙofa tana ƙin maimaita misali ID ko ƙarancin kasafin kuɗi tare da HTTP `508 Loop Detected`; Talakawa masu samar da sama ba su karɓi metadata takwarorinsu ba.
 
-Sarkar takwarorinsu ba kwafin bayanai ba ne ko gazawar mai masaukin baki. Kowace ƙofa tana riƙe da jihar SQLite mai zaman kanta, caches, ƙididdiga masu ƙima, da zama. Yi amfani da wakili na baya da aka bincika lafiya ko rashin nasarar abokin ciniki don samuwar active/passive ko active/active, kuma kada a taɓa hawan ma'ajin SQLite guda ɗaya cikin misalan OmniRoute masu gudana da yawa.
+Sarkar takwarorinsu ba kwafin bayanai ba ne ko gazawar mai masaukin baki. Kowace ƙofa tana riƙe da jihar SQLite mai zaman kanta, caches, ƙididdiga masu ƙima, da zama. Yi amfani da wakili na baya da aka bincika lafiya ko gazawar abokin ciniki don samuwar active/passive ko active/active, kuma kar a taɓa sanya ma'ajin SQLite guda ɗaya cikin misalan OmniRoute masu gudana da yawa.
 
 ### Hanyoyi masu sadaukar da kai
 
@@ -1021,16 +1021,16 @@ Haɗa samfuran hangen nesa na musamman tare da tsararrun rubutu mai sauri don gu
 
 Sanya ta hanyar** Dashboard → Saitunan → Resilience** .
 
-OmniRoute yana aiwatar da juriyar matakin mai bayarwa tare da abubuwa biyar:
+OmniRoute yana aiwatar da juriya na matakin mai bayarwa tare da abubuwa biyar:
 
 1. **Neman layi & Taki** — tsarin buƙatun matakin tsari:
    - **Bukatun Minti (RPM)** — Matsakaicin buƙatun minti daya a kowane asusu
    - **Min Lokaci Tsakanin Buƙatun** — Mafi ƙarancin tazara a cikin milli seconds tsakanin buƙatun
    - **Matsakaicin Buƙatun Haɗin Kai** — Matsakaicin buƙatun lokaci guda kowane asusu
 
-2. **Haɗin Cooldown** — Tsarin-nau'in-auth don haɗin kai ɗaya bayan gazawar da za a iya sake gwadawa:
-   - **Tushen Cooldown** — Default sanyi taga don sake gwadawa da gazawar sama
-   - **Yi amfani da Nassosi Sake gwadawa na sama** — Yana girmama `Retry-After` mai iko ko sake saita alamu lokacin da aka bayar
+2. **Haɗin Cooldown** — Tsarin-nau'in-auth don haɗin kai ɗaya bayan gazawar sake gwadawa:
+   - **Tushen Cooldown** — Default sanyi taga don sake gwada gazawar sama
+   - **Yi amfani da Nassosi Sake gwadawa** — Yana girmama `Retry-After` mai iko ko sake saita alamu lokacin da aka bayar
    - **Max Backoff Matakan** — Matsakaicin matakin koma baya don maimaita gazawar
 3. **Mai Bayar da Wuta** — Yana bin gazawar mai bayarwa daga ƙarshe zuwa ƙarshe, yana yiwa mai ba da alama ƙasƙantar da shi a daidaitaccen madaidaicin faɗakarwa, kuma yana buɗe mai karya lokacin da aka saita madaidaicin gazawar:
    - **Ƙarƙashin ƙazantawa** — gazawar mai bada a jere kafin shigar da `DEGRADED`
@@ -1094,11 +1094,11 @@ An tsara shafin saituna zuwa ciki** 7 tabs** don kewayawa cikin sauƙi:
 | Tab              | Abubuwan da ke ciki                                                                                                                                                      |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Gabaɗaya**     | Kayan aikin ajiyar tsarin, dabi'un tsoho, hangen nesa na ƙarshen ƙarshen                                                                                                 |
-| **Bayyanar**     | Gudanar da jigo (light/dark/system), hangen nesa na gefen gefe, madaidaicin panel don katunan rami Cloudflare/Tailscale/ngrok                                            |
+| **Bayyanar**     | Ikon jigo (light/dark/system), hangen nesa na gefe, maɓalli don katunan ramin Cloudflare/Tailscale/ngrok                                                                 |
 | **AI**           | Kasafin kuɗi na tunani (wucewa / auto-strip / custom / adaptive — see [THINKING_BUDGET.md](./THINKING_BUDGET.md) ), tsarin tsarin duniya da sauri, saurin cache stats    |
 | **Tsaro**        | Saitunan Login/Password, Gudanarwar Samun damar IP, API auth don `/models`, Katange mai bayarwa, gadin allura da gaggawa                                                 |
 | **Hanyar hanya** | Dabarar kewayawa ta duniya (Cika Farko / Zagaye Robin / P2C / Random / Mafi ƙarancin Amfani / Ƙarfafa Kuɗi), laƙabi na ƙirar ƙira, sarƙoƙi na fadowa, rashin daidaituwa. |
-| **Juriya**       | Nemi jerin gwano, sanyin haɗin gwiwa, saitin mai ba da labari, da halin jira-sanyi                                                                                       |
+| **Juriya**       | Nemi jerin gwano, sanyin haɗin kai, saitin mai ba da labari, da halin jira-sanyi                                                                                         |
 | **Na ci gaba**   | Tsarin wakili na duniya (HTTP/SOCKS5), wakili na kowane mai bayarwa ya soke                                                                                              |
 
 Gabaɗaya ba ya sake kwafin rajista-kawai da bayanin kula na cache. Ana ci gaba da riƙe bayanan bayanai da saitunan ingantawa ta hanyar `/api/settings/database`; share cache na hannu yana amfani da `DELETE /api/cache`. `CALL_LOGS_TABLE_MAX_ROWS` da `PROXY_LOGS_TABLE_MAX_ROWS` ne ke sarrafa buƙatun buƙatu da maƙallan log ɗin wakili.
@@ -1190,7 +1190,7 @@ Sanya ma'auni na kowane-hadarin ciki** Dashboard → Combos → Create/Edit →*
 | **Mafi Karancin Amfani** | Hanyoyi zuwa samfurin tare da ƴan buƙatun kwanan nan (yana amfani da ma'aunin haɗaɗɗiya) |
 | **Ƙididdiga-Ƙari**       | Hanyoyi zuwa samfurin mafi arha (yana amfani da tebur farashin)                          |
 
-Za a iya saita abubuwan da suka dace na haɗakarwa na duniya** Dashboard → Saitunan → Rarraba → Tsoffin Tsoffin** . Ƙaddamar da niyya ta haɗuwa ta gaji lokacin buƙatun na yanzu ta tsohuwa. Amfani** Lokaci ya ƙare (daƙiƙa)** akan abubuwan da suka dace na haɗin kai ko haɗin kai ɗaya kawai lokacin da gajeriyar iyakar kowane manufa ya kamata ya haifar da koma baya cikin sauri.
+Za a iya saita abubuwan da suka dace na haɗakarwa na duniya** Dashboard → Saitunan → Rarraba → Tsoffin Tsoffin** . Ƙaddamar da niyya ta haɗuwa ta gaji lokacin buƙatun na yanzu ta tsohuwa. Amfani** Lokaci ya ƙare (daƙiƙa)** akan abubuwan da suka dace na haɗin kai ko haɗin kai ɗaya kawai lokacin da gajeriyar iyakar kowane manufa ya kamata ya jawo koma baya cikin sauri.
 
 Haɓaka haɗin haɗin sifili-latency an shiga. Bar** Ingantawa-latency** nakasassu don hana waɗannan fasalulluka na latency daga tseren maƙasudin koma baya, tsallake maƙasudi dangane da tarihin TTFT, ko matsawa buƙatun koma baya; kunna shi yana ba da damar saita shinge, tsallaka TTFT mai tsinkaya, da matsawar faɗuwa mai ƙarfi don kasuwanci amincin routing/request don ƙarancin lat ɗin wutsiya.
 
@@ -1366,7 +1366,7 @@ Duba [API_REFERENCE.md](../reference/API_REFERENCE.md) don cikakken kundin endpo
 
 ## 💻 Internal CLI
 
-OmniRoute yana jigilar CLI na ciki (`omniroute …`) don saiti, bincike, da sarrafa lokacin aiki. Wannan shine** ware daga shafin "CLI Tools" a cikin dashboard** , wanda ke daidaita CLIs na ɓangare na uku (Claude Code, Cursor, Codex, Cline, …) don su iya magana da OmniRoute.
+OmniRoute yana jigilar CLI na ciki (`omniroute …`) don saiti, bincike, da sarrafa lokacin aiki. Wannan shine** ware daga shafin "CLI Tools" a cikin dashboard** , wanda ke daidaita CLIs na ɓangare na uku ( lambar Claude, Cursor, Codex, Cline, ...) don su iya magana da OmniRoute.
 
 ```bash
 omniroute setup                    # Interactive wizard (password, providers, combos)

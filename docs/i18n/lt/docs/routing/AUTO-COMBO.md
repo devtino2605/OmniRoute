@@ -374,14 +374,15 @@ Kombinuota parinktis `demoteZeroOutputHeadroom`, pagal numatytuosius nustatymus 
 - OpenAI formato užklausa nukreipiama į Claude formato taikinį su skaitmeniniu mąstymo biudžetu. Vertėjas prideda tą biudžetą prie `max_tokens` iki tikslo lubų (`open-sse/translator/request/openai-to-claude/thinkingBudget.ts`).
 - `OMNIROUTE_REASONING_MIN_BUDGET` nustatytas virš prašomos vertės. Tada OmniRoute pakelia `max_tokens` į tą aukštą, iki tikslo lubų.
 
-Keturi dalykai riboja pokyčius:
+Penki dalykai riboja pokyčius:
 
 - Tikslas, nustatytas žengti į priekį tik išnaudojus kvotą, išlaiko savo vietą, ir joks vėlesnis tikslas nejuda į priekį.
 - `weighted` kombinacijoje taikinys, kurio žingsnis turi `0` svorį, niekada nejuda į priekį. Tai lieka atsarga.
 - Tikslas su nežinomu konteksto langu niekada nepraleidžia to, kuris, kaip žinoma, tinka.
+- Joks tikslas neperkeliamas iš vienos kontekstinės grupės į kitą. Kai apskaičiuota, kad užklausa viršija žinomą objekto konteksto ribą, pritaikymo tikslai su išsaugotu konteksto nepaisymu sudaro grupę, kuri lenkia tik kataloge esančias, net ir nelieka išvesties vietos. `priority` ir `auto` padalija grupes tik tada, kai įvertis viršija rankinio konteksto nepaisymą, bet ne daugiau kaip penkis kartus (`open-sse/services/combo/comboStructure.ts`).
 - `outputLimitAdvisory: true` išlaiko išsaugotą tvarką.
 
-Parinktis neturi jokios įtakos `round-robin`, `jev`, `fusion` ir `pipeline` deriniuose. Ji taip pat nepertvarko kombinacijos, kuri vykdo įdėtą kombinaciją su `nestedComboMode: "execute"` įrašų; įdėtas derinys atitinka savo nustatymus. Tokiose strategijose kaip `cost-optimized`, `least-used` ir `random` greitosios talpyklos giminingumas veikia vėliau ir vėl gali pertvarkyti taikinius.
+Parinktis neturi jokios įtakos `round-robin`, `jev`, `fusion` ir `pipeline` deriniuose. Ji taip pat nepertvarko kombinacijos, kuri vykdo įdėtą kombinaciją su `nestedComboMode: "execute"` įrašų; įdėtas derinys atitinka savo nustatymus. Tokiose strategijose kaip `cost-optimized`, `least-used` ir `random` greitosios talpyklos giminingumas veikia vėliau ir vėl gali pertvarkyti taikinius. `context-relay` tai atsitinka tik tada, kai klientas siunčia `prompt_cache_key`, aukščiausiu lygiu arba `metadata` (`open-sse/services/combo/targetResolution.ts`).
 
 Atskirai, jei įgalinta `evalRouting`, tinkami naujausi vertinimo rezultatai gali pertvarkyti taikinius prieš paleidžiant suderinamumo filtrą.
 
@@ -418,7 +419,7 @@ Tai yra nuoseklūs JSON simbolių biudžetai, kuriuos pasirenka operatorius, o n
 
 Tęsiant įrankio rezultatą, OmniRoute taip pat sustabdo vykdymą, kai du iš eilės užbaigti raundai kartoja tuos pačius įrankio iškvietimus nepakitę rezultato arba kai kiekvienas aiškiai pažymėtas rezultatas per du raundus iš eilės nepavyko. Pasikeitę rezultatai leidžia pakartotinai skambinti (pavyzdžiui, apklausa). Apsauga iš naujo nustatoma pagal naują vartotojo užklausą, sugrupuoja lygiagrečius skambučius į vieną raundą ir palaiko Anthropic, pokalbių užbaigimus, atsakymus ir Gemini istorijas. Planuotojas gauna priežastį ir jam priklauso galutinis atsakymas, net jei jis prašo kito įrankio etapo.
 
-Papildomi modeliai po antrojo tikslo yra užsakomos vykdytojo atsarginės kopijos. Nesėkmingas HTTP atsakymas arba transportavimo išimtis perduodama kitam vykdytojui, turinčiam tą patį planuotojo sprendimą ir vietinius įrankius, tačiau paties vykdytojo veiksmų raginimas ir išspręstas ryšys. Pirmasis sėkmingas atsakymas grąžinamas nepakeistas, įskaitant SSE srautinį perdavimą; gedimų po sėkmingo srauto pradžios čia negalima bandyti iš naujo. Jei nepavyksta visiems vykdytojams, grąžinamas paskutinis gedimas. Klientas nutraukia siuntimo sustabdymą.
+Papildomi modeliai po antrojo tikslo yra užsakomos vykdytojo atsarginės kopijos. Nesėkmingas HTTP atsakymas arba transportavimo išimtis perduodama kitam vykdytojui, turinčiam tą patį planuotojo sprendimą ir vietinius įrankius, tačiau paties vykdytojo veiksmų raginimas ir išspręstas ryšys. Pirmasis sėkmingas atsakymas grąžinamas nepakeistas, įskaitant SSE srautinį perdavimą; nesėkmių po sėkmingo srauto pradžios čia negalima bandyti iš naujo. Jei sugenda visi vykdytojai, grąžinamas paskutinis gedimas. Klientas nutraukia siuntimo sustabdymą.
 
 ```json
 {

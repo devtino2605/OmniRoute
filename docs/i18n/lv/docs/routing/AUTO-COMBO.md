@@ -310,14 +310,15 @@ Opcija maina tikai pasūtījumu. Tas nekad nepaaugstina klienta `max_tokens`, t�
 - OpenAI formāta pieprasījums tiek nosūtīts uz Claude formāta mērķi ar skaitliskās domāšanas budžetu. Tulkotājs pievieno šo budžetu `max_tokens` līdz mērķa griestiem (`open-sse/translator/request/openai-to-claude/thinkingBudget.ts`).
 - `OMNIROUTE_REASONING_MIN_BUDGET` ir iestatīts virs pieprasītās vērtības. OmniRoute tad paceļ `max_tokens` uz šo stāvu, līdz mērķa griestiem.
 
-Izmaiņas ierobežo četras lietas:
+Piecas lietas ierobežo izmaiņas:
 
 - Mērķis, kas iestatīts uz priekšu tikai pēc kvotas izsmelšanas, saglabā savu vietu, un neviens vēlākais mērķis to neapsteidz.
 - Kombinācijā `weighted` mērķis, kura solim ir `0` svars, nekad nepārvietojas uz priekšu. Tā paliek atkāpšanās.
 - Mērķis ar nezināmu konteksta logu nekad netiek garām tam, par kuru ir zināms, ka tas ir piemērots.
+- Neviens mērķis netiek pārvietots no vienas konteksta grupas uz citu. Ja tiek lēsts, ka pieprasījums pārsniedz mērķa zināmo konteksta ierobežojumu, pielāgošanas mērķi ar saglabāto konteksta ignorēšanu veido grupu, kas paliek priekšā tikai katalogā iekļautajiem, pat ja nav atstāta izvades telpa. `priority` un `auto` sadala grupas tikai tad, ja aprēķins pārsniedz manuālo konteksta ignorēšanu, bet ne vairāk kā piecas reizes (`open-sse/services/combo/comboStructure.ts`).
 - `outputLimitAdvisory: true` saglabā saglabāto kārtību.
 
-Opcijai nav ietekmes kombinācijās `round-robin`, `jev`, `fusion` un `pipeline`. Tas arī nepārkārto kombinācijas ierakstus, kas izpilda ligzdotu kombināciju ar `nestedComboMode: "execute"`; ligzdotā kombinācija atbilst savam iestatījumam. Stratēģijās, piemēram, `cost-optimized`, `least-used` un `random`, uzvednes kešatmiņas afinitāte tiek izpildīta vēlāk un var atkārtoti sakārtot mērķus.
+Opcijai nav ietekmes kombinācijās `round-robin`, `jev`, `fusion` un `pipeline`. Tas arī nepārkārto kombinācijas ierakstus, kas izpilda ligzdotu kombināciju ar `nestedComboMode: "execute"`; ligzdotā kombinācija atbilst savam iestatījumam. Stratēģijās, piemēram, `cost-optimized`, `least-used` un `random`, uzvednes kešatmiņas afinitāte tiek izpildīta vēlāk un var atkārtoti sakārtot mērķus. `context-relay` tas notiek tikai tad, kad klients nosūta `prompt_cache_key`, augšējā līmenī vai `metadata` (`open-sse/services/combo/targetResolution.ts`).
 
 Atsevišķi, ja `evalRouting` ir iespējots, piemērotie nesenie novērtējuma rezultāti var pārkārtot mērķus pirms saderības filtra palaišanas.
 
@@ -338,7 +339,7 @@ Stingrai rotācijai izmantojiet `round-robin`; vienādi svari uz `weighted` snie
 
 `pipeline` kombinācija ar vismaz diviem modeļiem var izvēlēties planner/executor maršrutēšanu ar `config.agenticOrchestration.enabled`. Pirmajam mērķim pieder plānošana un galīgās atbildes; otrais mērķis izstaro klienta vietējo rīku zvanus. OmniRoute nosaka rīka rezultāta turpinājumus no pieprasījuma protokola, jautā plānotājam, vai ir nepieciešama vēl viena rīka kārta, un dinamiski padara izpildītāju vai plānotāju par pēdējo soli, kas vērsts uz klientu.
 
-Izvēles `config.agenticOrchestration.contextCompaction` piemēro atsevišķu kravnesības budžetu pirms katra plānotāja vai izpildītāja nosūtīšanas. Iespējojiet to tieši:
+Izvēles `config.agenticOrchestration.contextCompaction` piemēro atsevišķu kravnesības budžetu pirms katra plānotāja vai izpildītāja nosūtīšanas. Iespējojiet to skaidri:
 
 ```json
 {
@@ -350,7 +351,7 @@ Izvēles `config.agenticOrchestration.contextCompaction` piemēro atsevišķu kr
 }
 ```
 
-Tie ir serializēti JSON rakstzīmju budžeti, ko atlasījis operators, nevis marķiera konteksta logi vai garantēti augšējie ierobežojumi. Precīzs modelis IDs ignorē noklusējuma iestatījumu. Virs sliekšņa, sablīvēšana noņem identiskas rīku definīcijas, apgriež pārāk lielus rīku pierādījumus ar īssavilkumu un noņem vecās pilnīgas vēstures grupas, lai sasniegtu mērķa attiecību. Tas saglabā system/developer instrukcijas, jaunāko lietotāja pieprasījumu, pēdējo rīka kārtu, tostarp paralēlo calls/results, un Gemini vadošo maršrutēšanas instrukciju. Tiek saglabātas augstākā līmeņa instrukcijas un rīku iestatījumi. Izlaiduma marķieris reģistrē noņemto vēsturi; šī ir deterministiska apgriešana, nevis semantisks kopsavilkums. Ja piespraustais konteksts joprojām pārsniedz budžetu, pieprasījums atgriež 413 pirms sazināšanās ar modeli. Ja blīvēšana ir atspējota vai zem sliekšņa, pieprasījums tiek nosūtīts nemainīgs.
+Tie ir serializēti JSON rakstzīmju budžeti, ko atlasījis operators, nevis marķiera konteksta logi vai garantēti augšējie ierobežojumi. Precīzs modelis IDs ignorē noklusējuma iestatījumu. Virs sliekšņa, sablīvēšana noņem identiskas rīku definīcijas, apgriež pārāk lielus rīku pierādījumus ar īssavilkumu un noņem vecās pilnīgas vēstures grupas, lai sasniegtu mērķa attiecību. Tas saglabā system/developer instrukcijas, jaunāko lietotāja pieprasījumu, pēdējo rīka kārtu, tostarp paralēlo calls/results, un Gemini vadošo maršrutēšanas instrukciju. Tiek saglabātas augstākā līmeņa instrukcijas un rīku iestatījumi. Izlaiduma marķieris ieraksta noņemto vēsturi; šī ir deterministiska apgriešana, nevis semantisks kopsavilkums. Ja piespraustais konteksts joprojām pārsniedz budžetu, pieprasījums atgriež 413 pirms sazināšanās ar modeli. Ja blīvēšana ir atspējota vai zem sliekšņa, pieprasījums tiek nosūtīts nemainīgs.
 
 Rīka rezultāta turpinājumā OmniRoute aptur izpildi arī tad, ja divas secīgas pabeigtas kārtas atkārto vienu un to pašu rīka izsaukumu ar nemainīgiem rezultātiem vai ja katrs skaidri atzīmētais rezultāts divās secīgās kārtās ir neveiksmīgs. Mainīti rezultāti ļauj veikt atkārtotus zvanus (piemēram, aptauju). Aizsargs tiek atiestatīts pēc jauna lietotāja pieprasījuma, grupē paralēlos zvanus vienā kārtā un atbalsta Anthropic, tērzēšanas pabeigšanas, atbildes un Gemini vēstures. Plānotājs saņem iemeslu un viņam pieder galīgā atbilde, pat ja tas pieprasa citu rīku kārtu.
 
@@ -382,10 +383,10 @@ Vairāku kontu rotācijai vienā modelī dodiet priekšroku** viens dinamiskā k
 
 Pēc noklusējuma kombinācija veic straumēšanas mērķi brīdī, kad tās pirmais notikums satur argumentāciju. Mērķis, kas kādu laiku prāto un pēc tam tiek nogriezts, jau ir straumējis, tāpēc kombinācija nevar pilnībā izgāzties. Aizturēšana novērš šo atstarpi kombinācijām, kas to pieprasa:
 
-- Tam nepieciešams funkcijas karogs `COMBO_REASONING_HOLDBACK_ENABLED` (noklusējums** izslēgts** ) un `retainReasoningBeforeAnswer: true` kombinācijā** pašu** konfigurācija. Iestatījumi → Combo noklusējuma iestatījumi to nekad nepiešķir.
+- Tam ir nepieciešams funkcijas karodziņš `COMBO_REASONING_HOLDBACK_ENABLED` (noklusējums** izslēgts** ) un `retainReasoningBeforeAnswer: true` kombinācijā** pašu** konfigurācija. Iestatījumi → Combo noklusējuma iestatījumi to nekad nepiešķir.
 - Darbības joma: straumēšanas, vienas izvēles tērzēšanas pabeigšanas pieprasījums ar vienkārša teksta vēsturi (bez rīkiem, rīka rezultātiem vai multivides), bez piesaistītas sesijas vai piesprausta modeļa un secīgu nosūtīšanu (bez riska ierobežošanas, bez aizsargāta prioritātes mērķa). Viss pārējais saglabā mūsdienu uzvedību. Tas darbojas katra mērķa pirmās izvades vārtos, tāpēc tai ir nepieciešams arī katra mērķa taimauts virs `0`: ja taimauts ir atspējots, aizturēšana netiek piemērota (spriedums tiek straumēts kā parasti), un skrējējs reģistrē brīdinājumu, kurā tiek nosaukts mērķis.
 - Kamēr mērķis sūta tikai argumentāciju, lomu notikumus vai komentārus, straume tiek aizturēta. Pirmās atbildes marķieris, instrumenta izsaukums, atteikums, beigu iemesls vai neatpazīts kadrs to apņem, un katrs turētais baits vienreiz pēc kārtas sasniedz klientu. Maksimālais** 64 KiB** tiek aizturēts, un joprojām tiek piemērots mērķa atlikušais pirmā izlaiduma budžets.
-- Ja spriešanas laikā mērķis tiek nogriezts, noildzis vai pārsniedz ierobežojumu, kombinācija pāriet uz nākamo mērķi. Tas pats notiek, kad gājiens aizveras uz izvades limitu (`finish_reason` `length` vai neapstrādāts `max_tokens`) tikai pēc argumentācijas: nekas no šī mērķa nesasniedz klientu, un, ja neviens vēlāks mērķis neatbild, kombinācija atgriež savu apkopoto `502` kļūdu. Tikai griezums vai taimauts atstāj melnrakstu; pārpilde un izvades ierobežojums nekad nepārsūta vienu. Melnraksts tiek pārsūtīts tikai uz mērķi, kura nodrošinātājs ir norādīts kombinācijas `reasoningCheckpointProviders`, kas norādīts kā neuzticami JSON dati vadošajā sistēmas ziņojumā ar rediģētām akreditācijas datu virknēm. Mērķis, kas nav norādīts sarakstā, vai pieprasījums, kas varētu izsaukt rīkus, iegūst sākotnējo pamattekstu. Parakstīts, šifrēts vai slēpts pamatojums nekad nav melnraksta daļa.
+- Ja mērķis ir nogriezts, noildzis vai pārsniedz ierobežojumu spriešanas laikā, kombinācija pāriet uz nākamo mērķi. Tas pats notiek, kad gājiens aizveras uz izvades limitu (`finish_reason` `length` vai neapstrādāts `max_tokens`) tikai pēc argumentācijas: nekas no šī mērķa nesasniedz klientu, un, ja neviens vēlāks mērķis neatbild, kombinācija atgriež savu apkopoto `502` kļūdu. Tikai griezums vai taimauts atstāj melnrakstu; pārpilde un izvades ierobežojums nekad nepārsūta vienu. Melnraksts tiek pārsūtīts tikai uz mērķi, kura nodrošinātājs ir norādīts kombinācijas `reasoningCheckpointProviders`, kas norādīts kā neuzticami JSON dati vadošajā sistēmas ziņojumā ar rediģētām akreditācijas datu virknēm. Mērķis, kas nav norādīts sarakstā, vai pieprasījums, kas varētu izsaukt rīkus, iegūst sākotnējo pamattekstu. Parakstīts, šifrēts vai slēpts pamatojums nekad nav melnraksta daļa.
 - Melnraksts paliek atmiņā tikai pieprasījumam. Tas nekad netiek reģistrēts, un nosūtīšana, kas to pārsūta, tiek apstrādāta kā bezreģistrēšanas pieprasījums: bez zvanu žurnāla, konveijera uztveršanas vai saglabātā pieprasījuma lietderīgās slodzes saglabā pamattekstu, kas to nes (lietojuma skaitītāji un rezultāti joprojām tiek reģistrēti).
 
 ```json
@@ -406,7 +407,7 @@ Iepriekš redzamā aizturēšana apstrādā griezumu spriešanas laikā. Izgriez
 
 - Tam ir nepieciešams funkcijas karodziņš `COMBO_STREAM_CHECKPOINT_ENABLED` (noklusējums** izslēgts** ), `resumeStreamFromCheckpoint: true` kombinācijā** pašu** config un `reasoningCheckpointProviders`, kas nav tukšs; tikai vēlāks sarakstā iekļauta pakalpojumu sniedzēja mērķis var pārņemt. Tam nav nepieciešams `retainReasoningBeforeAnswer`.
 - Darbības joma ir tāda pati kā aizturēšanai (straumēšana, vienas izvēles tērzēšanas pabeigšanas, vienkārša teksta vēsture, bez piesaistītas sesijas vai piesprausta modeļa, secīga nosūtīšana).
-- Viena nomaiņa katrā griezumā, ko pieļauj parastie vārti, izmantojot vienu `maxGlobalAttempts` slotu. Tam ir jāatsaucas precīzs enkurs no piegādātā teksta; tad klients saņem tikai sekojošo. Bez atbilstoša enkura vai jebkuras kļūmes gadījumā klients saglabā savu prefiksu un saņem sākotnējo kļūmi.
+- Viena nomaiņa katrā griezumā, ko pieļauj parastie vārti, izmantojot vienu `maxGlobalAttempts` slotu. Tam ir jāatsaucas precīzs enkurs no piegādātā teksta; tad klients saņem tikai to, kas seko. Bez atbilstoša enkura vai jebkuras kļūmes gadījumā klients saglabā savu prefiksu un saņem sākotnējo kļūmi.
 
 Sīkāka informācija, ierobežojumi un prioritāte pār tā paša mērķa turpinājumu: [`REASONING_REPLAY.md`](REASONING_REPLAY.md#resuming-a-cut-stream-at-the-next-target-opt-in).
 

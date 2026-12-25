@@ -768,7 +768,7 @@ Pasirinkite atskirą priešdėlį (`mygw`, `acme-proxy`). Jei užklausos tinkint
 
 - `toolNameMaxLength` (sveikasis skaičius, 1–1024) — skirtas su OpenAI pokalbių formatu suderinamoms jungtims, kurių šliuzas atmeta ilgus įrankių pavadinimus. Ilgesni vardai siunčiami kaip trumpi slapyvardžiai ir atkuriami atsakyme. OpenAI, Azure OpenAI, Azure AI Foundry, Mistral, NVIDIA, OpenCode Zen/Go ir Muse Code jau yra daugiau nei 64 simbolių slapyvardžiai be jokio nustatymo. Ryšio reikšmė pakeičia Azure OpenAI / Azure AI Foundry numatytąjį nustatymą (Azure ryšį už griežtesnio šliuzo) ir nustato tinkinto suderinamo mazgo ribą; OpenAI, Mistral, NVIDIA, OpenCode Zen/Go ir Muse Code laikosi savo registro limito ir jo nepaiso.
 - `quotaEndpoint` — šliuzo quota/credits galinis taškas, skaitykite prietaisų skydelio kvotų juostą ir kvotą žinantį maršrutą. Veikia su OpenAI ir Anthropic suderinamomis jungtimis; visa forma yra dokumentuota `open-sse/services/usage/openaiCompatible.ts`.
-- `cache.cacheControlPassthrough`: nustatykite jį į `"openai-format"`, kad klientų `cache_control` žymekliai liktų OpenAI formato užklausose, juos priimančiose aukštesnėse srovėse, pvz. LiteLLM arba su Anthropic suderinamuose tarpiniuose serveriuose. Pagal numatytuosius nustatymus jis išjungtas. Su OpenAI suderinamos jungtys taip pat yra prietaisų skydelyje, kaip** Talpyklos valdymo perėjimas** dialogo lange Pridėti ir redaguoti ryšį. Vien šios galimybės neužtenka. Su** Kliento talpyklos valdymas** automatiškai (numatytasis), žymekliai saugomi tik Claude kodo užklausoms ir tik tada, kai ryšys taip pat nustato `cache.supportsPromptCaching` į `true`, kaip toliau pateiktame pavyzdyje. Norėdami, kad jie liktų kiekvienam klientui, pasirinkite** Visada Išsaugoti** vietoj to. `PUT` pakeičia visą `cache` objektą, todėl siųskite abu raktus.
+- `cache.cacheControlPassthrough`: nustatykite jį į `"openai-format"`, kad klientų `cache_control` žymekliai liktų OpenAI formato užklausose, juos priimančiose aukštesnėse srovėse, pvz. LiteLLM arba su Anthropic suderinamuose tarpiniuose serveriuose. Pagal numatytuosius nustatymus jis išjungtas. Su OpenAI suderinamos jungtys taip pat yra prietaisų skydelyje, kaip** Talpyklos valdymo perėjimas** dialogo lange Pridėti ir redaguoti ryšį. Vien šios galimybės neužtenka. Su** Kliento talpyklos valdymas** automatiškai (numatytasis), žymekliai saugomi tik Claude kodo užklausoms ir tik tada, kai ryšys taip pat nustato `cache.supportsPromptCaching` į `true`, kaip toliau pateiktame pavyzdyje. Kad jie liktų kiekvienam klientui, palikite perėjimą įjungtą ir nustatykite** Kliento talpyklos valdymas** į** Visada Išsaugoti** . `PUT` pakeičia visą `cache` objektą, todėl siųskite abu raktus.
 
 ```json
 {
@@ -904,7 +904,7 @@ Konfigūruoti per** Prietaisų skydelis → Nustatymai → Maršrutas** . Prieta
 | **P2C (dviejų pasirinkimų galia)** | Pasirenka 2 — paskyras ir maršrutus į sveikesnę                                                             |
 | **Atsitiktinis**                   | Atsitiktinai pasirenka paskyrą kiekvienai užklausai naudodamas Fisher-Yates shuffle                         |
 | **Mažiausiai naudotas**            | Maršrutai į paskyrą su seniausia `lastUsedAt` laiko žyma, tolygiai paskirstant srautą                       |
-| **Optimizuotos išlaidos**          | Maršrutai į paskyrą, kurios prioriteto vertė yra mažiausia, optimizuojama mažiausios kainos teikėjams       |
+| **Optimizuotos išlaidos**          | Maršrutai į paskyrą, kurios prioriteto vertė yra mažiausia, optimizuojama pigiausių paslaugų teikėjams      |
 
 **Išplėstinės kombinuotos ir automatinės strategijos** (konfigūruojama kombinacijoje arba naudojant `auto/*` priešdėlius — žr. [AUTO-COMBO.md](../routing/AUTO-COMBO.md) ):
 
@@ -921,7 +921,7 @@ Konfigūruoti per** Prietaisų skydelis → Nustatymai → Maršrutas** . Prieta
 
 #### Išorinė lipni seanso antraštė
 
-Jei norite sužinoti apie išorinius seansus (pvz., Claude Code/Codex agentai už atvirkštinių tarpinių serverių), atsiųskite:
+Dėl išorinių seansų giminingumo (pvz., Claude Code/Codex agentai už atvirkštinių tarpinių serverių), atsiųskite:
 
 ```http
 X-Session-Id: your-session-key
@@ -1008,7 +1008,7 @@ omniroute combo create free-stack \
 
 #### 3. Multimodalinis / Vision & Text Pipeline
 
-Specializuotų regėjimo modelių susiejimas su greitu teksto generavimu darbo eigoms, apimančioms vaizdo supratimą ir kodo generavimą.
+Specializuotų regėjimo modelių susiejimas su didelės spartos teksto generavimu darbo eigoms, apimančioms vaizdo supratimą ir kodo generavimą.
 
 - **Šablonas** : `Priority` derinys, kuriame pirmiausia pateikiami regėjimą turintys modeliai, o paskutinis – didelio našumo text/code modelis.
 - **Modeliai** :
@@ -1038,7 +1038,7 @@ OmniRoute įgyvendina teikėjo lygio atsparumą su penkiais komponentais:
    - **Nesėkmės slenkstis** — Iš eilės teikėjo gedimai prieš įeinant į `OPEN`
    - **Iš naujo nustatyti skirtąjį laiką** — Laiko langas, kol teikėjas bus išbandytas dar kartą
    - **CLOSED** (Sveikas) — Užklausos vyksta normaliai
-   - **DEGRADED** — Užklausos vis dar vyksta, kol stebimi didesni gedimai
+   - **DEGRADED** — Užklausos vis tiek vyksta, kol stebimi didesni gedimai
    - **OPEN** — teikėjas laikinai blokuojamas po pasikartojančių gedimų
    - **HALF_OPEN** — Tikrinama, ar teikėjas atsigavo
 
@@ -1185,7 +1185,7 @@ Konfigūruokite derinį balansavimą** Prietaisų skydelis → Combos → Create
 | strategija                | Aprašymas                                                                          |
 | ------------------------- | ---------------------------------------------------------------------------------- |
 | **Round-Robin**           | Paeiliui sukasi per modelius                                                       |
-| **Pirmenybė**             | Visada bando pirmąjį modelį; grįžta tik klaidos atveju                             |
+| **Pirmenybė**             | Visada bando pirmąjį modelį; grįžta tik dėl klaidos                                |
 | **Atsitiktinis**          | Kiekvienai užklausai iš derinio pasirenka atsitiktinį modelį                       |
 | **Svertinis**             | Maršrutai proporcingai pagrįsti priskirtais svoriais kiekvienam modeliui           |
 | **Mažiausiai naudotas**   | Maršrutai į modelį su mažiausiai naujausių užklausų (naudojama kombinuota metrika) |
@@ -1193,7 +1193,7 @@ Konfigūruokite derinį balansavimą** Prietaisų skydelis → Combos → Create
 
 Galima nustatyti visuotinius kombinuotus numatytuosius nustatymus** Dashboard → Settings → Routing → Combo Numatytieji nustatymai** . Pagal numatytuosius nustatymus kombinuoti tiksliniai skirtieji laikotarpiai paveldi dabartinį užklausos skirtąjį laiką. Naudokite** Tikslinis skirtasis laikas (sekundėmis)** naudojant numatytuosius kombinuotus nustatymus arba atskirą derinį tik tada, kai trumpesnė tikslinė riba turėtų suaktyvinti greitesnį atsarginį režimą.
 
-Nulinės delsos derinio optimizavimas yra pasirenkamas. Palikti** Nulinės delsos optimizavimas** išjungta, kad šios delsos funkcijos negalėtų lenktyniauti su atsarginiais tikslais, praleisti taikinius pagal TTFT istoriją arba suspausti atsarginių užklausų; Įgalinus jį, galima sukonfigūruoti apsidraudimą, nuspėjamą TTFT praleidimą ir aktyvų atsarginį glaudinimą, kad būtų galima pakeisti routing/request tikslumą ir sumažinti uodegos delsą.
+Nulinės delsos derinio optimizavimas yra pasirenkamas. Palikti** Nulinės delsos optimizavimas** išjungta, kad šios delsos funkcijos negalėtų lenktyniauti su atsarginiais tikslais, praleisti taikinius pagal TTFT istoriją arba suspausti atsarginių užklausų; Įgalinus jį galima sukonfigūruoti apsidraudimą, nuspėjamą TTFT praleidimą ir aktyvų atsarginį glaudinimą, kad būtų galima pakeisti routing/request tikslumą ir sumažinti uodegos delsą.
 
 Išjungti** Samprotavimo prieigos rakto buferis** kai tiekėjai reikalauja griežtų `max_tokens` / `maxOutputTokens` apribojimų. Kai įjungta, kombinuotasis maršruto parinkimas prideda tik modelių, kurių išvesties riba yra žinoma, samprotavimo modelio laisvumą ir palieka kliento prieigos rakto ribą nepakitusią, kai saugi buferio vertė viršytų šią ribą. Jei kliento riba jau viršija žinomą viršutinę ribą, OmniRoute sumažina ją iki tos ribos prieš siųsdama užklausą prieš srovę.
 

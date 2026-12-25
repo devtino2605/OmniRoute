@@ -92,21 +92,21 @@ omniroute providers test-batch
 
 ### ជម្រើស CLI
 
-| បញ្ជា                   | ការពិពណ៌នា                                                                                   |
-| ----------------------- | -------------------------------------------------------------------------------------------- |
-| `omniroute`             | ចាប់ផ្តើមម៉ាស៊ីនមេ (`PORT=20128`, API និងផ្ទាំងគ្រប់គ្រងនៅលើច្រកដូចគ្នា)                     |
-| `omniroute setup`       | ការណែនាំ CLI onboarding សម្រាប់ពាក្យសម្ងាត់ និងអ្នកផ្តល់សេវាដំបូង                            |
-| `omniroute doctor`      | ដំណើរការការត្រួតពិនិត្យសុខភាពក្នុងតំបន់ដោយមិនចាប់ផ្តើមម៉ាស៊ីនមេ                              |
-| `omniroute providers`   | ស្វែងរក រាយបញ្ជី ធ្វើឱ្យមានសុពលភាព និងសាកល្បងអ្នកផ្តល់សេវាពី CLI                             |
+| បញ្ជា                    | ការពិពណ៌នា                                                                  |
+| ----------------------- | ------------------------------------------------------------------------- |
+| `omniroute`             | ចាប់ផ្តើមម៉ាស៊ីនមេ (`PORT=20128`, API និងផ្ទាំងគ្រប់គ្រងនៅលើច្រកដូចគ្នា)                |
+| `omniroute setup`       | ការណែនាំ CLI onboarding សម្រាប់ពាក្យសម្ងាត់ និងអ្នកផ្តល់សេវាដំបូង                     |
+| `omniroute doctor`      | ដំណើរការការត្រួតពិនិត្យសុខភាពក្នុងតំបន់ដោយមិនចាប់ផ្តើមម៉ាស៊ីនមេ                            |
+| `omniroute providers`   | ស្វែងរក រាយបញ្ជី ធ្វើឱ្យមានសុពលភាព និងសាកល្បងអ្នកផ្តល់សេវាពី CLI                      |
 | `omniroute config`      | ការកំណត់រចនាសម្ព័ន្ធឧបករណ៍CLI បញ្ជី —, ទទួលបាន, កំណត់, ធ្វើឱ្យការកំណត់រចនាសម្ព័ន្ធមានសុពលភាព |
-| `omniroute status`      | ផ្ទាំងគ្រប់គ្រងស្ថានភាពក្រៅបណ្តាញ — កំណែ DB ឧបករណ៍កំណត់រចនាសម្ព័ន្ធ                          |
-| `omniroute logs`        | ស្ទ្រីមកំណត់ហេតុការប្រើប្រាស់ពី API (គាំទ្រ `--follow`)                                      |
-| `omniroute update`      | ពិនិត្យមើល ឬអនុវត្តការអាប់ដេត OmniRoute                                                      |
-| `omniroute provider`    | គ្រប់គ្រងការតភ្ជាប់អ្នកផ្តល់សេវា — បន្ថែម រាយបញ្ជី យកចេញ សាកល្បង លំនាំដើម                    |
-| `omniroute --port 3000` | កំណត់ច្រក canonical/API ទៅ 3000                                                              |
-| `omniroute --mcp`       | ចាប់ផ្តើមម៉ាស៊ីនមេ MCP (ការដឹកជញ្ជូន stdio)                                                  |
-| `omniroute --no-open`   | កុំបើកកម្មវិធីរុករកតាមអ៊ីនធឺណិត                                                              |
-| `omniroute --help`      | បង្ហាញជំនួយ                                                                                  |
+| `omniroute status`      | ផ្ទាំងគ្រប់គ្រងស្ថានភាពក្រៅបណ្តាញ — កំណែ DB ឧបករណ៍កំណត់រចនាសម្ព័ន្ធ                      |
+| `omniroute logs`        | ស្ទ្រីមកំណត់ហេតុការប្រើប្រាស់ពី API (គាំទ្រ `--follow`)                               |
+| `omniroute update`      | ពិនិត្យមើល ឬអនុវត្តការអាប់ដេត OmniRoute                                         |
+| `omniroute provider`    | គ្រប់គ្រងការតភ្ជាប់អ្នកផ្តល់សេវា — បន្ថែម រាយបញ្ជី យកចេញ សាកល្បង លំនាំដើម               |
+| `omniroute --port 3000` | កំណត់ច្រក canonical/API ទៅ 3000                                              |
+| `omniroute --mcp`       | ចាប់ផ្តើមម៉ាស៊ីនមេ MCP (ការដឹកជញ្ជូន stdio)                                       |
+| `omniroute --no-open`   | កុំបើកកម្មវិធីរុករកតាមអ៊ីនធឺណិត                                                     |
+| `omniroute --help`      | បង្ហាញជំនួយ                                                                  |
 
 ការរៀបចំដោយគ្មានក្បាលអាចត្រូវបានស្គ្រីបជាមួយទង់ ឬអថេរបរិស្ថាន៖
 
@@ -138,23 +138,23 @@ omniroute providers validate
 
 ---
 
-## ការកំណត់រចនាសម្ព័ន្ធឧបករណ៍ CLI
+## CLI ការកំណត់រចនាសម្ព័ន្ធឧបករណ៍
 
 ### 1) ភ្ជាប់អ្នកផ្តល់សេវា និងបង្កើត API Key
 
-1. បើក Dashboard → `Providers` ហើយភ្ជាប់អ្នកផ្តល់សេវាយ៉ាងហោចណាស់មួយ (OAuth ឬ API key)។
-2. បើក Dashboard → `Endpoints` ហើយបង្កើត API key។
-3. (ជាជម្រើស) បើក Dashboard → `Combos` ហើយកំណត់ខ្សែសង្វាក់បម្រុងរបស់អ្នក។
+1. បើកផ្ទាំងគ្រប់គ្រង → `Providers` ហើយភ្ជាប់យ៉ាងហោចណាស់អ្នកផ្តល់សេវាមួយ (OAuth ឬ API key) ។
+2. បើកផ្ទាំងគ្រប់គ្រង → `Endpoints` ហើយបង្កើតកូនសោ API ។
+3. (ជាជម្រើស) បើកផ្ទាំងគ្រប់គ្រង → `Combos` ហើយកំណត់ខ្សែសង្វាក់ជំនួសរបស់អ្នក។
 
-### 2) តម្រង់ឧបករណ៍សរសេរកូដរបស់អ្នក
+### 2) ចង្អុលឧបករណ៍សរសេរកូដរបស់អ្នក។
 
 ```txt
 Base URL: http://localhost:20128/v1
-API Key:  [ចម្លងពីទំព័រ Endpoint]
-Model:    if/qwen3.8-max-preview (ឬបុព្វបទអ្នកផ្តល់សេវា/ម៉ូដែលណាមួយ)
+API Key:  [copy from Endpoint page]
+Model:    if/qwen3.8-max-preview (or any provider/model prefix)
 ```
 
-ប្រសិនបើកម្មវិធីកែសម្រួលរបស់អ្នកមិនអាចផ្ញើ `Authorization: Bearer ...` បានទេ សូមប្រើមូលដ្ឋានភាពឆបគ្នាដែលមានថូខឹនជំនួសវិញ៖
+ប្រសិនបើអ្នកកែសម្រួលរបស់អ្នកមិនអាចផ្ញើ `Authorization: Bearer ...` បានទេ សូមប្រើមូលដ្ឋានភាពឆបគ្នានៃសញ្ញាសម្ងាត់ជំនួសវិញ៖
 
 ```txt
 Base URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/
@@ -163,21 +163,23 @@ Chat URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/chat/completions
 Ollama Tags URL: http://localhost:20128/api/v1/vscode/YOUR_KEY/api/tags
 ```
 
-ដំណើរការជាមួយ Claude Code, Codex CLI, Cursor, Cline, OpenClaw, OpenCode និង SDK ដែលឆបគ្នាជាមួយ OpenAI។
+កំណត់ហេតុសំណើ និងប្រវត្តិប្រើប្រាស់រក្សាទុកផ្លូវទាំងនេះជាមួយ `[redacted]` ជំនួសសោ។ ប្រូកស៊ីបញ្ច្រាស ឬកំណត់ហេតុចូលប្រើនៅពីមុខ OmniRoute នៅតែឃើញ URL ពេញលេញ ដូច្នេះចូលចិត្តបឋមកថា `Authorization` នៅពេលណាដែលកម្មវិធីនិពន្ធអាចផ្ញើវាបាន។
+
+ដំណើរការជាមួយ Claude Code, Codex CLI, Cursor, Cline, OpenClaw, OpenCode, និង OpenAI-compatible SDKs។
 
 #### កំណត់រចនាសម្ព័ន្ធដោយស្វ័យប្រវត្តិជាមួយ `setup-*`
 
-ជំនួសឱ្យការបិទភ្ជាប់ URL មូលដ្ឋាន និង key ដោយដៃ អនុញ្ញាតឱ្យ OmniRoute សរសេរការកំណត់រចនាសម្ព័ន្ធផ្ទាល់ខ្លួនរបស់ឧបករណ៍នីមួយៗពីបញ្ជីម៉ូដែលបច្ចុប្បន្ន។ ប្រើមួយ command សម្រាប់ឧបករណ៍នីមួយៗ៖
+ជំនួសឱ្យការបិទភ្ជាប់ URL មូលដ្ឋាន និងគន្លឹះដោយដៃ អនុញ្ញាតឱ្យ OmniRoute សរសេរការកំណត់ផ្ទាល់ខ្លួនរបស់ឧបករណ៍នីមួយៗពីកាតាឡុកគំរូផ្ទាល់។ ពាក្យបញ្ជាមួយក្នុងមួយឧបករណ៍៖
 
 ```bash
-omniroute setup-codex        # profile នៅក្នុង ~/.codex/<name>.config.toml
+omniroute setup-codex        # ~/.codex/<name>.config.toml profiles
 omniroute setup-claude       # ~/.claude/profiles/<name>/settings.json
-omniroute setup-opencode     # ~/.config/opencode/opencode.json (ឆបគ្នាជាមួយ OpenAI)
-omniroute setup-cline        # ការកំណត់ Cline CLI + ផ្នែកបន្ថែម VS Code
+omniroute setup-opencode     # ~/.config/opencode/opencode.json (openai-compatible)
+omniroute setup-cline        # Cline CLI + VS Code extension settings
 omniroute setup-kilo         # Kilo Code
 omniroute setup-continue     # ~/.continue/config.yaml (Continue / cn)
-omniroute setup-cursor       # បង្ហាញជំហានក្នុងកម្មវិធីរបស់ Cursor
-omniroute setup-roo          # ការនាំចូល Roo Code + ទ្រនិច autoImport
+omniroute setup-cursor       # prints Cursor's in-app steps
+omniroute setup-roo          # Roo Code import + autoImport pointer
 omniroute setup-crush        # ~/.config/crush/crush.json
 omniroute setup-zed          # ~/.config/zed/settings.json (openai_compatible)
 omniroute setup-goose        # ~/.config/goose/config.yaml
@@ -185,11 +187,11 @@ omniroute setup-aider        # ~/.aider.conf.yml
 omniroute setup-qwen         # ~/.qwen/settings.json + ~/.qwen/.env
 ```
 
-នីមួយៗទទួលយក `--remote <url> --api-key <key>` ដើម្បីកំណត់រចនាសម្ព័ន្ធឧបករណ៍មូលដ្ឋានឱ្យប្រើជាមួយ OmniRoute **ពីចម្ងាយ** ព្រមទាំង `--dry-run` សម្រាប់មើលជាមុន។ ដើម្បីដំណើរការ CLI ដោយបញ្ចូល env ត្រឹមត្រូវ និងមិនសរសេរការកំណត់រចនាសម្ព័ន្ធអ្វីទាំងអស់ សូមប្រើកម្មវិធីបើកដំណើរការទូទៅ `omniroute run <target>` (claude, codex, aider, goose, opencode, qwen, gemini)។ កម្មវិធីបើកដំណើរការចាស់តាមឧបករណ៍នីមួយៗ `omniroute launch` (Claude Code) និង `omniroute launch-codex` (Codex) នៅតែអាចប្រើបាន។
+នីមួយៗទទួលយក `--remote <url> --api-key <key>` ដើម្បីកំណត់រចនាសម្ព័ន្ធឧបករណ៍មូលដ្ឋានប្រឆាំងនឹង a** ពីចម្ងាយ** OmniRoute បូក `--dry-run` ដើម្បីមើលជាមុន។ ដើម្បីបើកដំណើរការ CLI ជាមួយនឹងការចាក់ env ត្រឹមត្រូវ ហើយមិនមានការសរសេរ config អ្វីទាំងអស់ សូមប្រើ launcher `omniroute run <target>` ទូទៅ (claude, codex, aider, goose, opencode, qwen, gemini); កេរ្តិ៍ដំណែលកម្មវិធីបើកដំណើរការឧបករណ៍មួយ `omniroute launch` (Claude Code) និង `omniroute launch-codex` (Codex) នៅតែមាន។
 
-សម្រាប់តារាងពេញលេញ (អ្វីដែល command នីមួយៗសរសេរ flag ទាំងអស់ មូលដ្ឋានធៀបនឹងពីចម្ងាយ និងអនុសញ្ញា URL មូលដ្ឋាន `/v1`) សូមមើល **[ការរួមបញ្ចូល CLI](./CLI-INTEGRATIONS.md)**។
+សម្រាប់តារាងពេញលេញ (អ្វីដែលពាក្យបញ្ជានីមួយៗសរសេរ ទង់នីមួយៗ មូលដ្ឋានទល់នឹងពីចម្ងាយ មូលដ្ឋាន-URL `/v1` អនុសញ្ញា) សូមមើល** [CLI សមាហរណកម្ម](./CLI-INTEGRATIONS.md)** .
 
-សម្រាប់ការកំណត់រចនាសម្ព័ន្ធលម្អិតតាមឧបករណ៍នីមួយៗ (Claude Code, Codex CLI, Cursor, Cline, OpenClaw, Kilo Code, Copilot និងឧបករណ៍ផ្សេងទៀត) សូមមើល **[មគ្គុទ្ទេសក៍ឧបករណ៍ CLI](../reference/CLI-TOOLS.md)** ដែលបានរៀបចំជាពិសេស។
+សម្រាប់ការកំណត់រចនាសម្ព័ន្ធឧបករណ៍នីមួយៗលម្អិត (Claude Code, Codex CLI, Cursor, Cline, OpenClaw, Kilo Code, Copilot និងច្រើនទៀត) សូមមើលការឧទ្ទិស** [CLI មគ្គុទ្ទេសក៍ឧបករណ៍](../reference/CLI-TOOLS.md)** .
 
 ---
 
@@ -280,10 +282,10 @@ curl -X POST http://localhost:20128/a2a \
 
 សម្រាប់ការដាក់ឱ្យដំណើរការភាគច្រើន អ្នកត្រូវការតែអថេរទាំងពីរនេះប៉ុណ្ណោះ៖
 
-| អថេរ                     | តម្លៃលំនាំដើម                   | គោលបំណង                                                                                                                                              |
-| ------------------------ | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `REQUEST_TIMEOUT_MS`     | `600000`                        | តម្លៃគោលរួមសម្រាប់ timeout នៃការចាប់ផ្តើមការឆ្លើយតបពី upstream, timeout លាក់របស់ Undici, សំណើ TLS fingerprint និង timeout សំណើ/proxy របស់ API bridge |
-| `STREAM_IDLE_TIMEOUT_MS` | ទទួលមរតកពី `REQUEST_TIMEOUT_MS` | ចន្លោះពេលអតិបរមារវាង streaming chunks មុនពេល OmniRoute បោះបង់ SSE stream                                                                             |
+| អថេរ                     | តម្លៃលំនាំដើម                    | គោលបំណង                                                                                                                                 |
+| ------------------------ | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `REQUEST_TIMEOUT_MS`     | `600000`                      | តម្លៃគោលរួមសម្រាប់ timeout នៃការចាប់ផ្តើមការឆ្លើយតបពី upstream, timeout លាក់របស់ Undici, សំណើ TLS fingerprint និង timeout សំណើ/proxy របស់ API bridge |
+| `STREAM_IDLE_TIMEOUT_MS` | ទទួលមរតកពី `REQUEST_TIMEOUT_MS` | ចន្លោះពេលអតិបរមារវាង streaming chunks មុនពេល OmniRoute បោះបង់ SSE stream                                                                   |
 
 ភាពឆបគ្នាថយក្រោយត្រូវបានរក្សាទុក៖ `FETCH_TIMEOUT_MS`, `API_BRIDGE_PROXY_TIMEOUT_MS` និងអថេរ timeout ផ្សេងទៀតសម្រាប់ស្រទាប់នីមួយៗដែលមានស្រាប់នៅតែដំណើរការ ហើយអាចកំណត់ជំនួសតម្លៃគោលរួមបាន។
 
@@ -295,19 +297,19 @@ curl -X POST http://localhost:20128/a2a \
 
 ### ការកំណត់ជំនួស Timeout កម្រិតខ្ពស់
 
-| អថេរ                                     | តម្លៃលំនាំដើម                              | គោលបំណង                                                                            |
-| ---------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------- |
-| `FETCH_TIMEOUT_MS`                       | ទទួលមរតកពី `REQUEST_TIMEOUT_MS`            | Timeout នៃការចាប់ផ្តើមការឆ្លើយតបពី upstream ដែលប្រើរហូតដល់ទទួលបាន response headers |
-| `FETCH_HEADERS_TIMEOUT_MS`               | ទទួលមរតកពី `FETCH_TIMEOUT_MS`              | រយៈពេលកំណត់របស់ Undici សម្រាប់ទទួល response headers ពី upstream                    |
-| `FETCH_BODY_TIMEOUT_MS`                  | ទទួលមរតកពី `FETCH_TIMEOUT_MS`              | រយៈពេលកំណត់របស់ Undici រវាង body chunks ពី upstream (`0` បិទវា)                    |
-| `FETCH_CONNECT_TIMEOUT_MS`               | `30000`                                    | Timeout សម្រាប់ការតភ្ជាប់ TCP របស់ Undici                                          |
-| `FETCH_KEEPALIVE_TIMEOUT_MS`             | `4000`                                     | Timeout សម្រាប់ idle keep-alive socket របស់ Undici                                 |
-| `TLS_CLIENT_TIMEOUT_MS`                  | ទទួលមរតកពី `FETCH_TIMEOUT_MS`              | Timeout សម្រាប់សំណើ TLS fingerprint ដែលធ្វើឡើងតាមរយៈ `wreq-js`                     |
-| `API_BRIDGE_PROXY_TIMEOUT_MS`            | ទទួលមរតកពី `REQUEST_TIMEOUT_MS` ឬ `600000` | Timeout សម្រាប់ការបញ្ជូនបន្ត proxy `/v1` ពី API port ទៅ dashboard port             |
-| `API_BRIDGE_SERVER_REQUEST_TIMEOUT_MS`   | `max(API_BRIDGE_PROXY_TIMEOUT_MS, 300000)` | Timeout នៃសំណើចូលលើ API bridge server                                              |
-| `API_BRIDGE_SERVER_HEADERS_TIMEOUT_MS`   | `60000`                                    | Timeout នៃ header ចូលលើ API bridge server                                          |
-| `API_BRIDGE_SERVER_KEEPALIVE_TIMEOUT_MS` | `5000`                                     | Keep-alive timeout លើ API bridge server                                            |
-| `API_BRIDGE_SERVER_SOCKET_TIMEOUT_MS`    | `0`                                        | Timeout នៃភាពអសកម្មរបស់ socket លើ API bridge server (`0` បិទវា)                    |
+| អថេរ                                     | តម្លៃលំនាំដើម                                 | គោលបំណង                                                                     |
+| ---------------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------- |
+| `FETCH_TIMEOUT_MS`                       | ទទួលមរតកពី `REQUEST_TIMEOUT_MS`              | Timeout នៃការចាប់ផ្តើមការឆ្លើយតបពី upstream ដែលប្រើរហូតដល់ទទួលបាន response headers |
+| `FETCH_HEADERS_TIMEOUT_MS`               | ទទួលមរតកពី `FETCH_TIMEOUT_MS`                | រយៈពេលកំណត់របស់ Undici សម្រាប់ទទួល response headers ពី upstream                   |
+| `FETCH_BODY_TIMEOUT_MS`                  | ទទួលមរតកពី `FETCH_TIMEOUT_MS`                | រយៈពេលកំណត់របស់ Undici រវាង body chunks ពី upstream (`0` បិទវា)                 |
+| `FETCH_CONNECT_TIMEOUT_MS`               | `30000`                                    | Timeout សម្រាប់ការតភ្ជាប់ TCP របស់ Undici                                       |
+| `FETCH_KEEPALIVE_TIMEOUT_MS`             | `4000`                                     | Timeout សម្រាប់ idle keep-alive socket របស់ Undici                            |
+| `TLS_CLIENT_TIMEOUT_MS`                  | ទទួលមរតកពី `FETCH_TIMEOUT_MS`                | Timeout សម្រាប់សំណើ TLS fingerprint ដែលធ្វើឡើងតាមរយៈ `wreq-js`                 |
+| `API_BRIDGE_PROXY_TIMEOUT_MS`            | ទទួលមរតកពី `REQUEST_TIMEOUT_MS` ឬ `600000`   | Timeout សម្រាប់ការបញ្ជូនបន្ត proxy `/v1` ពី API port ទៅ dashboard port           |
+| `API_BRIDGE_SERVER_REQUEST_TIMEOUT_MS`   | `max(API_BRIDGE_PROXY_TIMEOUT_MS, 300000)` | Timeout នៃសំណើចូលលើ API bridge server                                        |
+| `API_BRIDGE_SERVER_HEADERS_TIMEOUT_MS`   | `60000`                                    | Timeout នៃ header ចូលលើ API bridge server                                   |
+| `API_BRIDGE_SERVER_KEEPALIVE_TIMEOUT_MS` | `5000`                                     | Keep-alive timeout លើ API bridge server                                    |
+| `API_BRIDGE_SERVER_SOCKET_TIMEOUT_MS`    | `0`                                        | Timeout នៃភាពអសកម្មរបស់ socket លើ API bridge server (`0` បិទវា)               |
 
 > **ចំណាំ៖** សម្រាប់ streaming requests, `FETCH_TIMEOUT_MS` គ្របដណ្តប់តែការរៀបចំការតភ្ជាប់ / ការរង់ចាំការឆ្លើយតបដំបូងពី upstream ប៉ុណ្ណោះ។ នៅពេល stream សកម្ម OmniRoute នឹងបោះបង់តែក្នុងករណីមានការជាប់គាំងពិតប្រាកដ (`STREAM_IDLE_TIMEOUT_MS`) ឬភាពអសកម្មរបស់ body ក្នុង Undici (`FETCH_BODY_TIMEOUT_MS`)។
 
@@ -419,8 +421,8 @@ post_install() {
 
 ## ការលុបការដំឡើង
 
-| ពាក្យបញ្ជា               | សកម្មភាព                                                                                                 |
-| ------------------------ | -------------------------------------------------------------------------------------------------------- |
+| ពាក្យបញ្ជា                 | សកម្មភាព                                                                           |
+| ------------------------ | --------------------------------------------------------------------------------- |
 | `npm run uninstall`      | លុបកម្មវិធីចេញពីប្រព័ន្ធ ប៉ុន្តែ **រក្សាទុក DB និងការកំណត់រចនាសម្ព័ន្ធរបស់អ្នក** នៅក្នុង `~/.omniroute`។ |
 | `npm run uninstall:full` | លុបកម្មវិធី ហើយ **លុបជាអចិន្ត្រៃយ៍នូវការកំណត់រចនាសម្ព័ន្ធ សោ និងមូលដ្ឋានទិន្នន័យទាំងអស់**។               |
 

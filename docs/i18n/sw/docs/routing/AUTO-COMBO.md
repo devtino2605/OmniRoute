@@ -354,14 +354,15 @@ Chaguo hubadilisha tu mpangilio. Kamwe hainyanyui `max_tokens` ya mteja, kwa hiv
 - Ombi la umbizo la OpenAI huenda kwa lengo la umbizo la Claude lenye bajeti ya kufikirika ya nambari. Mfasiri anaongeza bajeti hiyo kwa `max_tokens`, hadi kiwango cha mlengwa (`open-sse/translator/request/openai-to-claude/thinkingBudget.ts`).
 - `OMNIROUTE_REASONING_MIN_BUDGET` imewekwa juu ya thamani iliyoombwa. OmniRoute kisha inainua `max_tokens` kwa sakafu hiyo, hadi dari ya lengo.
 
-Mambo manne yanazuia mabadiliko:
+Mambo matano hupunguza mabadiliko:
 
 - Lengo lililowekwa la kusonga mbele tu kwa kumalizika kwa mgawo huhifadhi mahali pake, na hakuna lengo la baadaye linalosonga mbele yake.
 - Katika mseto wa `weighted`, mlengwa ambaye hatua yake ina uzito `0` kamwe hasogei mbele. Inabakia kuwa mrejesho.
 - Lengo lililo na dirisha la muktadha lisilojulikana kamwe halipiti lile linalojulikana kutoshea.
+- Hakuna lengo linalosogezwa kutoka kundi moja la muktadha hadi lingine. Wakati ombi linakadiriwa kuzidi kikomo cha muktadha kinachojulikana cha lengwa, shabaha zinazofaa zilizo na ubatilishaji wa muktadha uliohifadhiwa huunda kikundi ambacho hukaa mbele ya zile za katalogi pekee, hata bila nafasi ya kutoa iliyobaki. `priority` na `auto` hugawanya vikundi wakati tu makadirio yako juu ya muktadha wa mwongozo lakini sio zaidi ya mara tano (`open-sse/services/combo/comboStructure.ts`).
 - `outputLimitAdvisory: true` huweka utaratibu uliohifadhiwa.
 
-Chaguo halina athari katika michanganyiko ya `round-robin`, `jev`, `fusion` na `pipeline`. Pia haipangi upya maingizo ya mseto unaoendesha mseto wa kiota na `nestedComboMode: "execute"`; mseto uliowekwa kiota hufuata mpangilio wake. Katika mikakati kama vile `cost-optimized`, `least-used` na `random`, prompt-cache affinity huendeshwa baadaye na inaweza kupanga upya malengo tena.
+Chaguo halina athari katika michanganyiko ya `round-robin`, `jev`, `fusion` na `pipeline`. Pia haipangi upya maingizo ya mseto unaoendesha mseto wa kiota na `nestedComboMode: "execute"`; mseto uliowekwa kiota hufuata mpangilio wake. Katika mikakati kama vile `cost-optimized`, `least-used` na `random`, prompt-cache affinity huendeshwa baadaye na inaweza kupanga upya malengo tena. Katika `context-relay` hiyo hutokea tu wakati mteja anatuma `prompt_cache_key`, katika ngazi ya juu au katika `metadata` (`open-sse/services/combo/targetResolution.ts`).
 
 Kando, `evalRouting` ikiwashwa, matokeo ya tathmini ya hivi majuzi yanayostahiki yanaweza kupanga upya malengo kabla ya kichujio cha uoanifu kufanya kazi.
 
@@ -398,7 +399,7 @@ Hizi ni bajeti za herufi JSON zilizochaguliwa mfululizo zilizochaguliwa na opere
 
 Kwenye muendelezo wa matokeo ya zana, OmniRoute pia huacha utekelezaji wakati miduara miwili iliyokamilishwa ikirudia simu zile zile za zana bila kubadilishwa, au wakati kila matokeo yaliyowekwa alama katika mizunguko miwili mfululizo yaliposhindikana. Matokeo yaliyobadilishwa huruhusu simu zinazorudiwa (kwa mfano, upigaji kura). Mlinzi huweka upya ombi jipya la mtumiaji, hupanga simu sambamba katika mzunguko mmoja, na kuauni Anthropic, Ukamilishaji wa Gumzo, Majibu na historia za Gemini. Mpangaji hupokea sababu na anamiliki jibu la mwisho hata kama ataomba duru nyingine ya zana.
 
-Aina za ziada baada ya lengo la pili zimeagizwa chelezo za watekelezaji. Jibu lisilofaulu HTTP au ubaguzi wa usafiri unasonga mbele kwa msimamizi anayefuata, akiwa na uamuzi sawa wa mpangaji na zana asilia lakini hatua ya mtekelezaji huyo mwenyewe na muunganisho uliosuluhishwa. Jibu la kwanza lililofanikiwa limerudishwa bila kubadilika, pamoja na utiririshaji wa SSE ; kushindwa baada ya kutiririsha kwa mafanikio kuanza hakuwezi kujaribiwa tena hapa. Ikiwa watekelezaji wote watashindwa, kushindwa kwa mwisho kunarejeshwa. Mteja anaacha kutuma.
+Aina za ziada baada ya lengo la pili zimeagizwa chelezo za watekelezaji. Jibu lisilofaulu HTTP au ubaguzi wa usafiri unasonga mbele kwa msimamizi anayefuata, akiwa na uamuzi sawa wa mpangaji na zana asilia lakini hatua ya mtekelezaji huyo mwenyewe na muunganisho uliosuluhishwa. Jibu la kwanza lililofanikiwa limerudishwa bila kubadilika, pamoja na utiririshaji wa SSE ; kushindwa baada ya kutiririsha kwa mafanikio kuanza hakuwezi kujaribiwa tena hapa. Ikiwa watekelezaji wote wameshindwa, kushindwa kwa mwisho kunarejeshwa. Mteja anaacha kutuma.
 
 ```json
 {
@@ -448,9 +449,9 @@ Kwa chaguo-msingi mseto hutekeleza lengo la utiririshaji wakati tukio lake la kw
 
 Kizuizi kilicho hapo juu kinashughulikia kata wakati wa hoja. Kata baada ya sehemu ya jibu kufikiwa na mteja ni kesi tofauti: mchanganyiko unaweza kuirejesha kwenye lengo linalofuata.
 
-- Inahitaji kipengele cha bendera `COMBO_STREAM_CHECKPOINT_ENABLED` (chaguo-msingi** imezimwa** ), `resumeStreamFromCheckpoint: true` kwenye combo's** mwenyewe** config na `reasoningCheckpointProviders` isiyo tupu; ni lengo la baadaye tu la mtoa huduma aliyeorodheshwa linaweza kuchukua nafasi. Haihitaji `retainReasoningBeforeAnswer`.
+- Inahitaji kipengele cha bendera `COMBO_STREAM_CHECKPOINT_ENABLED` (chaguo-msingi** imezimwa** ), `resumeStreamFromCheckpoint: true` kwenye combo's** mwenyewe** config na `reasoningCheckpointProviders` isiyo tupu; ni lengo la baadaye tu la mtoa huduma aliyeorodheshwa anaweza kuchukua nafasi. Haihitaji `retainReasoningBeforeAnswer`.
 - Upeo ni sawa na kizuizi (kutiririsha, Ukamilishaji wa Gumzo la chaguo moja, historia ya maandishi wazi, kipindi kisicho na kikomo au muundo uliobandikwa, utumaji mfuatano).
-- Uingizwaji mmoja kwa kila kata, unakubaliwa na milango ya kawaida, kwa kutumia slot moja ya `maxGlobalAttempts`. Ni lazima kurudia nanga halisi kutoka kwa maandishi yaliyotolewa; mteja basi hupokea tu kinachofuata. Bila nanga inayofanana, au kwa kushindwa yoyote, mteja anaendelea kiambishi awali chake na anapata kushindwa kwa awali.
+- Uingizwaji mmoja kwa kila kata, unakubaliwa na milango ya kawaida, kwa kutumia slot moja ya `maxGlobalAttempts`. Ni lazima kurudia nanga halisi kutoka kwa maandishi yaliyotolewa; mteja basi hupokea tu kinachofuata. Bila nanga inayofanana, au juu ya kushindwa yoyote, mteja huweka kiambishi awali chake na anapata kushindwa kwa awali.
 
 Maelezo, mipaka na utangulizi juu ya mwendelezo wa lengo moja: [`REASONING_REPLAY.md`](REASONING_REPLAY.md#resuming-a-cut-stream-at-the-next-target-opt-in).
 
